@@ -246,8 +246,6 @@ a { color: inherit; }
 .modes button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
 .modes button:active { transform: scale(.96); }
 .modes button:focus-visible { outline: none; box-shadow: 0 0 0 4px #BCD0FA; }
-#vMemory .modes, #vMemory .mode-bar { transition: opacity .2s ease; }
-#vMemory.running .modes, #vMemory.running .mode-bar { opacity: .35; pointer-events: none; }
 .seg[hidden] { display: none !important; }
 
 .flash .n.cd { color: #B8C2D6; font-size: clamp(4rem, 12vw, 7rem); }
@@ -299,6 +297,16 @@ a { color: inherit; }
 @keyframes bump { 30% { transform: scale(1.12); } }
 @media (max-width: 520px) { .listen .big-hear { width: 5rem; height: 5rem; } .answer { height: 4.2rem; font-size: 1.9rem; } .btn.wide { flex: 1 1 100%; } .answer-row .keys { width: 100%; } .answer-row .keys button { flex: 1; } }
 
+
+
+/* ---------- MEMORY MEE: two dropdowns instead of rows of buttons ---------- */
+.mselects { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1.25rem; }
+.msel { display: grid; gap: .3rem; flex: 1 1 13rem; min-width: 0; }
+.msel > span { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.msel select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 3rem; padding: 0 2.6rem 0 1rem; border: 0; border-radius: .75rem; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center / 1.1rem; font: 600 1.02rem var(--font); color: var(--ink); cursor: pointer; transition: background-color .15s ease, box-shadow .15s ease; }
+.msel select:hover { background-color: var(--field-2); }
+.msel select:focus-visible { outline: none; box-shadow: 0 0 0 3px #BCD0FA; }
+.msel select:disabled { opacity: .5; cursor: default; }
 
 /* ---------- SETTINGS PANEL (gear in the game's top row) ---------- */
 .cfg { position: relative; flex: none; }
@@ -724,20 +732,24 @@ body.fs-lock { overflow: hidden; }
       <div class="panel-head">
         <div><h1>Memory mee</h1><span class="count" id="mDesc"></span></div>
       </div>
-      <div class="modes" id="mModes" role="tablist" aria-label="Какие действия">
-        <button type="button" role="tab" data-m="plus">Только плюс</button>
-        <button type="button" role="tab" data-m="pm">Плюс и минус</button>
-        <button type="button" role="tab" data-m="mul">С умножением</button>
-        <button type="button" role="tab" data-m="mulOnly">Только умножение</button>
-        <button type="button" role="tab" data-m="div">С делением</button>
-        <button type="button" role="tab" data-m="divOnly">Только деление</button>
-        <button type="button" role="tab" data-m="all">Все действия</button>
-      </div>
-      <div class="mode-bar">
-        <div class="seg" id="mLevels" role="group" aria-label="Размер чисел">
-          <button type="button" data-d="1" aria-pressed="true">Однозначные</button>
-          <button type="button" data-d="2" aria-pressed="false">Двузначные</button>
-        </div>
+      <div class="mselects">
+        <label class="msel" for="mOp"><span>Действия</span>
+          <select id="mOp">
+            <option value="plus">Только плюс</option>
+            <option value="pm">Плюс и минус</option>
+            <option value="mul">С умножением</option>
+            <option value="mulOnly">Только умножение</option>
+            <option value="div">С делением</option>
+            <option value="divOnly">Только деление</option>
+            <option value="all">Все действия</option>
+          </select>
+        </label>
+        <label class="msel" for="mDigits"><span>Числа</span>
+          <select id="mDigits">
+            <option value="1">Однозначные</option>
+            <option value="2">Двузначные</option>
+          </select>
+        </label>
       </div>
 
       <div class="stage" id="mStage">
@@ -1239,7 +1251,7 @@ const Memory = (() => {
   const show = (s, i) => i === 0 ? String(s.n) : s.op + s.n;
 
   function msg(t, cls = "msg") { const n = $("mNum"); n.className = "n " + cls; n.textContent = t; replay(n, "pop"); }
-  function busy(v) { $("vMemory").classList.toggle("running", v); }
+  function busy(v) { $("vMemory").classList.toggle("running", v); $("mOp").disabled = v; $("mDigits").disabled = v; }
   function stats() {
     $("mStats").innerHTML = `<span class="stat">подряд <b>${S.streak}</b></span><span class="stat">верно <b>${S.ok} из ${S.total}</b></span><span class="stat">рекорд <b>${store.get(bestKey(), 0)}</b></span>`;
   }
@@ -1247,19 +1259,13 @@ const Memory = (() => {
   /* ---------- operation tabs and number size ---------- */
   function setOp(m, { focus = false } = {}) {
     stop(); o.op = m; save(); S.streak = 0; prog(0);
-    document.querySelectorAll("#mModes [data-m]").forEach(b => { const on = b.dataset.m === m; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    $("mOp").value = m;
     $("mDesc").textContent = MODES[m].desc;
     reset(); stats();
-    if (focus) document.querySelector(`#mModes [data-m="${m}"]`).focus();
   }
-  $("mModes").addEventListener("click", e => { const b = (e.target instanceof Element ? e.target : document.body).closest("[data-m]"); if (b) setOp(b.dataset.m); });
-  $("mModes").addEventListener("keydown", e => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const keys = Object.keys(MODES), i = keys.indexOf(o.op), j = (i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length;
-    e.preventDefault(); setOp(keys[j], { focus: true });
-  });
-  function digits(d) { o.digits = d; save(); document.querySelectorAll("#mLevels button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === d)); }
-  $("mLevels").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (b && !S.running) { digits(+b.dataset.d); reset(); } };
+  $("mOp").addEventListener("change", e => setOp(e.target.value));
+  function digits(d) { o.digits = d; save(); $("mDigits").value = String(d); }
+  $("mDigits").addEventListener("change", e => { digits(+e.target.value); reset(); });
   digits(o.digits);
 
   function bind(id, k, fmt = v => v) {
