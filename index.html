@@ -262,41 +262,54 @@ a { color: inherit; }
 
 
 
-/* ---------- WORD GAMES: two clear steps ---------- */
-.wsteps { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-top: 1.25rem; }
-.wstep { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 1rem; padding: 1.1rem 1.25rem 1.3rem; border-radius: 1.1rem; box-shadow: inset 0 0 0 1px var(--line); }
-.wstep-head { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-.wstep-head .num { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: .9rem; font-weight: 700; }
-.listen { display: flex; align-items: center; gap: 1.1rem; }
-.listen .big-hear { flex: none; width: 5rem; height: 5rem; }
-.listen .big-hear svg { width: 2.1rem; height: 2.1rem; }
-.listen .big-hear.speaking { box-shadow: 0 0 0 .55rem var(--accent-soft); }
-.listen-text { display: grid; gap: .1rem; min-width: 0; }
-.listen-text b { font-size: 1.1rem; font-weight: 600; }
-.listen-text span { color: var(--muted); font-size: .92rem; }
-.hints { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
-.hints-label { color: var(--muted); font-size: .9rem; font-weight: 600; }
-.wstep .asks { justify-content: flex-start; gap: .4rem; }
-.wstep .ask { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .35rem .85rem; border-radius: .55rem; background: var(--field); color: var(--ink); font-weight: 500; font-size: .93rem; }
-.wstep .ask:hover { background: var(--field-2); }
-.wstep .ask[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
-.wstep .reply { justify-content: flex-start; text-align: left; max-width: none; margin: 0; background: var(--accent-soft); color: var(--ink); }
-.wstep .reply .q { color: var(--accent-ink); font-weight: 600; }
-.answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.answer { flex: 1 1 16rem; min-width: 0; height: 3.6rem; border: 0; border-radius: .8rem; background: var(--field); padding: 0 1.1rem; font: 700 1.6rem var(--font); letter-spacing: .06em; color: var(--ink); transition: box-shadow .15s ease, background-color .15s ease; }
-.answer::placeholder { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; color: #9A9A9A; }
+/* ---------- WORD GAMES: listen → write, hints folded away ---------- */
+.wgame { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; width: 100%; max-width: 38rem; margin: 0 auto; padding-top: 1.75rem; text-align: center; }
+.listen { display: grid; justify-items: center; gap: .6rem; }
+.listen .big-hear { width: 6rem; height: 6rem; }
+.listen .big-hear svg { width: 2.5rem; height: 2.5rem; }
+.listen .big-hear.speaking { box-shadow: 0 0 0 .6rem var(--accent-soft); }
+.listen-label { font-size: 1.1rem; font-weight: 600; }
+.wgame .reply { width: 100%; max-width: none; margin: 0; justify-content: center; background: var(--accent-soft); color: var(--ink); }
+.wgame .reply .q { color: var(--accent-ink); font-weight: 600; }
+.wform { width: 100%; display: grid; justify-items: center; gap: 1rem; }
+.answer-row { width: 100%; display: grid; justify-items: center; gap: .6rem; }
+.answer { width: 100%; height: 4.75rem; border: 0; border-radius: 1rem; background: var(--field); padding: 0 1.25rem; text-align: center; font: 700 2.3rem var(--font); letter-spacing: .08em; color: var(--ink); transition: box-shadow .15s ease, background-color .15s ease; }
+.answer::placeholder { font-size: 1.3rem; font-weight: 500; letter-spacing: 0; color: #9A9A9A; }
 .answer:focus { outline: none; background: var(--sheet); box-shadow: inset 0 0 0 2px var(--accent); }
-.wstep .result { display: grid; gap: .8rem; justify-items: start; }
-.wstep .result .tiles { justify-content: flex-start; min-height: 0; }
-.wstep .result .verdict { max-width: none; text-align: left; }
-.wstep .actions { justify-content: flex-start; padding-top: 0; }
-.btn.wide { min-width: 12rem; }
-.wstep .hint { margin: 0; }
+.answer-row .keys { justify-content: center; }
+.answer-row .keys button { width: 3.4rem; height: 3.4rem; font-size: 1.5rem; }
+.wform .result { width: 100%; display: grid; justify-items: center; gap: .8rem; }
+.wform .result .tiles { justify-content: center; min-height: 0; }
+.wform .result .verdict { max-width: none; }
+.wform .actions { justify-content: center; padding-top: 0; }
+.btn.wide { min-width: 14rem; min-height: 3.4rem; font-size: 1.1rem; }
+.hintbox { width: 100%; border-top: 1px solid var(--line); padding-top: .75rem; }
+.hintbox summary { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none; color: var(--muted); font-weight: 600; padding: .35rem .6rem; border-radius: .5rem; }
+.hintbox summary::-webkit-details-marker { display: none; }
+.hintbox summary::after { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.hintbox[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.hintbox summary:hover { color: var(--ink); background: var(--field); }
+.hintbox .asks { justify-content: center; gap: .4rem; padding-top: .75rem; }
+.hintbox .ask { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .35rem .85rem; border-radius: .55rem; background: var(--field); color: var(--ink); font-weight: 500; font-size: .95rem; }
+.hintbox .ask:hover { background: var(--field-2); }
+.hintbox .ask[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
 .lives { flex: none; padding: .35rem .75rem; border-radius: .6rem; background: var(--sheet); color: var(--muted); font-size: .9rem; white-space: nowrap; }
 .lives b { color: var(--ink); } .lives.warn b { color: var(--miss); }
 .lives.bump { animation: bump .45s ease; }
 @keyframes bump { 30% { transform: scale(1.12); } }
-@media (max-width: 520px) { .listen .big-hear { width: 4.2rem; height: 4.2rem; } .wstep { padding: 1rem; } .btn.wide { flex: 1 1 100%; } .wstep .actions { justify-content: center; } .answer { flex-basis: 100%; } .answer-row .keys { width: 100%; } .answer-row .keys button { flex: 1; } }
+@media (max-width: 520px) { .listen .big-hear { width: 5rem; height: 5rem; } .answer { height: 4.2rem; font-size: 1.9rem; } .btn.wide { flex: 1 1 100%; } .answer-row .keys { width: 100%; } .answer-row .keys button { flex: 1; } }
+
+
+/* ---------- SETTINGS PANEL (gear in the game's top row) ---------- */
+.cfg { position: relative; flex: none; }
+.cfg .icon-btn[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.cfg-pop { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 30; width: min(21rem, calc(100vw - 1.5rem)); padding: 1rem 1.15rem 1.1rem; border-radius: 1rem; background: var(--sheet); box-shadow: 0 .2rem .5rem rgba(17, 24, 39, .06), 0 1rem 2.5rem -.75rem rgba(17, 24, 39, .28); display: grid; gap: .5rem; animation: pop-in .18s var(--ease); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-.35rem); } }
+.cfg-pop h3 { margin: 0 0 .15rem; font-size: 1rem; font-weight: 700; }
+.cfg-pop .opts { display: grid; gap: .25rem; }
+.cfg-pop .opt { justify-content: space-between; min-height: 2.4rem; }
+.cfg-pop .opt input[type="checkbox"] { order: 2; width: 1.2rem; height: 1.2rem; }
+.cfg-pop .opt input[type="range"] { width: 8rem; margin-left: auto; }
 
 /* ---------- GAME UX: focus mode, word list, start lights, keyboard hints ---------- */
 .icon-btn { flex: none; width: 2.6rem; height: 2.6rem; border: 0; border-radius: .65rem; background: var(--sheet); color: var(--ink); display: grid; place-items: center; transition: background-color .15s ease, transform .1s ease; }
@@ -348,7 +361,7 @@ a { color: inherit; }
 .fs-btn svg { width: 1.15rem; height: 1.15rem; }
 .fs-btn .off { display: none; }
 .fs-btn[aria-pressed="true"] .on { display: none; } .fs-btn[aria-pressed="true"] .off { display: block; }
-#wStage > .fs-btn { top: 1.25rem; right: .5rem; }
+#wStage > .fs-btn { top: 1.5rem; right: 0; }
 .stage:fullscreen, .stage.fs-fake { background: var(--sheet); display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: clamp(1rem, 3vw, 2.5rem); overflow: auto; }
 .stage.fs-fake { position: fixed; inset: 0; z-index: 100; }
 body.fs-lock { overflow: hidden; }
@@ -359,12 +372,10 @@ body.fs-lock { overflow: hidden; }
 #mStage:fullscreen .lamps i, #mStage.fs-fake .lamps i { width: min(12vh, 9vw); }
 #mStage:fullscreen .mrow input, #mStage.fs-fake .mrow input { flex-basis: 16rem; font-size: 2rem; min-height: 4rem; }
 #mStage:fullscreen .mrow .btn, #mStage.fs-fake .mrow .btn { min-height: 4rem; font-size: 1.2rem; padding: 0 2rem; }
-#wStage:fullscreen .wsteps, #wStage.fs-fake .wsteps, #wStage:fullscreen .finish, #wStage.fs-fake .finish { width: min(100%, 52rem); margin: 0 auto; }
-#wStage:fullscreen .wstep-head, #wStage.fs-fake .wstep-head { font-size: 1.35rem; }
-#wStage:fullscreen .listen .big-hear, #wStage.fs-fake .listen .big-hear { width: 6.5rem; height: 6.5rem; }
+#wStage:fullscreen .wgame, #wStage.fs-fake .wgame, #wStage:fullscreen .finish, #wStage.fs-fake .finish { width: min(100%, 48rem); max-width: none; margin: 0 auto; }
+#wStage:fullscreen .listen .big-hear, #wStage.fs-fake .listen .big-hear { width: 7.5rem; height: 7.5rem; }
 #wStage:fullscreen .listen .big-hear svg, #wStage.fs-fake .listen .big-hear svg { width: 2.8rem; height: 2.8rem; }
-#wStage:fullscreen .listen-text b, #wStage.fs-fake .listen-text b { font-size: 1.35rem; }
-#wStage:fullscreen .answer, #wStage.fs-fake .answer { height: 4.6rem; font-size: 2.3rem; }
+#wStage:fullscreen .answer, #wStage.fs-fake .answer { height: 6rem; font-size: 3rem; }
 #wStage:fullscreen .tile, #wStage.fs-fake .tile { min-width: 3.6rem; height: 4.4rem; font-size: 2.3rem; }
 #wStage:fullscreen .ask, #wStage.fs-fake .ask { font-size: 1.05rem; min-height: 2.8rem; }
 #wStage:fullscreen .btn, #wStage.fs-fake .btn { min-height: 3.6rem; font-size: 1.15rem; }
@@ -605,6 +616,18 @@ body.fs-lock { overflow: hidden; }
       <a class="icon-back" href="#" aria-label="Все игры">←</a>
       <div class="pbar" aria-hidden="true"><i id="wProg"></i></div>
       <span class="lives" id="pBells"></span>
+      <div class="cfg">
+        <button type="button" class="icon-btn" data-cfg="wCfg" aria-expanded="false" aria-controls="wCfg" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        <div class="cfg-pop" id="wCfg" role="dialog" aria-label="Звук" hidden>
+          <h3>Звук</h3>
+          <div class="opts">
+        <label class="opt" for="oVoice"><input type="checkbox" id="oVoice"> Голос ведущего</label>
+        <label class="opt" for="oLetters"><input type="checkbox" id="oLetters"> Называть буквы при наборе</label>
+        <label class="opt" for="oFx"><input type="checkbox" id="oFx"> Звонок и сигналы</label>
+      
+          </div>
+        </div>
+      </div>
     </div>
 
     <section class="panel">
@@ -624,26 +647,18 @@ body.fs-lock { overflow: hidden; }
             <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
             <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
           </button>
-      <div id="wPlay" class="wsteps">
-        <section class="wstep" aria-labelledby="wSt1">
-          <h2 class="wstep-head" id="wSt1"><span class="num">1</span>Послушайте слово</h2>
-          <div class="listen">
-            <button type="button" class="big-hear" id="wHear" aria-label="Послушать слово">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-            </button>
-            <div class="listen-text"><b id="wHearLabel">Нажмите, чтобы услышать слово</b><span id="wHearSub">Слушать можно сколько угодно раз</span></div>
-          </div>
-          <div class="hints">
-            <span class="hints-label">Подсказки</span>
-            <div class="asks" id="wAsks"></div>
-          </div>
-          <p class="reply" id="wCard" aria-live="polite" hidden><span class="q"></span><span class="a"></span></p>
-        </section>
+      <div id="wPlay" class="wgame">
+        <div class="listen">
+          <button type="button" class="big-hear" id="wHear" aria-label="Послушать слово">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          </button>
+          <b class="listen-label" id="wHearLabel">Послушать слово</b>
+        </div>
+        <p class="reply" id="wCard" aria-live="polite" hidden><span class="q"></span><span class="a"></span></p>
 
-        <form class="wstep" id="wForm" autocomplete="off" aria-labelledby="wSt2">
-          <h2 class="wstep-head" id="wSt2"><span class="num">2</span>Напишите его</h2>
+        <form class="wform" id="wForm" autocomplete="off">
           <div class="answer-row" id="wAnswerRow">
-            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="30" placeholder="Напишите слово здесь" aria-label="Ваш ответ">
+            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="30" placeholder="Напишите слово" aria-label="Ваш ответ">
             <div class="keys" id="wKeys" hidden></div>
           </div>
           <div class="result" id="wResult" hidden>
@@ -654,8 +669,12 @@ body.fs-lock { overflow: hidden; }
             <button class="btn wide" type="submit" id="wSubmit"></button>
             <button class="linkbtn" type="button" id="wSkip"></button>
           </div>
-          <p class="hint" id="wHint"></p>
         </form>
+
+        <details class="hintbox" id="wHintBox">
+          <summary>Подсказки</summary>
+          <div class="asks" id="wAsks"></div>
+        </details>
       </div>
       <div class="finish" id="wFinish" hidden></div>
       </div>
@@ -668,14 +687,6 @@ body.fs-lock { overflow: hidden; }
       <span class="stat">рекорд <b id="pBest">0</b></span>
     </div>
 
-    <details class="settings">
-      <summary>Звук</summary>
-      <div class="opts">
-        <label class="opt" for="oVoice"><input type="checkbox" id="oVoice"> Голос ведущего</label>
-        <label class="opt" for="oLetters"><input type="checkbox" id="oLetters"> Называть буквы при наборе</label>
-        <label class="opt" for="oFx"><input type="checkbox" id="oFx"> Звонок и сигналы</label>
-      </div>
-    </details>
   </div>
 </main>
 
@@ -696,6 +707,17 @@ body.fs-lock { overflow: hidden; }
     <div class="gtop">
       <a class="icon-back" href="#" aria-label="Все игры">←</a>
       <div class="pbar" aria-hidden="true"><i id="mProg"></i></div>
+      <div class="cfg">
+        <button type="button" class="icon-btn" data-cfg="mCfg" aria-expanded="false" aria-controls="mCfg" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        <div class="cfg-pop" id="mCfg" role="dialog" aria-label="Настройки" hidden>
+          <h3>Настройки</h3>
+          <div class="opts">
+        <label class="opt" for="mCount">Чисел <input type="range" id="mCount" min="3" max="15" step="1" value="5"><output id="mCountOut">5</output></label>
+        <label class="opt" for="mSpeed">Пауза <input type="range" id="mSpeed" min="0.4" max="2" step="0.1" value="1.2"><output id="mSpeedOut">1,2 с</output></label>
+      
+          </div>
+        </div>
+      </div>
     </div>
 
     <section class="panel">
@@ -742,13 +764,6 @@ body.fs-lock { overflow: hidden; }
     <p class="kbd"><kbd>Пробел</kbd> старт · <kbd>Enter</kbd> проверить · <kbd>F</kbd> числа на весь экран</p>
     <div class="stats" id="mStats"></div>
 
-    <details class="settings" id="mSettings" open>
-      <summary>Настройки</summary>
-      <div class="opts">
-        <label class="opt" for="mCount">Чисел <input type="range" id="mCount" min="3" max="15" step="1" value="5"><output id="mCountOut">5</output></label>
-        <label class="opt" for="mSpeed">Пауза <input type="range" id="mSpeed" min="0.4" max="2" step="0.1" value="1.2"><output id="mSpeedOut">1,2 с</output></label>
-      </div>
-    </details>
   </div>
 </main>
 
@@ -943,6 +958,21 @@ document.addEventListener("keydown", e => {
   if (game === "memory") Memory.hotkey(e);
   else Word.hotkey(e);
 });
+// settings panels in each game's top row (gear button, top right)
+(function settingsPanels() {
+  const closeAll = except => document.querySelectorAll(".cfg-pop:not([hidden])").forEach(p => {
+    if (p === except) return;
+    p.hidden = true; document.querySelector(`[data-cfg="${p.id}"]`).setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", e => {
+    const t = e.target instanceof Element ? e.target : document.body;
+    const btn = t.closest("[data-cfg]");
+    if (btn) { const pop = $(btn.dataset.cfg), open = pop.hidden; closeAll(pop); pop.hidden = !open; btn.setAttribute("aria-expanded", open); return; }
+    if (!t.closest(".cfg-pop")) closeAll();
+  });
+  document.addEventListener("keydown", e => { if (e.code === "Escape") closeAll(); });
+  window.addEventListener("hashchange", () => closeAll());
+})();
 let firstRoute = true, navTok = 0;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
@@ -1019,7 +1049,7 @@ const Word = (() => {
   function open(game) {
     S.game = game; const c = S.c = CFG[game];
     $("wTitle").textContent = c.title;
-    $("wHint").textContent = c.hint; $("wSkip").textContent = c.skip;
+    $("wSkip").textContent = c.skip;
     $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.roundLabel(i)}</button>`).join("");
     $("wAsks").innerHTML = c.asks.map(([t, a]) => `<button type="button" class="ask" data-t="${t}">${a}</button>`).join("");
     $("wKeys").hidden = !c.keys.length;
@@ -1040,7 +1070,7 @@ const Word = (() => {
     $("wAnswerRow").hidden = false; $("wResult").hidden = true; $("wTiles").className = "tiles"; $("wTiles").innerHTML = "";
     document.querySelectorAll(".ask").forEach(b => b.setAttribute("aria-pressed", "false"));
     $("wCard").hidden = true;
-    $("wHearLabel").textContent = "Нажмите, чтобы услышать слово"; $("wHearSub").textContent = "Слушать можно сколько угодно раз";
+    $("wHearLabel").textContent = "Послушать слово"; $("wHintBox").open = false;
     $("wSubmit").textContent = S.c.check; $("wSkip").hidden = false;
     side();
   }
@@ -1062,7 +1092,7 @@ const Word = (() => {
   function hear() {
     if (!opts.voice) { reply("", S.c.noVoice); return; }
     Sound.say([S.c.phrase("your"), S.c.key("w", word())], $("wHear"));
-    $("wHearLabel").textContent = "Слово прозвучало"; $("wHearSub").textContent = "Нажмите ещё раз, чтобы повторить";
+    $("wHearLabel").textContent = "Послушать ещё раз";
     $("wInput").focus({ preventScroll: true });
   }
   function ask(t, btn) {
