@@ -541,7 +541,7 @@ html[data-look="cg"] .top nav a { border-radius: 999px; padding: .45rem 1rem; }
 html[data-look="cg"] .top nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
 
 /* ===== «Читай-город»: home like a bookshop front page ===== */
-.home-cg { display: grid; gap: 1rem; padding-top: .75rem; }
+.home-cg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: .75rem; }
 .cg-banner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 2rem; min-height: 23rem; padding: clamp(1.5rem, 4vw, 3.25rem); border-radius: var(--r-sheet); background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px #D3E0FB; color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .15s ease; }
 .cg-banner:active { transform: scale(.985); }
 .cg-kick { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px #C9D8FA; color: var(--accent-ink); font-weight: 700; font-size: .85rem; }
@@ -753,6 +753,53 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
 .acts .cfg-pop { right: 0; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Blue writing desk */
+html[data-look="pro"] {
+  --page:#eff5fb; --field:#edf4fc; --field-2:#deebf8; --ink:#19334e; --muted:#506983;
+  --accent:#225da2; --accent-ink:#184c85; --accent-soft:#dcecfb; --line:#c8d9e8; --line-2:#99b6cf;
+}
+.pro-hero { padding:clamp(1.4rem,4vw,3.5rem); background:#dcecf9; border-radius:1.5rem; }
+.pro-recs { border-color:#829eb7; }
+.pro-recs dd.empty { color:#69849e; }
+.pro-ico { background:#daeafa; color:#21578d; border-radius:.8rem; }
+.pro-list li:nth-child(2) .pro-ico { background:#d5ebe6; color:#286051; }
+.pro-list li:nth-child(3) .pro-ico { background:#f4e5cd; color:#855822; }
+html[data-look="pro"] .flash { background:#e5f0fa; }
+html[data-look="pro"] .answer { padding-inline:1rem; background:var(--field); border-radius:.75rem; box-shadow:inset 0 0 0 1px var(--line-2); }
+html[data-look="pro"] .seg button[aria-pressed="true"] { background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); }
+/* Book cloth, paper and printer's ink */
+html[data-look="cg"] {
+  --page:#f2f0e9; --sheet:#fffdf7; --field:#f1efe4; --ink:#253b34; --muted:#58665d;
+  --line:#d5d6c7; --accent:#285346; --accent-ink:#204a3d; --accent-soft:#e1ebe0; --r-sheet:.85rem;
+}
+.cg-banner { background:#213f35; color:#fff9e9; box-shadow:none; }
+.cg-banner h1, .cg-sec-head h2 { font-family:Georgia,serif; font-weight:500 !important; }
+.cg-banner p { color:#e0e8db; }
+.cg-banner .btn { background:#f4e8c9; color:#223d33; }
+.cg-kick { padding:0; border-radius:0; box-shadow:none; background:none; color:#e2d0a4; }
+.cg-banner .ill { color:#e6d3aa; }
+.cg-art { background:#eceadc; border-radius:.45rem; }
+.cg-card:hover .cg-art .ill { transform:translateY(-2px); }
+.cg-circle { aspect-ratio:auto; padding:.8rem .3rem; border-radius:.4rem; font-family:Georgia,serif; }
+.cg-pills > * { border-radius:.45rem; }
+.cg-price { font-size:1rem; }
+.cg-card h3 { font-size:1.35rem; }
+html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
+.panel :is(button,select,input,summary):focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.panel .linkbtn, .panel .keys button, .panel .hintbox summary, html[data-look] .panel .hintbox .ask { min-height:44px; }
+.panel .keys button { min-width:44px; }
+.panel .btn:disabled { opacity:.55; cursor:default; }
+@media(max-width:600px) {
+  .cg-banner .ill { display:none; }
+  .cg-pills { flex-wrap:wrap; }
+  .cg-pills > * { padding:.45rem .65rem; }
+  .cg-pills i { display:none; }
+  .pro-hero { gap:1.75rem; }
+  .panel .mrow { flex-wrap:wrap; }
+}
+
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 </style>
 
 <header class="top">
@@ -839,7 +886,9 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
         <a class="game-card" href="#bee">
           <span class="art bee"><span class="label sun">Русский</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true">
   <ellipse cx="122" cy="178" rx="62" ry="7" fill="#1F2430" fill-opacity=".08"/>
-  <ellipse cx="98" cy="58" rx="22" ry="36" transform="rotate(-28 98 58)" fill="#C9DAFB"/>
+  <ellipse cx="98" cy="68" rx="22" ry="36" transform="rotate(-28 98 68)" fill="#C9DAFB"/>
+  <ellipse cx="128" cy="67" rx="20" ry="33" transform="rotate(14 128 67)" fill="#E6EEFD" fill-opacity=".96"/>
+  <path d="M124 45 C128 57 130 69 128 85" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
   <g transform="rotate(-12 115 118)">
     <clipPath id="beeBodyClip"><ellipse cx="112" cy="118" rx="64" ry="47"/></clipPath>
     <ellipse cx="112" cy="118" rx="64" ry="47" fill="#FFC531"/>
@@ -851,14 +900,13 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
     </g>
     <path d="M50 112 L32 119 L50 126 Z" fill="#1F2430"/>
   </g>
+<path d="M101 154l-6 12-10 2m37-17-3 13-9 5m32-24 4 12-7 8" fill="none" stroke="#292a33" stroke-width="4" stroke-linecap="round"/>
   <circle cx="174" cy="98" r="35" fill="#1F2430"/>
   <circle cx="186" cy="92" r="10" fill="#FFFFFF"/>
   <circle cx="189" cy="93" r="5" fill="#1F2430"/>
   <circle cx="191" cy="90" r="1.8" fill="#FFFFFF"/>
   <path d="M164 66 C160 50 164 38 174 32 M184 68 C190 54 200 48 210 48" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
   <circle cx="174" cy="32" r="5" fill="#1F2430"/><circle cx="210" cy="48" r="5" fill="#1F2430"/>
-  <ellipse cx="128" cy="52" rx="20" ry="33" transform="rotate(14 128 52)" fill="#E6EEFD" fill-opacity=".96"/>
-  <path d="M124 30 C128 42 130 54 128 70" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
 </svg></span>
           <span class="meta">90 слов · 3 уровня</span>
           <h3>Spelling Bee</h3>
@@ -874,9 +922,8 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
   <path d="M120 27 C118 70 118 112 120 150" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>
   <path d="M117 32 C100 64 92 104 92 150 M123 32 C140 64 148 104 148 150" fill="none" stroke="#C3CAD6" stroke-width="1.6"/>
   <path d="M120 136c0-9-7-12-12-10s-7 8-3 10 7 0 6-3M120 136c0-9 7-12 12-10s7 8 3 10-7 0-6-3M120 136v-14" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M56 150 Q58 141 70 140 L116 145 L117 178 Q90 181 62 175 Q53 171 56 150 Z" fill="#1F2430"/>
-  <path d="M184 150 Q182 141 170 140 L124 145 L123 178 Q150 181 178 175 Q187 171 184 150 Z" fill="#1F2430"/>
-  <path d="M62 146 Q70 141 116 145 M178 146 Q170 141 124 145" fill="none" stroke="#3A4358" stroke-width="2"/>
+  <path d="M48 135Q80 143 109 138L120 157L131 138Q162 143 192 135L187 167Q155 181 120 177Q84 181 53 167Z" fill="#233c45"/>
+  <path d="M53 142Q85 149 105 144L120 165L135 144Q161 149 187 142" fill="none" stroke="#acd5cc" stroke-width="2"/>
   <path d="M88 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M88 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3M152 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M152 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
   <path d="M120 24 C127 16 136 16 140 22" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M138 20 C146 24 148 34 143 42 C139 36 136 29 138 20 Z" fill="#1F2430"/>
@@ -934,7 +981,10 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
         <p>Трудные слова на русском и кыргызском, цепочки чисел в уме. Рекорды покажут, как растёт результат.</p>
         <span class="btn">Начать с Memory mee</span>
       </div>
-      <svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" font-family="Manrope, Golos Text, sans-serif" font-weight="800"><rect x="22" y="96" width="50" height="60" rx="10" fill="#FFFFFF" transform="rotate(-8 47 126)"/><rect x="78" y="88" width="50" height="60" rx="10" fill="#E6EEFD" transform="rotate(4 103 118)"/><rect x="134" y="100" width="50" height="60" rx="10" fill="#FFFFFF" transform="rotate(10 159 130)"/><text x="47" y="140" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(-8 47 126)">А</text><text x="103" y="132" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(4 103 118)">Ө</text><text x="159" y="144" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(10 159 130)">7</text><path d="M150 54c-10-15-3-28 8-24 9 4 6 16-8 24z" fill="#E6EEFD"/><path d="M163 52c0-17 12-24 20-17 6 6-3 16-20 17z" fill="#E6EEFD"/><ellipse cx="166" cy="66" rx="24" ry="16" transform="rotate(-10 166 66)" fill="#FFFFFF"/><path d="M156 52c-3 8-3 19 3 29M169 50c-3 9-2 20 3 30"/><circle cx="194" cy="58" r="11" fill="#FFFFFF"/><circle cx="198" cy="56" r="2.4" fill="#1D4ED8" stroke="none"/><path d="M190 48c-1-7 2-11 6-13M197 48c3-6 7-9 12-8"/><path d="M60 60c14-16 30-10 40-2s26 8 36-4" stroke-dasharray="1 8"/></svg>
+      <svg class="ill" viewBox="0 0 260 180" aria-hidden="true" fill="none" stroke="currentColor">
+        <g transform="rotate(-7 130 90)"><rect x="35" y="18" width="48" height="149" rx="3" fill="#d9c59d"/><rect x="86" y="30" width="50" height="137" rx="3" fill="#91b5a1"/><rect x="140" y="8" width="60" height="159" rx="3" fill="#f4eddb"/>
+        <path d="M42 30h34m-34 124h34m18-111h34m-34 111h34m20-132h44m-44 132h44" stroke="#30483c" stroke-width="2"/>
+        <g font-family="Georgia,serif" font-size="34" fill="#254436" stroke="none" text-anchor="middle"><text x="59" y="101">А</text><text x="111" y="107">Ө</text><text x="170" y="98">7</text></g></g></svg>
     </a>
 
     <nav class="cg-pills" aria-label="Разделы">
@@ -1101,7 +1151,7 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
 
         <form class="wform" id="wForm" autocomplete="off">
           <div class="answer-row" id="wAnswerRow">
-            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="30" placeholder="Напишите слово" aria-label="Ваш ответ">
+            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" required enterkeyhint="done" maxlength="30" placeholder="Напишите слово" aria-label="Ваш ответ">
             <div class="keys" id="wKeys" hidden></div>
           </div>
           <div class="result" id="wResult" hidden>
@@ -1605,7 +1655,7 @@ const Word = (() => {
       tiles(w, { marks });
       replay($("wTiles"), "miss"); $("wTiles").className = "tiles miss";
       v.className = "verdict miss";
-      v.innerHTML = `<strong>${answer ? c.wrong : c.skipped}</strong>${answer ? `Вы написали: <b class="typed">${esc(answer)}</b>. Красным — буквы, где ошибка.` : "Запомните, как пишется это слово."}`;
+      v.innerHTML = `<strong>${answer ? c.wrong : c.skipped}</strong><span class="sr-only">${esc(w)}.</span>${answer ? `Вы написали: <b class="typed">${esc(answer)}</b>. Красным — буквы, где ошибка.` : "Запомните, как пишется это слово."}`;
       fx("bell"); buzz([60, 40, 60]);
       const letters = [...w].filter(ch => /[^\s-]/.test(ch)).map(c.letter);
       const lead = S.game === "bee" && !answer ? "skip" : "wrong";
@@ -1662,13 +1712,13 @@ const Word = (() => {
   });
   function hotkey(e) {
     if (e.code !== "Space" || S.answered || $("wList").open || !$("wFinish").hidden) return false;
-    if ((e.target instanceof Element ? e.target : document.body).closest("button, a, [role=tab]")) return false;
+    if ((e.target instanceof Element ? e.target : document.body).closest("input, textarea, select, summary, button, a, [role=tab]")) return false;
     e.preventDefault(); hear(); return true;
   }
   $("wAsks").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest(".ask"); if (b) ask(b.dataset.t, b); };
   $("wKeys").onclick = e => {
     const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (!b || S.answered) return;
-    const inp = $("wInput"); inp.value += b.dataset.k; inp.focus(); typed(inp);
+    const inp = $("wInput"); inp.setRangeText(b.dataset.k, inp.selectionStart, inp.selectionEnd, "end"); inp.focus(); typed(inp);
   };
   $("wInput").addEventListener("input", e => typed(e.target));
   $("wForm").addEventListener("submit", e => {
