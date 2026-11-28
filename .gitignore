@@ -1,0 +1,8 @@
+# local voice generation environment and raw audio (the site uses audio/*.js)
+tts/.venv/
+audio/*.mp3
+__pycache__/
+# local test pages and build output
+.state-*.html
+.test.html
+_site/

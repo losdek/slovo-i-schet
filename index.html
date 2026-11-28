@@ -1,0 +1,1361 @@
+<title>Слово и&nbsp;счёт</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Layout: a light-grey page with content on large white rounded sheets (header is one too), flat soft-aqua
+   buttons with dark text, lavender chips, small coloured labels. Sized in rem with a fluid root, so it
+   scales smoothly from phones to 4K screens. */
+:root {
+  --page: #F2F2F2; --sheet: #FFFFFF; --field: #F2F2F2; --field-2: #E8E8E8;
+  --ink: #121212; --muted: #6F6F6F; --line: #E3E3E3; --line-2: #D2D2D2;
+  --accent: #2563EB; --accent-hover: #1D4FD8; --accent-ink: #1D4ED8; --accent-soft: #E6EEFD; --on-accent: #FFFFFF;
+  --chip: #ECE5FD; --chip-hover: #E1D6FC; --chip-ink: #5634C2;
+  --lime: #D9F27E; --sun: #FFE45E; --rose: #FFD6DE;
+  --ok: #1E9E57; --ok-tint: #E5F5EB; --miss: #E03A3E; --miss-tint: #FDEBEC;
+  --font: "Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  --wide: 82rem;
+  --r-sheet: 1.5rem; --r: .65rem;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+html { font-size: clamp(15px, 0.35vw + 11.5px, 24px); -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.45; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:focus-visible, .big-hear:focus-visible, .seg button:focus-visible, .ask:focus-visible, .chip:focus-visible { outline: none; box-shadow: 0 0 0 4px #BCD0FA; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding-left: max(.75rem, env(safe-area-inset-left, 0px)); padding-right: max(.75rem, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--sheet); border-radius: var(--r-sheet); }
+.view.enter { animation: view-in .3s var(--ease); }
+@keyframes view-in { from { opacity: 0; transform: translateY(.5rem); } }
+
+/* ---------- BUTTONS (flat) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.9rem; padding: 0 1.4rem; border: 0; border-radius: var(--r); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1rem; text-decoration: none; transition: background-color .15s ease; }
+.btn:hover { background: var(--accent-hover); }
+.btn.ghost { background: var(--field); color: var(--ink); }
+.btn.ghost:hover { background: var(--field-2); }
+.btn:disabled { background: var(--field); color: #A3A3A3; }
+.btn svg { width: 1.05rem; height: 1.05rem; }
+.linkbtn { border: 0; background: none; color: var(--muted); padding: .55rem .3rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .25rem; }
+.linkbtn:hover { color: var(--ink); text-decoration-color: currentColor; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.3rem; padding: .35rem .9rem; border: 0; border-radius: .5rem; background: var(--chip); color: var(--chip-ink); font-weight: 600; font-size: .92rem; text-decoration: none; transition: background-color .15s ease; }
+.chip:hover { background: var(--chip-hover); }
+.chip svg { width: 1rem; height: 1rem; }
+.label { display: inline-block; padding: .15rem .5rem; border-radius: .4rem; font-size: .8rem; font-weight: 600; color: var(--ink); }
+.label.lime { background: var(--lime); } .label.sun { background: var(--sun); } .label.rose { background: var(--rose); }
+
+/* ---------- HEADER: a white sheet ---------- */
+.top { padding-top: .75rem; }
+.top-sheet { display: flex; align-items: center; gap: 1rem 2rem; min-height: 4.25rem; padding: .6rem 1.25rem; }
+.logo { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; white-space: nowrap; }
+.logo-mark { width: 2.3rem; height: 2.3rem; flex: none; display: block; overflow: visible; }
+.top nav { display: flex; gap: .15rem; margin-right: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.top nav a { padding: .45rem .75rem; border-radius: .5rem; color: var(--ink); text-decoration: none; font-size: .95rem; white-space: nowrap; transition: background-color .15s ease; }
+.top nav a:hover { background: var(--field); }
+.top nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.acts { display: flex; gap: .25rem; }
+.act { display: grid; justify-items: center; gap: .15rem; min-width: 4.25rem; padding: .3rem .4rem; border: 0; border-radius: .6rem; background: none; color: var(--ink); text-decoration: none; font-size: .82rem; transition: background-color .15s ease; }
+.act:hover { background: var(--field); }
+.act svg { width: 1.45rem; height: 1.45rem; }
+.act .off { display: none; }
+.act[aria-pressed="true"] .on { display: none; } .act[aria-pressed="true"] .off { display: block; }
+@media (max-width: 720px) {
+  .top-sheet { flex-wrap: wrap; padding: .6rem .9rem; gap: .4rem .75rem; }
+  .top nav { order: 3; flex-basis: 100%; margin-right: 0; }
+  .acts { margin-left: auto; }
+}
+
+/* ---------- HOME ---------- */
+.home { display: grid; gap: .75rem; padding-top: .75rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .75rem; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.banner { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: center; gap: 1.5rem; min-height: 22rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--r-sheet); background: var(--accent-soft); color: var(--ink); text-decoration: none; overflow: hidden; }
+.banner .kick { display: inline-block; margin-bottom: .9rem; }
+.banner h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+.banner p { margin: .9rem 0 1.6rem; max-width: 30ch; font-size: 1.1rem; color: #44506B; }
+.banner .ill { width: 100%; max-width: 20rem; justify-self: center; height: auto; }
+@media (max-width: 600px) { .banner { grid-template-columns: minmax(0, 1fr); min-height: 0; } .banner .ill { order: -1; max-width: 11rem; justify-self: start; } }
+.side { display: grid; grid-template-rows: auto 1fr; gap: .75rem; }
+.side-card { padding: 1.4rem 1.5rem; display: grid; align-content: start; gap: .6rem; }
+.side-card h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; }
+.side-card .chip { justify-self: start; margin-top: .3rem; }
+.how { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: .55rem; }
+.how li { counter-increment: s; display: flex; align-items: center; gap: .7rem; }
+.how li::before { content: counter(s); flex: none; width: 1.7rem; height: 1.7rem; border-radius: .45rem; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: .88rem; }
+.rec-note { margin-top: auto; padding-top: .9rem; color: var(--muted); font-size: .88rem; }
+.rec-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.rec-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.rec-list li:first-child { border-top: 0; }
+.rec-list .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rec-list .v.empty { color: #A8A8A8; font-weight: 500; }
+.rec-list .u { color: var(--muted); font-size: .9rem; }
+
+.games-sheet { padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem) clamp(1.75rem, 3vw, 2.5rem); }
+.sheet-head { text-align: center; margin-bottom: 1.75rem; }
+.sheet-head h2 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+.games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+@media (max-width: 760px) { .games { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -1rem; padding: 0 1rem .25rem; } .games::-webkit-scrollbar { display: none; } .game-card { scroll-snap-align: center; } }
+.game-card { display: flex; flex-direction: column; gap: .35rem; color: var(--ink); text-decoration: none; min-width: 0; }
+.game-card .art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: .5rem; border-radius: 1rem; overflow: hidden; }
+.game-card .art .label { position: absolute; top: .75rem; left: .75rem; }
+.game-card .ill { height: 82%; width: auto; max-width: 88%; display: block; transition: transform .25s var(--ease); }
+.game-card:hover .ill { transform: scale(1.04); }
+.art.bee { background: #FFF4CC; } .art.tabysh { background: #F2F2F2; } .art.memory { background: var(--accent-soft); }
+.game-card .meta { color: var(--muted); font-size: .9rem; }
+.game-card h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+.game-card .desc { color: var(--muted); font-size: .95rem; line-height: 1.45; min-height: 2.9em; }
+.game-card .btn { margin-top: auto; align-self: stretch; }
+.game-card .desc + .btn { margin-top: .9rem; }
+
+.foot { margin-top: .75rem; padding-bottom: .75rem; }
+.foot-sheet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.25rem 1.5rem; color: var(--muted); font-size: .9rem; }
+.foot .logo { font-size: 1rem; }
+.foot .logo-mark { width: 1.7rem; height: 1.7rem; }
+
+/* ---------- GAME SCREENS ---------- */
+.gwrap { max-width: 48rem; margin: 0 auto; padding: .75rem max(.75rem, env(safe-area-inset-right, 0px)) 3rem max(.75rem, env(safe-area-inset-left, 0px)); }
+.gtop { display: flex; align-items: center; gap: .9rem; padding: .5rem .25rem; }
+.icon-back { flex: none; width: 2.6rem; height: 2.6rem; border-radius: .65rem; display: grid; place-items: center; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 1.2rem; transition: background-color .15s ease; }
+.icon-back:hover { background: var(--field-2); }
+.pbar { flex: 1; height: .7rem; border-radius: 999px; background: #E0E0E0; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .45s var(--ease); }
+.bells { flex: none; display: inline-flex; gap: .2rem; }
+.bells svg { width: 1.3rem; height: 1.3rem; color: #F2A900; transform-origin: 50% 10%; }
+.bells svg.rung { color: var(--line-2); }
+.bells svg.ring { animation: ring .7s ease; }
+@keyframes ring { 20% { transform: rotate(20deg); } 45% { transform: rotate(-14deg); } 70% { transform: rotate(6deg); } }
+
+.panel { margin-top: .5rem; background: var(--sheet); border-radius: var(--r-sheet); padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.panel-head h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.panel-head .count { display: block; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.seg { display: flex; flex-wrap: wrap; gap: .2rem; padding: .25rem; border-radius: .7rem; background: var(--field); }
+.seg button { border: 0; background: transparent; padding: .4rem .85rem; border-radius: .5rem; font-size: .9rem; color: var(--muted); min-height: 2.2rem; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); font-weight: 600; }
+
+.play-col { display: grid; justify-items: center; gap: 1rem; padding-top: 1.75rem; text-align: center; }
+.big-hear { width: 6.5rem; height: 6.5rem; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: background-color .15s ease, box-shadow .25s ease, transform .1s ease; }
+.big-hear:hover { background: var(--accent-hover); }
+.big-hear:active { transform: scale(.96); }
+.big-hear svg { width: 2.6rem; height: 2.6rem; }
+.big-hear.speaking { box-shadow: 0 0 0 .75rem var(--accent-soft); }
+.hear-label { font-weight: 600; font-size: 1.02rem; }
+.asks { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.ask { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 2.4rem; padding: .35rem .9rem; border: 0; border-radius: .5rem; background: var(--chip); color: var(--chip-ink); font-size: .92rem; font-weight: 600; line-height: 1.2; transition: background-color .15s ease; }
+.ask:hover { background: var(--chip-hover); }
+.ask[aria-pressed="true"] { background: var(--chip-ink); color: #FFFFFF; }
+.ask[aria-pressed="true"] small { color: #E1D6FC; }
+.ask small { font-size: .72rem; font-weight: 500; color: #8A72D6; }
+.reply { width: 100%; max-width: 34rem; min-height: 3.3rem; padding: .8rem 1.2rem; border-radius: .9rem; background: var(--field); font-size: 1.02rem; line-height: 1.45; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .35em; }
+.reply .q { color: var(--muted); }
+.reply.flash-in { animation: text-in .25s ease; }
+@keyframes text-in { from { opacity: .3; } }
+
+.spell { width: 100%; display: grid; justify-items: center; gap: 1rem; padding-top: .5rem; }
+.tiles-wrap { position: relative; display: block; width: 100%; padding: .25rem 0; cursor: text; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; min-height: 3.9rem; }
+.tile { min-width: 2.9rem; height: 3.6rem; padding: 0 .4rem; display: grid; place-items: center; border-radius: .6rem; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line-2); font-weight: 700; font-size: 1.8rem; }
+.tile.new { animation: drop .15s ease-out; }
+@keyframes drop { from { transform: translateY(-.35rem); } }
+.tile.caret { background: var(--field); box-shadow: none; }
+.tiles-wrap:focus-within .tile.caret { box-shadow: inset 0 0 0 2px var(--accent-ink); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { box-shadow: none; } }
+.tiles.ok .tile { background: var(--ok); color: #FFFFFF; box-shadow: none; }
+.tiles.miss { animation: shake .4s ease; }
+.tiles.miss .tile { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.tiles.miss .tile.bad { background: var(--miss-tint); color: var(--miss); box-shadow: inset 0 0 0 2px var(--miss); }
+.verdict .typed { font-weight: 700; letter-spacing: .04em; }
+@keyframes shake { 25% { transform: translateX(-.4rem); } 50% { transform: translateX(.3rem); } 75% { transform: translateX(-.2rem); } }
+@media (max-width: 480px) { .tile { min-width: 2.3rem; height: 2.95rem; font-size: 1.4rem; border-radius: .5rem; } }
+.keys { display: flex; gap: .45rem; }
+.keys button { width: 3rem; height: 3rem; border: 0; border-radius: .6rem; background: var(--chip); color: var(--chip-ink); font-weight: 700; font-size: 1.3rem; transition: background-color .15s ease; }
+.keys button:hover { background: var(--chip-hover); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.1rem; padding-top: .25rem; }
+.actions .btn { min-width: 11rem; }
+.hint { color: var(--muted); font-size: .86rem; }
+
+.verdict { width: 100%; max-width: 34rem; border-radius: .9rem; padding: .8rem 1.2rem; background: var(--ok-tint); color: #17693C; text-align: center; animation: text-in .25s ease; }
+.verdict strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--ok); }
+.verdict.miss { background: var(--miss-tint); color: #9E2326; }
+.verdict.miss strong { color: var(--miss); }
+
+.finish { display: grid; justify-items: center; gap: 1rem; padding: 2rem 0 .5rem; text-align: center; }
+.finish .score { display: flex; align-items: baseline; gap: .5rem; line-height: 1; }
+.finish .score b { font-size: 4.5rem; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); }
+.finish .score span { font-size: 1.4rem; color: var(--muted); font-weight: 600; }
+.finish h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.finish p { color: var(--muted); }
+.finish .row { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; padding-top: .5rem; }
+.wordlist { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; max-width: 36rem; }
+.wordlist li { padding: .25rem .65rem; border-radius: .45rem; background: var(--ok-tint); color: #17693C; font-weight: 600; font-size: .92rem; }
+.wordlist li.x { background: var(--miss-tint); color: #9E2326; }
+
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .75rem; }
+.stat { background: var(--sheet); border-radius: .6rem; padding: .4rem .9rem; font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stat b { color: var(--ink); }
+.settings { margin-top: .75rem; background: var(--sheet); border-radius: 1rem; padding: .75rem 1.25rem; color: var(--muted); font-size: .95rem; }
+.settings summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: .25rem 0; }
+.settings .opts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding: .75rem 0 .25rem; color: var(--ink); }
+.opt { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.2rem; }
+.opt input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent-ink); }
+.opt input[type="range"] { width: 7.5rem; accent-color: var(--accent-ink); }
+.opt output { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.5ch; }
+
+/* ---------- MEMORY ---------- */
+.flash { position: relative; display: grid; place-items: center; min-height: clamp(13rem, 38vh, 21rem); margin-top: 1.5rem; border-radius: 1.1rem; background: var(--field); overflow: hidden; }
+.flash .n { font-weight: 800; font-size: clamp(5rem, 16vw, 10rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.flash .n.pop { animation: pop .22s ease-out; }
+@keyframes pop { from { transform: scale(.85); opacity: .3; } }
+.flash .n.g, .flash .n.b { color: var(--ink); }
+.flash .n.res { display: grid; justify-items: center; gap: .4rem; }
+.flash .n.res small { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.flash .n.res.ok { color: var(--ok); } .flash .n.res.bad { color: var(--miss); }
+.flash .n.msg { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-align: center; padding: 0 1rem; }
+.flash .beads { position: absolute; inset: auto 0 1rem; display: flex; justify-content: center; gap: .4rem; }
+.flash .beads i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--line-2); }
+.flash .beads i.on { background: var(--ink); }
+.mrow { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.25rem; }
+.mrow input { flex: 0 1 12rem; min-width: 0; border: 0; border-radius: var(--r); background: var(--field); padding: .6rem 1rem; font-size: 1.35rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; min-height: 2.9rem; }
+.mrow input::placeholder { font-weight: 500; color: #A3A3A3; }
+.mrow input:focus { box-shadow: inset 0 0 0 2px var(--accent-ink); outline: none; }
+#mVerdict { margin: 1.25rem auto 0; }
+@media (max-width: 520px) { .mrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mrow input { grid-column: 1 / -1; order: -1; } }
+.recap { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--ink); }
+.recap .g, .recap .b { color: var(--ink); }
+
+
+
+
+/* ---------- MEMORY MEE: mode tabs, pairs, grid ---------- */
+.modes { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.25rem; }
+.modes::-webkit-scrollbar { display: none; }
+.modes button { flex: none; border: 0; border-radius: .6rem; padding: .55rem 1rem; min-height: 2.6rem; background: var(--field); color: var(--ink); font-weight: 600; font-size: .95rem; transition: background-color .15s ease, color .15s ease, transform .1s ease; }
+.modes button:hover { background: var(--field-2); }
+.modes button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.modes button:active { transform: scale(.96); }
+.modes button:focus-visible { outline: none; box-shadow: 0 0 0 4px #BCD0FA; }
+#vMemory .modes, #vMemory .mode-bar { transition: opacity .2s ease; }
+#vMemory.running .modes, #vMemory.running .mode-bar { opacity: .35; pointer-events: none; }
+.seg[hidden] { display: none !important; }
+
+.flash .n.cd { color: #B8C2D6; font-size: clamp(4rem, 12vw, 7rem); }
+.flash .n.seqres .digits { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.flash .n.seqres .digits i { font-style: normal; min-width: 1.15em; padding: 0 .1em; border-radius: .2em; font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1.15; letter-spacing: 0; }
+.flash .n.seqres .digits i.ok { color: var(--ink); background: var(--sheet); }
+.flash .n.seqres .digits i.bad { color: var(--miss); background: var(--miss-tint); }
+
+.mode-bar { display: flex; justify-content: flex-start; margin-top: .75rem; }
+.mode-bar:has(.seg[hidden]) { display: none; }
+
+
+
+
+/* ---------- WORD GAMES: two clear steps ---------- */
+.wsteps { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-top: 1.25rem; }
+.wstep { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 1rem; padding: 1.1rem 1.25rem 1.3rem; border-radius: 1.1rem; box-shadow: inset 0 0 0 1px var(--line); }
+.wstep-head { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.wstep-head .num { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: .9rem; font-weight: 700; }
+.listen { display: flex; align-items: center; gap: 1.1rem; }
+.listen .big-hear { flex: none; width: 5rem; height: 5rem; }
+.listen .big-hear svg { width: 2.1rem; height: 2.1rem; }
+.listen .big-hear.speaking { box-shadow: 0 0 0 .55rem var(--accent-soft); }
+.listen-text { display: grid; gap: .1rem; min-width: 0; }
+.listen-text b { font-size: 1.1rem; font-weight: 600; }
+.listen-text span { color: var(--muted); font-size: .92rem; }
+.hints { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+.hints-label { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.wstep .asks { justify-content: flex-start; gap: .4rem; }
+.wstep .ask { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .35rem .85rem; border-radius: .55rem; background: var(--field); color: var(--ink); font-weight: 500; font-size: .93rem; }
+.wstep .ask:hover { background: var(--field-2); }
+.wstep .ask[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.wstep .reply { justify-content: flex-start; text-align: left; max-width: none; margin: 0; background: var(--accent-soft); color: var(--ink); }
+.wstep .reply .q { color: var(--accent-ink); font-weight: 600; }
+.answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.answer { flex: 1 1 16rem; min-width: 0; height: 3.6rem; border: 0; border-radius: .8rem; background: var(--field); padding: 0 1.1rem; font: 700 1.6rem var(--font); letter-spacing: .06em; color: var(--ink); transition: box-shadow .15s ease, background-color .15s ease; }
+.answer::placeholder { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; color: #9A9A9A; }
+.answer:focus { outline: none; background: var(--sheet); box-shadow: inset 0 0 0 2px var(--accent); }
+.wstep .result { display: grid; gap: .8rem; justify-items: start; }
+.wstep .result .tiles { justify-content: flex-start; min-height: 0; }
+.wstep .result .verdict { max-width: none; text-align: left; }
+.wstep .actions { justify-content: flex-start; padding-top: 0; }
+.btn.wide { min-width: 12rem; }
+.wstep .hint { margin: 0; }
+.lives { flex: none; padding: .35rem .75rem; border-radius: .6rem; background: var(--sheet); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.lives b { color: var(--ink); } .lives.warn b { color: var(--miss); }
+.lives.bump { animation: bump .45s ease; }
+@keyframes bump { 30% { transform: scale(1.12); } }
+@media (max-width: 520px) { .listen .big-hear { width: 4.2rem; height: 4.2rem; } .wstep { padding: 1rem; } .btn.wide { flex: 1 1 100%; } .wstep .actions { justify-content: center; } .answer { flex-basis: 100%; } .answer-row .keys { width: 100%; } .answer-row .keys button { flex: 1; } }
+
+/* ---------- GAME UX: focus mode, word list, start lights, keyboard hints ---------- */
+.icon-btn { flex: none; width: 2.6rem; height: 2.6rem; border: 0; border-radius: .65rem; background: var(--sheet); color: var(--ink); display: grid; place-items: center; transition: background-color .15s ease, transform .1s ease; }
+.icon-btn:hover { background: var(--field-2); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn svg { width: 1.2rem; height: 1.2rem; }
+.icon-btn .off { display: none; }
+.icon-btn[aria-pressed="true"] .on { display: none; } .icon-btn[aria-pressed="true"] .off { display: block; }
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.btn.sm { min-height: 2.6rem; padding: 0 .9rem; font-size: .92rem; }
+.kbd { margin: .75rem 0 0; text-align: center; color: var(--muted); font-size: .82rem; }
+.kbd kbd { display: inline-block; min-width: 1.6em; padding: .05rem .4rem; border-radius: .35rem; background: var(--sheet); box-shadow: inset 0 -2px 0 var(--line-2), inset 0 0 0 1px var(--line); font: 600 .78rem var(--font); color: var(--ink); }
+@media (hover: none), (pointer: coarse) { .kbd { display: none; } }
+
+
+.dlg { width: min(40rem, calc(100vw - 1.5rem)); max-height: min(85dvh, 52rem); padding: 0; border: 0; border-radius: 1.5rem; background: var(--sheet); color: var(--ink); box-shadow: 0 1.5rem 4rem -1rem rgba(17, 24, 39, .35); }
+.dlg[open] { display: flex; flex-direction: column; animation: dlg-in .25s var(--ease); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(1rem) scale(.98); } }
+.dlg::backdrop { background: rgba(18, 18, 18, .4); }
+.dlg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.5rem .9rem; border-bottom: 1px solid var(--line); }
+.dlg-head h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; }
+.dlg-head .icon-btn { background: var(--field); }
+.dlg-sub { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
+.wlist { list-style: none; margin: 0; padding: .5rem 1rem; overflow-y: auto; counter-reset: w; }
+.wlist li { display: flex; align-items: center; gap: .9rem; padding: .65rem .5rem; border-bottom: 1px solid var(--line); counter-increment: w; }
+.wlist li:last-child { border-bottom: 0; }
+.wlist li div { display: grid; min-width: 0; }
+.wlist b { font-size: 1.1rem; font-weight: 700; letter-spacing: .01em; }
+.wlist span { color: var(--muted); font-size: .92rem; }
+.wplay { flex: none; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; transition: background-color .15s ease, transform .1s ease; }
+.wplay:hover { background: #D6E3FC; } .wplay:active { transform: scale(.92); }
+.wplay svg { width: 1.1rem; height: 1.1rem; }
+.dlg-foot { padding: .9rem 1.5rem 1.2rem; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; }
+@media (max-width: 520px) { .dlg-foot .btn { width: 100%; } }
+
+/* start lights: a dark housing with three lamps; red one by one, then all green */
+.flash .n.lights, .lamps { display: flex; gap: clamp(.7rem, 2.5vw, 1.4rem); padding: clamp(.7rem, 2vw, 1.1rem) clamp(1rem, 3vw, 1.6rem); border-radius: 1.4rem; background: #15181F; box-shadow: inset 0 -.3rem 0 rgba(0, 0, 0, .35); }
+.lamps i { width: clamp(2.6rem, 7vw, 4rem); aspect-ratio: 1; border-radius: 50%; background: #2B303B; box-shadow: inset 0 -.25rem 0 rgba(0, 0, 0, .35); transition: background-color .08s linear, box-shadow .08s linear; }
+.lamps i.red { background: #F0353B; box-shadow: 0 0 1.4rem rgba(240, 53, 59, .65), inset 0 -.25rem 0 rgba(0, 0, 0, .2); }
+.lamps i.go { background: #22C55E; box-shadow: 0 0 1.4rem rgba(34, 197, 94, .65), inset 0 -.25rem 0 rgba(0, 0, 0, .2); }
+.lights-label { font-size: 1rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; text-transform: none; }
+.lights .lamps i.go ~ .lights-label, .lights:has(i.go) .lights-label { color: var(--ok); }
+
+
+/* ---------- FULL SCREEN for the playing area ---------- */
+.stage { position: relative; }
+.fs-btn { position: absolute; top: .7rem; right: .7rem; z-index: 3; width: 2.5rem; height: 2.5rem; border: 0; border-radius: .65rem; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .15s ease, transform .1s ease; }
+.fs-btn:hover { background: #FFFFFF; } .fs-btn:active { transform: scale(.94); }
+.fs-btn svg { width: 1.15rem; height: 1.15rem; }
+.fs-btn .off { display: none; }
+.fs-btn[aria-pressed="true"] .on { display: none; } .fs-btn[aria-pressed="true"] .off { display: block; }
+#wStage > .fs-btn { top: 1.25rem; right: .5rem; }
+.stage:fullscreen, .stage.fs-fake { background: var(--sheet); display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: clamp(1rem, 3vw, 2.5rem); overflow: auto; }
+.stage.fs-fake { position: fixed; inset: 0; z-index: 100; }
+body.fs-lock { overflow: hidden; }
+.stage:fullscreen .fs-btn, .stage.fs-fake .fs-btn { position: fixed; top: max(1rem, env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); }
+#mStage:fullscreen .flash, #mStage.fs-fake .flash { flex: 1; min-height: 0; margin-top: 0; }
+#mStage:fullscreen .flash .n.num, #mStage.fs-fake .flash .n.num { font-size: min(45vh, 32vw); }
+#mStage:fullscreen .flash .n.res, #mStage.fs-fake .flash .n.res { font-size: min(30vh, 22vw); }
+#mStage:fullscreen .lamps i, #mStage.fs-fake .lamps i { width: min(12vh, 9vw); }
+#mStage:fullscreen .mrow input, #mStage.fs-fake .mrow input { flex-basis: 16rem; font-size: 2rem; min-height: 4rem; }
+#mStage:fullscreen .mrow .btn, #mStage.fs-fake .mrow .btn { min-height: 4rem; font-size: 1.2rem; padding: 0 2rem; }
+#wStage:fullscreen .wsteps, #wStage.fs-fake .wsteps, #wStage:fullscreen .finish, #wStage.fs-fake .finish { width: min(100%, 52rem); margin: 0 auto; }
+#wStage:fullscreen .wstep-head, #wStage.fs-fake .wstep-head { font-size: 1.35rem; }
+#wStage:fullscreen .listen .big-hear, #wStage.fs-fake .listen .big-hear { width: 6.5rem; height: 6.5rem; }
+#wStage:fullscreen .listen .big-hear svg, #wStage.fs-fake .listen .big-hear svg { width: 2.8rem; height: 2.8rem; }
+#wStage:fullscreen .listen-text b, #wStage.fs-fake .listen-text b { font-size: 1.35rem; }
+#wStage:fullscreen .answer, #wStage.fs-fake .answer { height: 4.6rem; font-size: 2.3rem; }
+#wStage:fullscreen .tile, #wStage.fs-fake .tile { min-width: 3.6rem; height: 4.4rem; font-size: 2.3rem; }
+#wStage:fullscreen .ask, #wStage.fs-fake .ask { font-size: 1.05rem; min-height: 2.8rem; }
+#wStage:fullscreen .btn, #wStage.fs-fake .btn { min-height: 3.6rem; font-size: 1.15rem; }
+/* memory: step-by-step answer */
+.verdict .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: .5rem; }
+.verdict .steps .st { padding: .2rem .55rem; border-radius: .45rem; background: rgba(255, 255, 255, .7); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.verdict .steps .st i { font-style: normal; font-weight: 500; color: var(--muted); }
+
+/* ---------- MORE HERO SECTIONS ---------- */
+.hero2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem 3rem; align-items: center; padding: clamp(1.5rem, 4vw, 3rem); }
+@media (max-width: 860px) { .hero2 { grid-template-columns: minmax(0, 1fr); } }
+.hero2 h2 { margin: .8rem 0 .7rem; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.hero2 p { color: #44506B; font-size: 1.05rem; max-width: 46ch; }
+.facts { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+@media (max-width: 520px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.facts li { background: var(--field); border-radius: .9rem; padding: .85rem 1rem; display: grid; gap: .1rem; }
+.facts b { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.facts span { color: var(--muted); font-size: .88rem; }
+.week { background: var(--accent-soft); border-radius: 1.1rem; padding: 1.25rem; display: grid; gap: .9rem; }
+.week-cap { color: #44506B; font-size: .88rem; }
+.week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 9rem; gap: .45rem; }
+.week .d { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; font-style: normal; }
+.week .d::before { content: ""; display: block; flex: none; height: calc(var(--h) * 7.4rem); border-radius: .45rem; background: #B9CDF8; transform-origin: bottom; }
+.week .d.now::before { background: var(--accent); }
+.week .d s { text-decoration: none; text-align: center; font-size: .78rem; color: var(--muted); margin-top: .35rem; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.promo { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: var(--r-sheet); color: var(--ink); text-decoration: none; transition: transform .15s ease; }
+.promo.blue { background: var(--accent-soft); } .promo.sun { background: #FFF4CC; }
+.promo h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+.promo p { color: #44506B; max-width: 40ch; }
+.promo .btn { margin-top: auto; }
+.promo:active { transform: scale(.98); }
+
+/* ---------- PHONE MOTION: reveal on scroll, bars grow, swipe cards ---------- */
+.rv { transform: translateY(1.5rem) scale(.98); opacity: .35; }
+[data-reveal] { transition: transform .55s var(--ease), opacity .55s var(--ease); }
+.week.grow .d::before { animation: bar-grow .7s var(--ease) backwards; }
+.week.grow .d:nth-child(2)::before { animation-delay: .05s; } .week.grow .d:nth-child(3)::before { animation-delay: .1s; } .week.grow .d:nth-child(4)::before { animation-delay: .15s; }
+.week.grow .d:nth-child(5)::before { animation-delay: .2s; } .week.grow .d:nth-child(6)::before { animation-delay: .25s; } .week.grow .d:nth-child(7)::before { animation-delay: .3s; }
+@keyframes bar-grow { from { transform: scaleY(.1); } }
+
+/* ---------- MOTION (tuned for phones: touch feedback, slides, flips) ---------- */
+.flipper { transform-box: fill-box; transform-origin: center; animation: card-flip 5s ease-in-out infinite; }
+.flipper.late { animation-delay: 2.5s; }
+@keyframes card-flip { 0%, 80%, 100% { transform: scaleX(1); } 88% { transform: scaleX(0); } }
+.home .banner, .home .side-card, .home .game-card { animation: rise .55s var(--ease) backwards; }
+.home .side-card:nth-child(1) { animation-delay: .06s; } .home .side-card:nth-child(2) { animation-delay: .12s; }
+.home .game-card:nth-child(1) { animation-delay: .1s; } .home .game-card:nth-child(2) { animation-delay: .18s; } .home .game-card:nth-child(3) { animation-delay: .26s; }
+@keyframes rise { from { transform: translateY(1rem); } }
+.game-card, .banner, .act, .chip, .btn, .ask, .keys button, .icon-back { -webkit-tap-highlight-color: transparent; }
+.game-card, .banner { transition: transform .15s ease; }
+.game-card:active, .banner:active { transform: scale(.98); }
+.btn:active:not(:disabled), .ask:active, .chip:active, .keys button:active, .icon-back:active { transform: scale(.96); }
+.btn, .ask, .chip, .keys button, .icon-back { transition: transform .1s ease, background-color .15s ease; }
+.tiles.ok .tile { animation: tile-flip .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+@keyframes tile-flip { 50% { transform: rotateX(90deg); } }
+@media (max-width: 760px) {
+  .view.enter { animation: slide-in .32s var(--ease); }
+  .flash .n.pop { animation: pop-phone .26s var(--ease); }
+}
+@keyframes slide-in { from { transform: translateX(1.5rem); opacity: .3; } }
+@keyframes pop-phone { from { transform: translateY(.8rem) scale(.9); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-sheet sheet">
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span></a>
+      <nav aria-label="Игры">
+        <a href="#bee" data-nav="bee">Spelling Bee</a>
+        <a href="#tabysh" data-nav="tabysh">Так табыш</a>
+        <a href="#memory" data-nav="memory">Memory mee</a>
+      </nav>
+      <div class="acts">
+        <button type="button" class="act" id="actRec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M16 5.5h2.5a2 2 0 0 1-2 3.5H16M8 5.5H5.5a2 2 0 0 0 2 3.5H8M12 13v4M8.5 20h7M9.5 17h5"/></svg>
+          Рекорды
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="vMenu" class="view">
+  <div class="wrap home">
+    <div class="hero-grid">
+      <a class="banner" href="#memory">
+        <div>
+          <span class="label lime kick">Тренировка памяти</span>
+          <h1>Тренируйте память и&nbsp;внимание по&nbsp;10&nbsp;минут в&nbsp;день</h1>
+          <p>Запоминайте трудные слова на русском и кыргызском и удерживайте в голове цепочки чисел. Рекорды покажут, как растёт результат.</p>
+          <span class="btn">Начать с Memory mee</span>
+        </div>
+        <svg class="ill" viewBox="0 0 220 170" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="700" text-anchor="middle"><g><rect x="10" y="8" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="41" y="60" font-size="40" fill="#121212">7</text></g><g class="flipper"><rect x="78" y="8" width="62" height="74" rx="12" fill="#121212"/><circle cx="94" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="94" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="94" cy="62" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="62" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="62" r="2.8" fill="#7EA6F6"/></g><g><rect x="146" y="8" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="177" y="60" font-size="40" fill="#121212">А</text></g><g><rect x="10" y="90" width="62" height="74" rx="12" fill="#2563EB"/><text x="41" y="142" font-size="40" fill="#FFFFFF">Ө</text></g><g><rect x="78" y="90" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="109" y="142" font-size="40" fill="#121212">3</text></g><g class="flipper late"><rect x="146" y="90" width="62" height="74" rx="12" fill="#121212"/><circle cx="162" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="162" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="162" cy="144" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="144" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="144" r="2.8" fill="#7EA6F6"/></g></svg>
+      </a>
+      <div class="side">
+        <section class="sheet side-card" aria-labelledby="howTitle">
+          <h2 id="howTitle">Как заниматься</h2>
+          <ol class="how">
+            <li>Выберите упражнение</li>
+            <li>Занимайтесь 10 минут в день</li>
+            <li>Побивайте свой рекорд</li>
+          </ol>
+        </section>
+        <section class="sheet side-card" id="records" aria-labelledby="recTitle">
+          <h2 id="recTitle">Ваши рекорды</h2>
+          <ul class="rec-list">
+            <li><span>Spelling Bee</span><span><span class="v" id="recBee"></span> <span class="u" id="recBeeU">ещё не играли</span></span></li>
+            <li><span>Так табыш</span><span><span class="v" id="recTab"></span> <span class="u" id="recTabU">ещё не играли</span></span></li>
+            <li><span>Memory mee</span><span><span class="v" id="recMem"></span> <span class="u" id="recMemU">ещё не играли</span></span></li>
+          </ul>
+          <p class="rec-note">Рекорд — самая длинная серия верных ответов подряд. Он хранится в&nbsp;этом браузере.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="sheet games-sheet" id="games" data-reveal aria-labelledby="gamesTitle">
+      <div class="sheet-head"><h2 id="gamesTitle">Упражнения</h2></div>
+      <div class="games">
+        <a class="game-card" href="#memory">
+          <span class="art memory"><span class="label rose">Память</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="800" text-anchor="middle">
+  <text x="80" y="156" font-size="150" fill="#121212" letter-spacing="-6">7</text>
+  <text x="178" y="90" font-size="68" fill="#2563EB" letter-spacing="-3">12</text>
+  <text x="176" y="168" font-size="58" fill="#93B0F0">5</text>
+</svg></span>
+          <span class="meta">7 режимов · от сложения до деления</span>
+          <h3>Memory mee</h3>
+          <span class="desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
+          <span class="btn">Начать</span>
+        </a>
+        <a class="game-card" href="#bee">
+          <span class="art bee"><span class="label sun">Русский</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true">
+  <ellipse cx="122" cy="178" rx="62" ry="7" fill="#1F2430" fill-opacity=".08"/>
+  <ellipse cx="98" cy="58" rx="22" ry="36" transform="rotate(-28 98 58)" fill="#C9DAFB"/>
+  <g transform="rotate(-12 115 118)">
+    <clipPath id="beeBodyClip"><ellipse cx="112" cy="118" rx="64" ry="47"/></clipPath>
+    <ellipse cx="112" cy="118" rx="64" ry="47" fill="#FFC531"/>
+    <g clip-path="url(#beeBodyClip)">
+      <rect x="84" y="60" width="17" height="120" fill="#1F2430"/>
+      <rect x="116" y="60" width="17" height="120" fill="#1F2430"/>
+      <ellipse cx="112" cy="160" rx="70" ry="14" fill="#E0A100" fill-opacity=".45"/>
+      <ellipse cx="96" cy="94" rx="30" ry="9" fill="#FFFFFF" fill-opacity=".38"/>
+    </g>
+    <path d="M50 112 L32 119 L50 126 Z" fill="#1F2430"/>
+  </g>
+  <circle cx="174" cy="98" r="35" fill="#1F2430"/>
+  <circle cx="186" cy="92" r="10" fill="#FFFFFF"/>
+  <circle cx="189" cy="93" r="5" fill="#1F2430"/>
+  <circle cx="191" cy="90" r="1.8" fill="#FFFFFF"/>
+  <path d="M164 66 C160 50 164 38 174 32 M184 68 C190 54 200 48 210 48" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="174" cy="32" r="5" fill="#1F2430"/><circle cx="210" cy="48" r="5" fill="#1F2430"/>
+  <ellipse cx="128" cy="52" rx="20" ry="33" transform="rotate(14 128 52)" fill="#E6EEFD" fill-opacity=".96"/>
+  <path d="M124 30 C128 42 130 54 128 70" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+</svg></span>
+          <span class="meta">36 слов · 3 уровня</span>
+          <h3>Spelling Bee</h3>
+          <span class="desc">Запоминайте, как пишутся трудные слова</span>
+          <span class="btn">Начать</span>
+        </a>
+        <a class="game-card" href="#tabysh">
+          <span class="art tabysh"><span class="label lime">Кыргызча</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true">
+  <ellipse cx="120" cy="184" rx="70" ry="7" fill="#1F2430" fill-opacity=".08"/>
+  <path d="M68 152 C64 112 80 62 110 30 Q120 20 130 30 C160 62 176 112 172 152 Z" fill="#FFFFFF"/>
+  <path d="M120 24 Q125 26 130 30 C160 62 176 112 172 152 L120 152 Z" fill="#E7EBF2"/>
+  <path d="M68 152 C64 112 80 62 110 30 Q120 20 130 30 C160 62 176 112 172 152" fill="none" stroke="#D5DBE5" stroke-width="2"/>
+  <path d="M120 27 C118 70 118 112 120 150" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <path d="M117 32 C100 64 92 104 92 150 M123 32 C140 64 148 104 148 150" fill="none" stroke="#C3CAD6" stroke-width="1.6"/>
+  <path d="M120 136c0-9-7-12-12-10s-7 8-3 10 7 0 6-3M120 136c0-9 7-12 12-10s7 8 3 10-7 0-6-3M120 136v-14" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M56 150 Q58 141 70 140 L116 145 L117 178 Q90 181 62 175 Q53 171 56 150 Z" fill="#1F2430"/>
+  <path d="M184 150 Q182 141 170 140 L124 145 L123 178 Q150 181 178 175 Q187 171 184 150 Z" fill="#1F2430"/>
+  <path d="M62 146 Q70 141 116 145 M178 146 Q170 141 124 145" fill="none" stroke="#3A4358" stroke-width="2"/>
+  <path d="M88 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M88 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3M152 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M152 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M120 24 C127 16 136 16 140 22" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M138 20 C146 24 148 34 143 42 C139 36 136 29 138 20 Z" fill="#1F2430"/>
+</svg></span>
+          <span class="meta">36 сөз · 3 уровня</span>
+          <h3>Так табыш</h3>
+          <span class="desc">Запоминайте кыргызские слова и буквы ң, ө, ү</span>
+          <span class="btn">Начать</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sheet hero2" data-reveal aria-labelledby="h2a">
+      <div class="hero2-text">
+        <span class="label sun">Как это работает</span>
+        <h2 id="h2a">Память тренируется, как мышца</h2>
+        <p>Короткие ежедневные занятия дают больше, чем редкие долгие. Когда вы удерживаете в голове цепочку чисел или восстанавливаете слово по буквам, работает рабочая память — та, что помогает решать задачи и запоминать новое.</p>
+        <ul class="facts">
+          <li><b>10 минут</b><span>в день достаточно</span></li>
+          <li><b>3 уровня</b><span>в каждом упражнении</span></li>
+          <li><b>0 регистраций</b><span>прогресс хранится в браузере</span></li>
+        </ul>
+      </div>
+      <div class="week" aria-label="Пример недели занятий">
+        <span class="week-cap">Пример недели</span>
+        <div class="week-row">
+          <i class="d on" style="--h:0.30"><s>Пн</s></i><i class="d on" style="--h:0.45"><s>Вт</s></i><i class="d on" style="--h:0.40"><s>Ср</s></i><i class="d on" style="--h:0.60"><s>Чт</s></i><i class="d on" style="--h:0.70"><s>Пт</s></i><i class="d on" style="--h:0.85"><s>Сб</s></i><i class="d now" style="--h:0.95"><s>Вс</s></i>
+        </div>
+        <span class="week-cap">Рекорд растёт, когда занимаетесь каждый день</span>
+      </div>
+    </section>
+
+    <div class="duo">
+      <a class="promo blue" href="#bee" data-reveal>
+        <span class="label lime">Слова</span>
+        <h2>Запоминайте, как пишется слово</h2>
+        <p>Spelling Bee и Так табыш учат удерживать слово целиком и восстанавливать его по буквам — на русском и кыргызском.</p>
+        <span class="btn">Открыть Spelling Bee</span>
+      </a>
+      <a class="promo sun" href="#memory" data-reveal>
+        <span class="label rose">Числа</span>
+        <h2>Держите цепочку чисел в голове</h2>
+        <p>Memory mee показывает числа по одному. Чтобы ответить, нужно удержать всю цепочку и сложить её в уме.</p>
+        <span class="btn">Открыть Memory mee</span>
+      </a>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-sheet sheet">
+        <span class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg>Слово и счёт</span>
+        <span>Упражнения для памяти и внимания.</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ WORD GAME (bee + tabysh) ============ -->
+<main id="vWord" class="view" hidden>
+  <div class="gwrap">
+    <div class="gtop">
+      <a class="icon-back" href="#" aria-label="Все игры">←</a>
+      <div class="pbar" aria-hidden="true"><i id="wProg"></i></div>
+      <span class="lives" id="pBells"></span>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h1 id="wTitle">Spelling Bee</h1><span class="count" id="wCount"></span></div>
+        <div class="head-actions">
+          <div class="seg" id="wRounds" role="group" aria-label="Уровень"></div>
+          <button type="button" class="btn ghost sm" id="wListBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            Список слов
+          </button>
+        </div>
+      </div>
+
+      <div class="stage" id="wStage">
+        <button type="button" class="fs-btn" data-stage-fs="wStage" aria-pressed="false" aria-label="На весь экран" title="На весь экран (F)">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+          </button>
+      <div id="wPlay" class="wsteps">
+        <section class="wstep" aria-labelledby="wSt1">
+          <h2 class="wstep-head" id="wSt1"><span class="num">1</span>Послушайте слово</h2>
+          <div class="listen">
+            <button type="button" class="big-hear" id="wHear" aria-label="Послушать слово">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            </button>
+            <div class="listen-text"><b id="wHearLabel">Нажмите, чтобы услышать слово</b><span id="wHearSub">Слушать можно сколько угодно раз</span></div>
+          </div>
+          <div class="hints">
+            <span class="hints-label">Подсказки</span>
+            <div class="asks" id="wAsks"></div>
+          </div>
+          <p class="reply" id="wCard" aria-live="polite" hidden><span class="q"></span><span class="a"></span></p>
+        </section>
+
+        <form class="wstep" id="wForm" autocomplete="off" aria-labelledby="wSt2">
+          <h2 class="wstep-head" id="wSt2"><span class="num">2</span>Напишите его</h2>
+          <div class="answer-row" id="wAnswerRow">
+            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="30" placeholder="Напишите слово здесь" aria-label="Ваш ответ">
+            <div class="keys" id="wKeys" hidden></div>
+          </div>
+          <div class="result" id="wResult" hidden>
+            <span class="tiles" id="wTiles" aria-hidden="true"></span>
+            <div id="wVerdict" aria-live="polite"></div>
+          </div>
+          <div class="actions">
+            <button class="btn wide" type="submit" id="wSubmit"></button>
+            <button class="linkbtn" type="button" id="wSkip"></button>
+          </div>
+          <p class="hint" id="wHint"></p>
+        </form>
+      </div>
+      <div class="finish" id="wFinish" hidden></div>
+      </div>
+    </section>
+
+    <p class="kbd"><kbd>Пробел</kbd> услышать слово · <kbd>Enter</kbd> проверить · <kbd>F</kbd> на весь экран</p>
+    <div class="stats">
+      <span class="stat">верно <b id="pOk">0</b></span>
+      <span class="stat">серия <b id="pStreak">0</b></span>
+      <span class="stat">рекорд <b id="pBest">0</b></span>
+    </div>
+
+    <details class="settings">
+      <summary>Звук</summary>
+      <div class="opts">
+        <label class="opt" for="oVoice"><input type="checkbox" id="oVoice"> Голос ведущего</label>
+        <label class="opt" for="oLetters"><input type="checkbox" id="oLetters"> Называть буквы при наборе</label>
+        <label class="opt" for="oFx"><input type="checkbox" id="oFx"> Звонок и сигналы</label>
+      </div>
+    </details>
+  </div>
+</main>
+
+<dialog class="dlg" id="wList" aria-labelledby="wListTitle">
+  <div class="dlg-head">
+    <div><h2 id="wListTitle">Список слов</h2><p class="dlg-sub" id="wListSub"></p></div>
+    <button type="button" class="icon-btn" id="wListClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ol class="wlist" id="wListItems"></ol>
+  <div class="dlg-foot"><button type="button" class="btn" id="wListGo">Начать проверку</button></div>
+</dialog>
+
+<!-- ============ MEMORY MEE ============ -->
+<main id="vMemory" class="view" hidden>
+  <div class="gwrap">
+    <div class="gtop">
+      <a class="icon-back" href="#" aria-label="Все игры">←</a>
+      <div class="pbar" aria-hidden="true"><i id="mProg"></i></div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h1>Memory mee</h1><span class="count" id="mDesc"></span></div>
+      </div>
+      <div class="modes" id="mModes" role="tablist" aria-label="Какие действия">
+        <button type="button" role="tab" data-m="plus">Только плюс</button>
+        <button type="button" role="tab" data-m="pm">Плюс и минус</button>
+        <button type="button" role="tab" data-m="mul">С умножением</button>
+        <button type="button" role="tab" data-m="mulOnly">Только умножение</button>
+        <button type="button" role="tab" data-m="div">С делением</button>
+        <button type="button" role="tab" data-m="divOnly">Только деление</button>
+        <button type="button" role="tab" data-m="all">Все действия</button>
+      </div>
+      <div class="mode-bar">
+        <div class="seg" id="mLevels" role="group" aria-label="Размер чисел">
+          <button type="button" data-d="1" aria-pressed="true">Однозначные</button>
+          <button type="button" data-d="2" aria-pressed="false">Двузначные</button>
+        </div>
+      </div>
+
+      <div class="stage" id="mStage">
+        <div class="flash" aria-live="assertive">
+          <button type="button" class="fs-btn" data-stage-fs="mStage" aria-pressed="false" aria-label="На весь экран" title="На весь экран (F)">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+          </button>
+          <div class="n msg" id="mNum">Нажмите «Старт»</div>
+          <div class="beads" id="mBeads" aria-hidden="true"></div>
+        </div>
+        <form class="mrow" id="mForm" autocomplete="off">
+          <button class="btn" type="button" id="mStart">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+            <span id="mStartLabel">Старт</span>
+          </button>
+          <input id="mInput" inputmode="numeric" pattern="[0-9]*" placeholder="Ответ" disabled maxlength="6" aria-label="Ваш ответ">
+          <button class="btn ghost" type="submit" id="mCheck" disabled>Проверить</button>
+        </form>
+        <div id="mVerdict" class="verdict" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <p class="kbd"><kbd>Пробел</kbd> старт · <kbd>Enter</kbd> проверить · <kbd>F</kbd> числа на весь экран</p>
+    <div class="stats" id="mStats"></div>
+
+    <details class="settings" id="mSettings" open>
+      <summary>Настройки</summary>
+      <div class="opts">
+        <label class="opt" for="mCount">Чисел <input type="range" id="mCount" min="3" max="15" step="1" value="5"><output id="mCountOut">5</output></label>
+        <label class="opt" for="mSpeed">Пауза <input type="range" id="mSpeed" min="0.4" max="2" step="0.1" value="1.2"><output id="mSpeedOut">1,2 с</output></label>
+      </div>
+    </details>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="audio/manifest.js"></script>
+<script>
+"use strict";
+const D = window.DATA;
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("sc-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("sc-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ================= SOUND =================
+   Voices: pre-recorded sprites, shipped as audio/<name>.js (base64 mp3) so a plain <script> loads them
+   from file:// and from the published site alike, then Web Audio plays exact slices with short fades.
+   Missing clip → browser speechSynthesis. Effects are synthesized. */
+const Sound = (() => {
+  let ctx = null, fxBus = null, tok = 0, active = null, muted = store.get("muted", false);
+  const sprites = {};
+  const FADE = 0.012;
+
+  function ac() {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C(); fxBus = ctx.createGain(); fxBus.gain.value = 0.9; fxBus.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function loadScript(name) {
+    return new Promise((res, rej) => {
+      if (window.AUDIO_DATA && window.AUDIO_DATA[name]) return res();
+      const s = document.createElement("script");
+      s.src = "audio/" + name + ".js"; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  function sprite(name) {
+    return sprites[name] ||= loadScript(name).then(() => {
+      const bin = atob(window.AUDIO_DATA[name]), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      delete window.AUDIO_DATA[name];
+      const a = ac();
+      return a ? new Promise((res, rej) => a.decodeAudioData(bytes.buffer, res, rej)) : null;
+    }).catch(() => null);
+  }
+  function textFor(key) {
+    const [g, t, w] = key.split(":");
+    const row = rounds => { for (const r of rounds) for (const x of r.words) if (x[0] === w) return x; return [w]; };
+    if (g === "bee") { const x = row(D.bee.rounds); return { w, d: x[3], s: x[4], p: D.pos[x[1]], o: x[2] }[t]; }
+    if (g === "tab") { const x = row(D.tabysh.rounds); return { w, s: x[2], t: x[1] }[t]; }
+    if (t === "p") return D.phrases[g][w];
+    if (t === "l") return (g === "ru" ? D.ruLetters : D.kyLetters)[w] || w;
+    return w;
+  }
+  function browser(key) {
+    return new Promise(res => {
+      const s = window.speechSynthesis; if (!s) return res();
+      const u = new SpeechSynthesisUtterance(textFor(key) || "");
+      const v = s.getVoices().find(v => /^ru/i.test(v.lang)); if (v) u.voice = v;
+      u.lang = "ru-RU"; u.rate = 0.95; u.onend = u.onerror = () => res();
+      active = { stop() { s.cancel(); res(); } };
+      s.speak(u);
+    });
+  }
+  async function play(key, t) {
+    const c = window.AUDIO && window.AUDIO[key];
+    if (!c) return browser(key);
+    const [name, start, dur] = c;
+    const buf = await sprite(name);
+    if (t !== tok) return;
+    if (!buf) return browser(key);
+    return new Promise(res => {
+      const a = ac(), src = a.createBufferSource(), g = a.createGain(), now = a.currentTime;
+      src.buffer = buf; src.connect(g).connect(a.destination);
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + FADE);
+      src.onended = () => res();
+      src.start(now, start, dur + 0.02);
+      active = { stop() { const n = a.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(0, n + FADE); try { src.stop(n + FADE + 0.005); } catch (e) {} res(); } };
+    });
+  }
+  function stop() {
+    tok++;
+    if (active) { active.stop(); active = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    document.querySelectorAll(".speaking").forEach(b => b.classList.remove("speaking"));
+  }
+  async function say(keys, btn) {
+    stop(); if (muted) return; ac();
+    const t = tok;
+    if (btn) btn.classList.add("speaking");
+    for (const k of keys) { if (t !== tok) return; await play(k, t); }
+    if (btn && t === tok) btn.classList.remove("speaking");
+  }
+
+  function tone(f, at, dur, type = "sine", gain = 0.2) {
+    const a = ac(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g).connect(fxBus); o.start(at); o.stop(at + dur + 0.05);
+  }
+  const FX = {
+    // judge's desk bell: fundamental plus inharmonic partials of a struck bell
+    bell(n = 1) { const a = ac(); if (!a) return; for (let k = 0; k < n; k++) { const t = a.currentTime + k * 0.45; [[1, .22, 1.8], [2.76, .09, 1.1], [5.4, .05, .6], [8.93, .025, .35]].forEach(([m, g, d]) => tone(1320 * m, t, d, "sine", g)); } },
+    chime() { const a = ac(); if (!a) return; const t = a.currentTime; tone(659.25, t, .35, "triangle", .18); tone(987.77, t + .12, .6, "triangle", .18); tone(1318.5, t + .24, .8, "sine", .08); },
+    fanfare() { const a = ac(); if (!a) return; const t = a.currentTime; [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, t + i * .13, .5, "triangle", .16)); },
+    // komuz-like pluck: decaying sawtooth through a closing low-pass
+    pluck(f = 392, delay = 0) {
+      const a = ac(); if (!a) return; const t = a.currentTime + delay;
+      const o = a.createOscillator(), lp = a.createBiquadFilter(), g = a.createGain();
+      o.type = "sawtooth"; o.frequency.value = f; lp.type = "lowpass";
+      lp.frequency.setValueAtTime(2400, t); lp.frequency.exponentialRampToValueAtTime(300, t + .5);
+      g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.0001, t + .7);
+      o.connect(lp).connect(g).connect(fxBus); o.start(t); o.stop(t + .75);
+    },
+    tick() { const a = ac(); if (a) tone(1900, a.currentTime, .05, "square", .03); },
+    // start lights: three short low beeps, then one long high "go"
+    lamp() { const a = ac(); if (a) { tone(587, a.currentTime, .16, "square", .045); tone(1174, a.currentTime, .12, "sine", .03); } },
+    go() { const a = ac(); if (!a) return; const t = a.currentTime; tone(1175, t, .55, "square", .05); tone(587, t, .55, "sine", .06); }
+  };
+  return { say, stop, unlock: ac, fx: (n, ...a) => { if (!muted) FX[n](...a); }, isMuted: () => muted, setMuted(v) { muted = v; store.set("muted", v); if (v) stop(); }, preload: names => { if (window.AUDIO) names.forEach(sprite); } };
+})();
+
+
+
+/* ================= ROUTER ================= */
+const VIEWS = { "": "vMenu", bee: "vWord", tabysh: "vWord", memory: "vMemory" };
+const TITLES = { bee: "Spelling Bee", tabysh: "Так табыш", memory: "Memory mee" };
+function renderRecords() {
+  const set = (id, n, unit) => { $(id).textContent = n || ""; $(id + "U").textContent = n ? unit : "ещё не играли"; };
+  const words = n => new Intl.PluralRules("ru").select(n) === "one" ? "слово подряд" : ["few"].includes(new Intl.PluralRules("ru").select(n)) ? "слова подряд" : "слов подряд";
+  const b = store.get("bee-best", 0), t = store.get("tabysh-best", 0), m = store.get("m-best", 0);
+  set("recBee", b, words(b)); set("recTab", t, words(t)); set("recMem", m, "верных ответов подряд");
+}
+Sound.setMuted(false);
+$("actRec").onclick = () => {
+  const go = () => $("records").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  if (location.hash.slice(1)) { location.hash = ""; setTimeout(go, 60); } else go();
+};
+// phones and tablets: sections slide up as they scroll into view; week bars grow
+(function reveal() {
+  const els = [...document.querySelectorAll("[data-reveal]")];
+  const week = document.querySelector(".week");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove("rv");
+    if (e.target.contains(week)) week.classList.add("grow");
+    io.unobserve(e.target);
+  }), { threshold: 0.15 });
+  els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add("rv"); io.observe(el); });
+})();
+// full screen for the playing area itself (numbers / the two word steps); in-page fallback if the browser refuses
+const Stage = (() => {
+  let fake = null;
+  const cur = () => document.fullscreenElement || fake;
+  function sync() {
+    const on = !!cur();
+    document.querySelectorAll("[data-stage-fs]").forEach(b => { b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Выйти из полноэкранного режима" : "На весь экран"); b.title = on ? "Выйти (Esc)" : "На весь экран (F)"; });
+  }
+  function useFake(el) { fake = el; el.classList.add("fs-fake"); document.body.classList.add("fs-lock"); sync(); }
+  function enter(el) {
+    if (!el.requestFullscreen) return useFake(el);
+    let settled = false;
+    el.requestFullscreen().then(() => { settled = true; sync(); }, () => { settled = true; useFake(el); });
+    setTimeout(() => { if (!settled && !document.fullscreenElement && !fake) useFake(el); }, 400);
+  }
+  function exit() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (fake) { fake.classList.remove("fs-fake"); fake = null; document.body.classList.remove("fs-lock"); }
+    sync();
+  }
+  function toggle(el) { cur() ? exit() : enter(el); }
+  document.addEventListener("click", e => { const b = (e.target instanceof Element ? e.target : document.body).closest("[data-stage-fs]"); if (b) toggle($(b.dataset.stageFs)); });
+  document.addEventListener("fullscreenchange", sync);
+  return { toggle, exit, cur };
+})();
+document.addEventListener("keydown", e => {
+  const game = document.body.dataset.game;
+  if (!game || e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = (e.target instanceof Element ? e.target : document.body).closest("input, textarea");
+  if (e.code === "Escape" && Stage.cur() && !document.fullscreenElement) { Stage.exit(); return; }
+  if (e.code === "KeyF" && !typing && !$("wList").open) { e.preventDefault(); Stage.toggle($(game === "memory" ? "mStage" : "wStage")); return; }
+  if (game === "memory") Memory.hotkey(e);
+  else Word.hotkey(e);
+});
+let firstRoute = true, navTok = 0;
+function route() {
+  const h = location.hash.slice(1), game = h in VIEWS ? h : "";
+  navTok++;
+  Sound.stop(); Memory.stop();
+  document.body.dataset.game = game;
+  for (const id of ["vMenu", "vWord", "vMemory"]) {
+    const el = $(id), show = VIEWS[game] === id;
+    el.hidden = !show;
+    if (show && !firstRoute) replay(el, "enter");
+  }
+  document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === game ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = game ? TITLES[game] + " · Слово и счёт" : "Слово и счёт";
+  if (game === "bee" || game === "tabysh") Word.open(game);
+  if (!game) renderRecords();
+  Stage.exit();
+  if (game === "memory") Memory.refresh();
+  if (!firstRoute) window.scrollTo(0, 0);
+  firstRoute = false;
+}
+window.addEventListener("hashchange", route);
+
+/* ================= WORD GAME (Spelling Bee + Так табыш) ================= */
+const opts = Object.assign({ voice: true, letters: true, fx: true }, store.get("opts", {}));
+const fx = (n, ...a) => { if (opts.fx) Sound.fx(n, ...a); };
+const voice = (keys, btn) => { if (opts.voice) Sound.say(keys, btn); };
+[["oVoice", "voice"], ["oLetters", "letters"], ["oFx", "fx"]].forEach(([id, k]) => {
+  $(id).checked = opts[k];
+  $(id).onchange = e => { opts[k] = e.target.checked; store.set("opts", opts); if (k === "voice" && !opts.voice) Sound.stop(); };
+});
+
+const Word = (() => {
+  const LIVES = 3;
+  const mask = (sent, w) => {
+    const stem = w.toLowerCase().slice(0, Math.max(3, w.length - 3)), punct = /[«»!.,?]/g;
+    return sent.split(/(\s+)/).map(tok => tok.toLowerCase().replace(punct, "").startsWith(stem) ? tok.replace(/[^\s«»!.,?]+/, "…") : tok).join("");
+  };
+  const CFG = {
+    bee: {
+      title: "Spelling Bee", rounds: D.bee.rounds, sprites: ["ru_bee", "ru_abc"],
+      roundLabel: i => "Уровень " + (i + 1), count: (i, n) => `Слово ${i} из ${n}`,
+      intro: "", heard: "", noVoice: "Голос выключен — включите его внизу, в «Звук».",
+      hint: "Вместо «ё» можно писать «е».",
+      check: "Проверить", skip: "Пропустить", next: "Следующее слово", results: "Итоги",
+      ok: "Верно!", wrong: "Неверно", skipped: "Пропущено",
+      asks: [["w", "Повторить слово"], ["d", "Что значит"], ["s", "В предложении"], ["p", "Часть речи"], ["o", "Откуда слово"]],
+      answer: (t, [w, pos, origin, d, s]) => ({ w: ["", ""], d: ["Значение:", d], s: ["Пример:", mask(s, w)], p: ["Часть речи:", D.pos[pos].replace(".", "")], o: ["", origin] }[t]),
+      same: (a, b) => a.toLowerCase().replace(/ё/g, "е") === b.toLowerCase().replace(/ё/g, "е"),
+      key: (t, w) => `bee:${t}:${w}`, letter: ch => "ru:l:" + ch, phrase: k => "ru:p:" + k,
+      allowed: /[а-яё\-]/i, keys: [], meaningKey: "d", correctFx: () => fx("chime")
+    },
+    tabysh: {
+      title: "Так табыш", rounds: D.tabysh.rounds, sprites: ["ky_main", "ru_tr"],
+      roundLabel: i => "Уровень " + (i + 1), count: (i, n) => `Слово ${i} из ${n}`,
+      intro: "", heard: "", noVoice: "Голос выключен — включите его внизу, в «Звук».",
+      hint: "Буквы ң, ө, ү — кнопками рядом с полем. Слова на кыргызском, подсказки на русском.",
+      check: "Проверить", skip: "Пропустить", next: "Следующее слово", results: "Итоги",
+      ok: "Верно!", wrong: "Неверно", skipped: "Пропущено",
+      asks: [["w", "Повторить слово"], ["t", "Перевод"], ["s", "Пример на кыргызском"]],
+      answer: (t, [w, tr, s]) => ({ w: ["", ""], t: ["Перевод:", tr], s: ["Пример:", mask(s, w)] }[t]),
+      same: (a, b) => a.toLowerCase() === b.toLowerCase(),
+      key: (t, w) => `tab:${t}:${w}`, letter: ch => "ky:l:" + ch, phrase: k => "ky:p:" + k,
+      allowed: /[а-яёңөү\-]/i, keys: ["ң", "ө", "ү"], meaningKey: "t", correctFx: () => { fx("pluck", 392); fx("pluck", 523.25, .14); }
+    }
+  };
+  const S = { game: "bee", c: CFG.bee, round: 0, queue: [], i: 0, ok: 0, streak: 0, miss: 0, log: [], answered: false, typed: 0 };
+  const cur = () => S.queue[S.i];
+  const word = () => cur()[0];
+  const isLast = () => S.miss >= LIVES || S.i === S.queue.length - 1;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const plural = (n, one, few, many) => { const r = new Intl.PluralRules("ru").select(n); return n + " " + (r === "one" ? one : r === "few" ? few : many); };
+  const bellSvg = cls => `<svg viewBox="0 0 24 24" class="${cls}" fill="currentColor" aria-hidden="true"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.6A6 6 0 0 1 18 11v4l2 2v1H4v-1l2-2v-4a6 6 0 0 1 4.5-5.9v-.6A1.5 1.5 0 0 1 12 3zm-2 16h4a2 2 0 0 1-4 0z"/></svg>`;
+
+  function open(game) {
+    S.game = game; const c = S.c = CFG[game];
+    $("wTitle").textContent = c.title;
+    $("wHint").textContent = c.hint; $("wSkip").textContent = c.skip;
+    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.roundLabel(i)}</button>`).join("");
+    $("wAsks").innerHTML = c.asks.map(([t, a]) => `<button type="button" class="ask" data-t="${t}">${a}</button>`).join("");
+    $("wKeys").hidden = !c.keys.length;
+    $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="Буква ${k}">${k}</button>`).join("");
+    Sound.preload(c.sprites);
+    start(Math.min(store.get(game + "-round", 0), c.rounds.length - 1));
+  }
+  function start(r, words) {
+    S.round = r; store.set(S.game + "-round", r);
+    Object.assign(S, { queue: shuffle(words || S.c.rounds[r].words), i: 0, ok: 0, streak: 0, miss: 0, log: [], record: false, bestAtStart: store.get(S.game + "-best", 0) });
+    document.querySelectorAll("#wRounds button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === r));
+    $("wPlay").hidden = false; $("wFinish").hidden = true;
+    Sound.stop(); load();
+  }
+  function load() {
+    S.answered = false; S.typed = 0;
+    const inp = $("wInput"); inp.value = ""; inp.disabled = false;
+    $("wAnswerRow").hidden = false; $("wResult").hidden = true; $("wTiles").className = "tiles"; $("wTiles").innerHTML = "";
+    document.querySelectorAll(".ask").forEach(b => b.setAttribute("aria-pressed", "false"));
+    $("wCard").hidden = true;
+    $("wHearLabel").textContent = "Нажмите, чтобы услышать слово"; $("wHearSub").textContent = "Слушать можно сколько угодно раз";
+    $("wSubmit").textContent = S.c.check; $("wSkip").hidden = false;
+    side();
+  }
+  function reply(q, a) { const el = $("wCard"); el.hidden = !(q || a); el.querySelector(".q").textContent = q; el.querySelector(".a").textContent = a; replay(el, "flash-in"); }
+  function tiles(text, { animateLast = false, marks = null } = {}) {
+    const chars = [...text];
+    const html = chars.map((ch, i) => `<span class="tile${animateLast && i === chars.length - 1 ? " new" : ""}${marks && marks[i] ? " " + marks[i] : ""}" style="--i:${i}">${ch === " " ? "&nbsp;" : esc(ch.toUpperCase())}</span>`).join("");
+    $("wTiles").innerHTML = html;
+  }
+  function side(rangBell = false) {
+    $("wProg").style.width = ((S.i + (S.answered ? 1 : 0)) / S.queue.length * 100) + "%";
+    $("wCount").textContent = S.c.count(S.i + 1, S.queue.length);
+    $("pOk").textContent = S.ok; $("pStreak").textContent = S.streak; $("pBest").textContent = store.get(S.game + "-best", 0);
+    const lv = $("pBells");
+    lv.innerHTML = `Ошибки <b>${S.miss}</b> из ${LIVES}`; lv.classList.toggle("warn", S.miss >= LIVES - 1);
+    lv.title = "После трёх ошибок раунд заканчивается";
+    if (rangBell) replay(lv, "bump");
+  }
+  function hear() {
+    if (!opts.voice) { reply("", S.c.noVoice); return; }
+    Sound.say([S.c.phrase("your"), S.c.key("w", word())], $("wHear"));
+    $("wHearLabel").textContent = "Слово прозвучало"; $("wHearSub").textContent = "Нажмите ещё раз, чтобы повторить";
+    $("wInput").focus({ preventScroll: true });
+  }
+  function ask(t, btn) {
+    const [q, a] = S.c.answer(t, cur());
+    btn.setAttribute("aria-pressed", "true");
+    if (t === "w") { if (!opts.voice) reply("", S.c.noVoice); }
+    else reply(q, a);
+    voice([S.c.key(t, word())], t === "w" ? $("wHear") : null);
+    $("wInput").focus({ preventScroll: true });
+  }
+  function typed(el) {
+    const clean = [...el.value].filter(ch => S.c.allowed.test(ch)).join("");
+    if (clean !== el.value) el.value = clean;
+    const grew = clean.length > S.typed;
+    if (grew) {
+      const ch = clean[clean.length - 1].toLowerCase();
+      if (opts.voice && opts.letters && /[^\s-]/.test(ch)) Sound.say([S.c.letter(ch)]);
+      else fx("tick");
+    }
+    S.typed = clean.length;
+  }
+  function judge(answer) {
+    const c = S.c, w = word(), ok = !!answer && c.same(answer, w);
+    S.answered = true; $("wInput").disabled = true; $("wSkip").hidden = true;
+    S.log.push({ w, typed: answer, ok });
+    const v = $("wVerdict"); v.hidden = false; $("wAnswerRow").hidden = true; $("wResult").hidden = false;
+    // after any answer, show what the word means: that is what makes it stick
+    const [mq, ma] = c.answer(c.meaningKey, cur()); reply(mq, ma);
+    if (ok) {
+      tiles(w);
+      S.ok++; S.streak++;
+      if (S.streak > store.get(S.game + "-best", 0)) { store.set(S.game + "-best", S.streak); if (S.streak > S.bestAtStart) S.record = true; }
+      $("wTiles").className = "tiles ok";
+      const yo = answer.toLowerCase() !== w.toLowerCase() ? ` Пишется через «ё».` : "";
+      v.className = "verdict"; v.innerHTML = `<strong>${c.ok}</strong>${yo}`;
+      c.correctFx(); buzz(25);
+      const nav = navTok; setTimeout(() => { if (nav === navTok) voice([c.phrase("correct")]); }, 250);
+    } else {
+      S.miss++; S.streak = 0;
+      // show the right spelling; only the letters that differ from the answer are red
+      const typedChars = [...(answer || "").toLowerCase().replace(/ё/g, S.game === "bee" ? "е" : "ё")];
+      const marks = [...w.toLowerCase()].map((ch, i) => (S.game === "bee" ? ch.replace("ё", "е") : ch) === typedChars[i] ? "" : "bad");
+      tiles(w, { marks });
+      replay($("wTiles"), "miss"); $("wTiles").className = "tiles miss";
+      v.className = "verdict miss";
+      v.innerHTML = `<strong>${answer ? c.wrong : c.skipped}</strong>${answer ? `Вы написали: <b class="typed">${esc(answer)}</b>. Красным — буквы, где ошибка.` : "Запомните, как пишется это слово."}`;
+      fx("bell"); buzz([60, 40, 60]);
+      const letters = [...w].filter(ch => /[^\s-]/.test(ch)).map(c.letter);
+      const lead = S.game === "bee" && !answer ? "skip" : "wrong";
+      const nav = navTok; setTimeout(() => { if (nav === navTok) voice([c.phrase(lead), ...letters, c.key("w", w)]); }, 700);
+    }
+    $("wSubmit").textContent = isLast() ? c.results : c.next;
+    side(!ok); $("wSubmit").focus();
+  }
+  function next() {
+    if (isLast()) return finish();
+    S.i++; load(); $("wHear").focus();
+  }
+  function finish() {
+    const c = S.c, out = S.miss >= LIVES, missed = S.log.filter(r => !r.ok).map(r => r.w), total = S.log.length;
+    $("wPlay").hidden = true; const f = $("wFinish"); f.hidden = false;
+    f.innerHTML = `${S.record ? `<span class="label lime">Новый рекорд: ${plural(store.get(S.game + "-best", 0), "слово", "слова", "слов")} подряд</span>` : ""}
+      <div class="score"><b>${S.ok}</b><span>из ${total}</span></div>
+      <h2>${out ? "Три ошибки — раунд окончен" : S.ok === total ? "Без единой ошибки" : "Раунд пройден"}</h2>
+      <p>${missed.length ? "Повторите слова с ошибками — так они запомнятся быстрее." : "Все слова записаны верно. Попробуйте следующий уровень."}</p>
+      <ul class="wordlist">${S.log.map(r => `<li class="${r.ok ? "" : "x"}">${esc(r.w)}</li>`).join("")}</ul>
+      <div class="row">
+        ${missed.length ? `<button class="btn" type="button" id="wReview">Повторить ошибки</button>` : ""}
+        <button class="btn ${missed.length ? "ghost" : ""}" type="button" id="wAgain">Сыграть снова</button>
+      </div>`;
+    fx(out ? "bell" : "fanfare", out ? 3 : undefined);
+    voice([c.phrase(out ? "out" : "done")]);
+    const words = c.rounds[S.round].words.filter(x => missed.includes(x[0]));
+    const rv = $("wReview");
+    if (rv) rv.onclick = () => start(S.round, words);
+    $("wAgain").onclick = () => start(S.round);
+    (rv || $("wAgain")).focus();
+  }
+
+  $("wRounds").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (b) start(+b.dataset.r); };
+  $("wHear").onclick = hear;
+  // word list: read and listen to the whole level before testing yourself
+  function openList() {
+    const c = S.c, r = c.rounds[S.round], meaning = x => S.game === "bee" ? x[3] : x[1];
+    $("wListTitle").textContent = "Список слов · " + c.roundLabel(S.round);
+    $("wListSub").textContent = `${r.words.length} ${plural(r.words.length, "слово", "слова", "слов").split(" ")[1]}. Прочитайте и прослушайте, потом проверьте себя.`;
+    $("wListItems").innerHTML = r.words.map(x => `<li><button type="button" class="wplay" data-w="${esc(x[0])}" aria-label="Послушать «${esc(x[0])}»"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button><div><b>${esc(x[0])}</b><span>${esc(meaning(x))}</span></div></li>`).join("");
+    Sound.preload(c.sprites);
+    const d = $("wList"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+  function closeList() { const d = $("wList"); Sound.stop(); if (d.close) d.close(); else d.removeAttribute("open"); }
+  $("wListBtn").onclick = openList;
+  $("wListClose").onclick = closeList;
+  $("wListGo").onclick = () => { closeList(); start(S.round); $("wHear").focus(); };
+  $("wList").addEventListener("click", e => {
+    const b = (e.target instanceof Element ? e.target : document.body).closest(".wplay");
+    if (b) { Sound.unlock(); Sound.say([S.c.key("w", b.dataset.w)]); return; }
+    if (e.target === $("wList")) closeList();   // click on the backdrop
+  });
+  function hotkey(e) {
+    if (e.code !== "Space" || S.answered || $("wList").open || !$("wFinish").hidden) return false;
+    if ((e.target instanceof Element ? e.target : document.body).closest("button, a, [role=tab]")) return false;
+    e.preventDefault(); hear(); return true;
+  }
+  $("wAsks").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest(".ask"); if (b) ask(b.dataset.t, b); };
+  $("wKeys").onclick = e => {
+    const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (!b || S.answered) return;
+    const inp = $("wInput"); inp.value += b.dataset.k; inp.focus(); typed(inp);
+  };
+  $("wInput").addEventListener("input", e => typed(e.target));
+  $("wForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (S.answered) return next();
+    const a = $("wInput").value.trim();
+    if (!a) return $("wInput").focus();
+    judge(a);
+  });
+  $("wSkip").onclick = () => { if (!S.answered) judge(""); };
+  return { open, hotkey };
+})();
+
+/* ================= MEMORY MEE: flash mental arithmetic =================
+   Numbers appear one by one, each with its action (+ − × ÷). Count step by step, in order.
+   Every result stays a whole number ≥ 0; division always divides evenly. */
+const Memory = (() => {
+  const MODES = {
+    plus:    { ops: ["+"],                desc: "Числа появляются по одному — сложите их в уме" },
+    pm:      { ops: ["+", "−"],           desc: "Прибавляйте и вычитайте по порядку, шаг за шагом" },
+    mul:     { ops: ["+", "−", "×"],      need: "×", desc: "Плюс, минус и умножение — считайте по порядку, шаг за шагом" },
+    mulOnly: { ops: ["×"],                desc: "Умножайте результат на каждое новое число. Цепочка короче, чтобы ответ не стал огромным" },
+    div:     { ops: ["+", "−", "÷"],      need: "÷", desc: "Плюс, минус и деление — считайте по порядку. Всё делится нацело" },
+    divOnly: { ops: ["÷"],                desc: "Делите результат на каждое новое число. Всё делится нацело" },
+    all:     { ops: ["+", "−", "×", "÷"], need: "×÷", desc: "Все четыре действия — считайте по порядку, шаг за шагом" }
+  };
+  const o = Object.assign({ op: "pm", count: 5, speed: 1.2, digits: 1 }, store.get("mopts2", {}));
+  if (!MODES[o.op]) o.op = "pm";
+  const S = { run: 0, running: false, seq: [], sum: 0, ok: 0, total: 0, streak: 0 };
+  const save = () => store.set("mopts2", o);
+  const secs = v => String(v).replace(".", ",") + " с";
+  const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const prog = f => { $("mProg").style.width = Math.max(0, Math.min(1, f)) * 100 + "%"; };
+  const bestKey = () => "m-best-" + o.op;
+  const apply = (t, { op, n }) => op === "+" ? t + n : op === "−" ? t - n : op === "×" ? t * n : t / n;
+  const show = (s, i) => i === 0 ? String(s.n) : s.op + s.n;
+
+  function msg(t, cls = "msg") { const n = $("mNum"); n.className = "n " + cls; n.textContent = t; replay(n, "pop"); }
+  function busy(v) { $("vMemory").classList.toggle("running", v); }
+  function stats() {
+    $("mStats").innerHTML = `<span class="stat">подряд <b>${S.streak}</b></span><span class="stat">верно <b>${S.ok} из ${S.total}</b></span><span class="stat">рекорд <b>${store.get(bestKey(), 0)}</b></span>`;
+  }
+
+  /* ---------- operation tabs and number size ---------- */
+  function setOp(m, { focus = false } = {}) {
+    stop(); o.op = m; save(); S.streak = 0; prog(0);
+    document.querySelectorAll("#mModes [data-m]").forEach(b => { const on = b.dataset.m === m; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    $("mDesc").textContent = MODES[m].desc;
+    reset(); stats();
+    if (focus) document.querySelector(`#mModes [data-m="${m}"]`).focus();
+  }
+  $("mModes").addEventListener("click", e => { const b = (e.target instanceof Element ? e.target : document.body).closest("[data-m]"); if (b) setOp(b.dataset.m); });
+  $("mModes").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const keys = Object.keys(MODES), i = keys.indexOf(o.op), j = (i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length;
+    e.preventDefault(); setOp(keys[j], { focus: true });
+  });
+  function digits(d) { o.digits = d; save(); document.querySelectorAll("#mLevels button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === d)); }
+  $("mLevels").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (b && !S.running) { digits(+b.dataset.d); reset(); } };
+  digits(o.digits);
+
+  function bind(id, k, fmt = v => v) {
+    const el = $(id), out = $(id + "Out");
+    el.value = o[k]; out.textContent = fmt(o[k]);
+    el.addEventListener("input", () => { o[k] = +el.value; out.textContent = fmt(o[k]); save(); });
+  }
+  bind("mCount", "count"); bind("mSpeed", "speed", secs);
+
+  function stop() { S.run++; S.running = false; busy(false); $("mStartLabel").textContent = "Старт"; }
+  function reset() {
+    $("mBeads").innerHTML = ""; $("mInput").value = ""; $("mInput").disabled = true; $("mCheck").disabled = true;
+    $("mVerdict").hidden = true; msg("Нажмите «Старт»");
+  }
+
+  /* ---------- building a chain ---------- */
+  // Walks forward choosing allowed actions that keep the running result whole, ≥ 0 and not huge.
+  // "Только деление" is built backwards from the final answer so every step divides evenly.
+  function build() {
+    const M = MODES[o.op], one = o.digits === 1;
+    const lo = one ? 1 : 10, hi = one ? 9 : 99, LIMIT = one ? 999 : 9999;
+    for (let attempt = 0; attempt < 300; attempt++) {
+      if (o.op === "divOnly") {
+        const f = rnd(1, one ? 9 : 20), divs = [];
+        let start = f;
+        while (divs.length < o.count - 1) { const d = rnd(2, one ? 5 : 9); if (start * d > (one ? 5000 : 200000)) break; divs.push(d); start *= d; }
+        if (divs.length < Math.min(2, o.count - 1)) continue;
+        S.seq = [{ op: "", n: start }, ...divs.reverse().map(d => ({ op: "÷", n: d }))]; S.sum = f;
+        return;
+      }
+      let total = o.op === "mulOnly" ? rnd(2, one ? 5 : 12) : rnd(lo, hi);
+      const seq = [{ op: "", n: total }];
+      while (seq.length < o.count) {
+        const ops = [...M.ops].sort(() => Math.random() - .5);
+        let placed = false;
+        for (const op of ops) for (let tryN = 0; tryN < 6 && !placed; tryN++) {
+          let n, next;
+          if (op === "+") { n = rnd(lo, hi); next = total + n; if (next > LIMIT) continue; }
+          else if (op === "−") { if (total < 1) continue; n = Math.min(rnd(lo, hi), total); next = total - n; }
+          else if (op === "×") { if (total < 1) continue; n = rnd(2, 9); next = total * n; if (next > LIMIT) continue; }
+          else {
+            const ds = []; for (let d = 2; d <= 9; d++) if (total % d === 0 && total / d >= 1) ds.push(d);
+            if (!ds.length) continue; n = ds[rnd(0, ds.length - 1)]; next = total / n;
+          }
+          const prev = seq[seq.length - 1];
+          if (prev.op === op && prev.n === n) continue;   // no identical step twice in a row
+          seq.push({ op, n }); total = next; placed = true;
+        }
+        if (!placed) break;
+      }
+      const short = seq.length < Math.min(o.count, 3);
+      const missing = M.need && ![...M.need].some(op => seq.some(s => s.op === op));
+      if ((short || missing) && attempt < 299) continue;
+      S.seq = seq; S.sum = total;
+      return;
+    }
+  }
+
+  /* ---------- start lights, then the numbers ---------- */
+  async function lights(alive) {
+    const t = $("mNum");
+    t.className = "n lights";
+    t.innerHTML = '<span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span><span class="lights-label">Приготовьтесь</span>';
+    const lamps = t.querySelectorAll(".lamps i");
+    for (let k = 0; k < 3; k++) { await sleep(k ? 600 : 300); if (!alive()) return false; lamps[k].classList.add("red"); Sound.fx("lamp"); }
+    await sleep(700); if (!alive()) return false;
+    lamps.forEach(l => { l.classList.remove("red"); l.classList.add("go"); });
+    t.querySelector(".lights-label").textContent = "Старт!"; Sound.fx("go");
+    await sleep(550);
+    return alive();
+  }
+  async function run() {
+    const id = ++S.run, alive = () => id === S.run;
+    build(); S.running = true; busy(true); $("mStartLabel").textContent = "Стоп";
+    $("mVerdict").hidden = true; $("mInput").value = ""; $("mInput").disabled = true; $("mCheck").disabled = true;
+    $("mBeads").innerHTML = S.seq.map(() => "<i></i>").join(""); prog(0);
+    if (!(await lights(alive))) return;
+    const step = o.speed * 1000, el = $("mNum");
+    for (let i = 0; i < S.seq.length; i++) {
+      if (!alive()) return;
+      el.className = "n num"; el.textContent = show(S.seq[i], i); replay(el, "pop");
+      $("mBeads").children[i].className = "on"; prog((i + 1) / S.seq.length);
+      await sleep(step * 0.85);
+      if (!alive()) return;
+      el.textContent = "";            // a short blank keeps two equal numbers in a row visibly separate
+      await sleep(Math.min(160, step * 0.15));
+    }
+    if (!alive()) return;
+    S.running = false; busy(false); $("mStartLabel").textContent = "Ещё раз";
+    msg("Сколько получилось?");
+    $("mInput").disabled = false; $("mCheck").disabled = false; $("mInput").focus();
+  }
+  function check(e) {
+    e.preventDefault();
+    const raw = $("mInput").value.trim();
+    if (raw === "" || $("mInput").disabled) return;
+    const ans = parseInt(raw, 10), ok = ans === S.sum;
+    S.total++;
+    if (ok) {
+      S.ok++; S.streak++;
+      if (S.streak > store.get(bestKey(), 0)) store.set(bestKey(), S.streak);
+      if (S.streak > store.get("m-best", 0)) store.set("m-best", S.streak);
+    } else S.streak = 0;
+    buzz(ok ? 25 : [60, 40, 60]);
+    $("mInput").disabled = true; $("mCheck").disabled = true;
+    // step by step: 12 → +5 = 17 → ×2 = 34 …
+    let t = S.seq[0].n;
+    const steps = [`<span class="st">${t}</span>`].concat(S.seq.slice(1).map(s => { t = apply(t, s); return `<span class="st">${s.op}${s.n} <i>= ${t}</i></span>`; }));
+    const v = $("mVerdict"); v.hidden = false; v.className = "verdict" + (ok ? "" : " miss"); replay(v, "verdict");
+    v.innerHTML = `<strong>${ok ? "Верно!" : `Ответ ${S.sum}, а у вас ${ans}`}</strong><div class="steps">${steps.join("")}</div>`;
+    const n = $("mNum"); n.className = "n res " + (ok ? "ok" : "bad"); n.innerHTML = `<small>${ok ? "Верно" : "Правильный ответ"}</small>${S.sum}`; replay(n, "pop");
+    stats(); $("mStart").focus();
+  }
+  $("mStart").onclick = () => { Sound.unlock(); if (S.running) { stop(); msg("Остановлено"); } else run(); };
+  $("mForm").addEventListener("submit", check);
+  $("mInput").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
+
+  function hotkey(e) {
+    if (e.code !== "Space" || (e.target instanceof Element ? e.target : document.body).closest("input, button, a, [role=tab]")) return false;
+    if ($("mInput").disabled) { e.preventDefault(); $("mStart").click(); return true; }
+    return false;
+  }
+  setOp(o.op);
+  return { stop, hotkey, refresh: () => setOp(o.op) };
+})();
+
+route();
+requestAnimationFrame(() => document.body.classList.add("ready"));
+</script>

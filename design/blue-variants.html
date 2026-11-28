@@ -1,0 +1,69 @@
+<title>Синий: варианты</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F; }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: swap; src: url(fonts/golos-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+/* Layout: one white sheet per blue; each shows a mini copy of the real site in that colour. */
+:root { --page: #F2F2F2; --sheet: #FFFFFF; --ink: #121212; --muted: #6F6F6F; --line: #E3E3E3; --font: "Golos Text", "Segoe UI", system-ui, sans-serif; }
+html { font-size: clamp(15px, 0.35vw + 11.5px, 24px); }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); }
+.wrap { max-width: 80rem; margin: 0 auto; padding: 1.5rem max(.75rem, env(safe-area-inset-right, 0px)) 3rem max(.75rem, env(safe-area-inset-left, 0px)); }
+h1 { font-size: 1.8rem; margin: .5rem .5rem .25rem; letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 0 .5rem 1.25rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: .75rem; }
+.v { background: var(--sheet); border-radius: 1.5rem; padding: 1.25rem; display: grid; gap: .8rem; }
+.v header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.v header b { font-size: 1.3rem; }
+.v header code { font-size: .85rem; color: var(--muted); }
+.mhead { display: flex; align-items: center; gap: .5rem; padding: .55rem .8rem; border-radius: .9rem; box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; font-size: .95rem; }
+.mhead svg { width: 1.6rem; height: 1.6rem; }
+.mhead .tab { margin-left: auto; padding: .25rem .6rem; border-radius: .45rem; font-weight: 600; font-size: .82rem; }
+.mban { border-radius: 1rem; padding: 1.1rem 1.2rem; display: grid; gap: .6rem; }
+.mban .lab { justify-self: start; font-size: .72rem; font-weight: 600; padding: .1rem .45rem; border-radius: .35rem; background: #D9F27E; }
+.mban h3 { margin: 0; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.02em; }
+.btn { justify-self: start; padding: .55rem 1.1rem; border-radius: .6rem; font-weight: 600; font-size: .92rem; }
+.row { display: flex; align-items: center; gap: .9rem; }
+.hear { flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center; }
+.hear svg { width: 1.4rem; height: 1.4rem; }
+.pbar { flex: 1; height: .55rem; border-radius: 9px; background: #E0E0E0; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 58%; border-radius: inherit; }
+.num { font-weight: 800; font-size: 2.4rem; letter-spacing: -0.04em; line-height: 1; }
+.why { color: var(--muted); font-size: .92rem; margin: 0; }
+</style>
+
+<div class="wrap">
+  <h1>Какой синий? — 6 вариантов</h1>
+  <p class="sub">Сейчас на сайте бирюзовый #9FE3EE. Каждый вариант показан на мини-копии сайта. Напишите номер.</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+// btn = main colour, txt = text on it, soft = light background (banner, active tab), deep = text/links in that colour
+const blues = [
+  { name: "Классический синий", btn: "#2563EB", txt: "#FFFFFF", soft: "#E6EEFD", deep: "#1D4ED8", why: "Яркий и уверенный, как ссылки и кнопки в больших сервисах. Белый текст на кнопках." },
+  { name: "Васильковый", btn: "#4F7CF0", txt: "#FFFFFF", soft: "#EAF0FE", deep: "#3559C7", why: "Мягче классического, чуть дружелюбнее. Хорошо для школьников без детскости." },
+  { name: "Небесный", btn: "#8EC3FF", txt: "#0B1F3A", soft: "#E8F2FF", deep: "#1F5FB8", why: "Светлый и спокойный, кнопки с тёмным текстом — ближе всего к стилю Читай-города." },
+  { name: "Глубокий синий", btn: "#1E3A8A", txt: "#FFFFFF", soft: "#E8ECF6", deep: "#1E3A8A", why: "Тёмный, почти школьная форма. Серьёзный и строгий." },
+  { name: "Ледяной", btn: "#C9DEFF", txt: "#14325E", soft: "#EFF5FF", deep: "#2A5DB0", why: "Очень светлый голубой с тёмно-синим текстом. Тихий, почти не отвлекает." },
+  { name: "Ультрамарин", btn: "#3D5AFE", txt: "#FFFFFF", soft: "#ECEFFF", deep: "#2B44D4", why: "Насыщенный с лёгкой фиолетовой ноткой. Самый заметный и современный." }
+];
+const logo = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3.5" fill="#121212"/><rect x="17" y="2" width="13" height="13" rx="3.5" fill="${c.btn}"/><rect x="2" y="17" width="13" height="13" rx="3.5" fill="#121212"/><rect x="17" y="17" width="13" height="13" rx="3.5" fill="#121212"/></svg>`;
+const spk = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+document.getElementById("grid").innerHTML = blues.map((c, i) => `
+  <section class="v">
+    <header><b>${i + 1}. ${c.name}</b><code>${c.btn}</code></header>
+    <div class="mhead">${logo(c)}Слово и счёт<span class="tab" style="background:${c.soft};color:${c.deep}">Memory mee</span></div>
+    <div class="mban" style="background:${c.soft}">
+      <span class="lab">Тренировка памяти</span>
+      <h3>Тренируйте память и внимание по 10 минут в день</h3>
+      <span class="btn" style="background:${c.btn};color:${c.txt}">Начать с Memory mee</span>
+    </div>
+    <div class="row">
+      <span class="hear" style="background:${c.btn};color:${c.txt}">${spk}</span>
+      <span class="pbar"><i style="background:${c.btn}"></i></span>
+      <span class="num" style="color:${c.deep}">7</span>
+    </div>
+    <p class="why">${c.why}</p>
+  </section>`).join("");
+</script>
