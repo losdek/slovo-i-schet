@@ -461,12 +461,25 @@ body.fs-lock { overflow: hidden; }
 /* «Читай-город»: every block and control gets a thin outline, softer and rounder shapes, Manrope */
 html[data-look="cg"] { --font: "Manrope", "Golos Text", "Segoe UI", system-ui, sans-serif; --r-sheet: 1.75rem; --r: .8rem; --line: #DFDFDF; --line-2: #CFCFCF; }
 html[data-look="cg"] body { letter-spacing: -0.005em; }
-html[data-look="cg"] :is(.sheet, .panel, .banner, .promo, .game-card .art, .flash, .demo) { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] :is(.sheet, .panel, .banner, .promo, .flash, .demo) { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .game-card .art { box-shadow: inset 0 0 0 1.5px var(--line); }
 html[data-look="cg"] .banner { background: var(--accent-soft); }
-html[data-look="cg"] :is(.answer, .msel select, .mrow input, .seg, .hintbox .ask, .stat, .lives, .icon-back, .icon-btn, .btn.ghost, .chip, .facts li, .record, .keys button) { box-shadow: inset 0 0 0 1.5px var(--line); }
-html[data-look="cg"] :is(.answer, .mrow input):focus { box-shadow: inset 0 0 0 2px var(--accent); }
-html[data-look="cg"] :is(.btn, .answer, .msel select, .mrow input, .icon-btn, .icon-back) { border-radius: .9rem; }
-html[data-look="cg"] :is(h1, h2, h3, .logo, .btn, .listen-label) { font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="cg"] :is(.answer, .seg, .stat, .lives, .icon-back, .icon-btn, .chip, .record) { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .msel select { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .mrow input { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .hintbox .ask { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .btn.ghost { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .facts li { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .keys button { box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] :is(.answer):focus { box-shadow: inset 0 0 0 2px var(--accent); }
+html[data-look="cg"] .mrow input:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+html[data-look="cg"] :is(.btn, .answer, .icon-btn, .icon-back) { border-radius: .9rem; }
+html[data-look="cg"] .msel select { border-radius: .9rem; }
+html[data-look="cg"] .mrow input { border-radius: .9rem; }
+html[data-look="cg"] :is(.logo, .btn, .listen-label) { font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="cg"] h1 { font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="cg"] h2 { font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="cg"] h3 { font-weight: 800; letter-spacing: -0.02em; }
 html[data-look="cg"] .game-card .art { border-radius: 1.4rem; }
 html[data-look="cg"] .label { border-radius: .55rem; padding: .2rem .6rem; }
 
@@ -480,21 +493,254 @@ html[data-look="pro"] {
   --r-sheet: .65rem; --r: .45rem;
 }
 html[data-look="pro"] body { font-size: .97rem; letter-spacing: -0.006em; }
-html[data-look="pro"] :is(.sheet, .panel, .banner, .promo, .game-card .art, .flash, .demo, .cfg-pop, .dlg) { box-shadow: inset 0 0 0 1px var(--line); border-radius: .65rem; }
+html[data-look="pro"] :is(.sheet, .panel, .banner, .promo, .flash, .demo, .cfg-pop, .dlg) { box-shadow: inset 0 0 0 1px var(--line); border-radius: .65rem; }
+html[data-look="pro"] .game-card .art { box-shadow: inset 0 0 0 1px var(--line); border-radius: .65rem; }
 html[data-look="pro"] :is(.cfg-pop, .dlg) { box-shadow: 0 0 0 1px var(--line), 0 .75rem 2rem -1rem rgba(17, 19, 24, .25); }
 html[data-look="pro"] .banner { background: #F4F6F9; }
-html[data-look="pro"] :is(.art.bee, .art.tabysh, .art.memory, .promo.blue, .promo.sun, .week) { background: #F7F8FA; }
-html[data-look="pro"] :is(.btn, .answer, .msel select, .mrow input, .icon-btn, .icon-back, .seg, .seg button, .hintbox .ask, .stat, .lives, .chip, .label, .facts li, .record, .reply, .verdict, .tile, .keys button, .top nav a, .act) { border-radius: .4rem; }
-html[data-look="pro"] :is(.answer, .msel select, .mrow input, .stat, .lives, .icon-back, .icon-btn, .btn.ghost, .hintbox .ask, .seg, .chip, .facts li, .record, .keys button) { box-shadow: inset 0 0 0 1px var(--line); }
-html[data-look="pro"] :is(.answer, .mrow input):focus { box-shadow: inset 0 0 0 1.5px var(--accent); }
+html[data-look="pro"] :is(.week) { background: #F7F8FA; }
+html[data-look="pro"] .art.bee { background: #F7F8FA; }
+html[data-look="pro"] .art.tabysh { background: #F7F8FA; }
+html[data-look="pro"] .art.memory { background: #F7F8FA; }
+html[data-look="pro"] .promo.blue { background: #F7F8FA; }
+html[data-look="pro"] .promo.sun { background: #F7F8FA; }
+html[data-look="pro"] :is(.btn, .answer, .icon-btn, .icon-back, .seg, .stat, .lives, .chip, .label, .record, .reply, .verdict, .tile, .act) { border-radius: .4rem; }
+html[data-look="pro"] .msel select { border-radius: .4rem; }
+html[data-look="pro"] .mrow input { border-radius: .4rem; }
+html[data-look="pro"] .seg button { border-radius: .4rem; }
+html[data-look="pro"] .hintbox .ask { border-radius: .4rem; }
+html[data-look="pro"] .facts li { border-radius: .4rem; }
+html[data-look="pro"] .keys button { border-radius: .4rem; }
+html[data-look="pro"] .top nav a { border-radius: .4rem; }
+html[data-look="pro"] :is(.answer, .stat, .lives, .icon-back, .icon-btn, .seg, .chip, .record) { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .msel select { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .mrow input { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .btn.ghost { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .hintbox .ask { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .facts li { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] .keys button { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-look="pro"] :is(.answer):focus { box-shadow: inset 0 0 0 1.5px var(--accent); }
+html[data-look="pro"] .mrow input:focus { box-shadow: inset 0 0 0 1.5px var(--accent); }
 html[data-look="pro"] .big-hear { box-shadow: none; }
 html[data-look="pro"] .label { font-weight: 600; color: var(--muted); }
-html[data-look="pro"] :is(h1, h2, h3) { font-weight: 650; letter-spacing: -0.022em; }
+html[data-look="pro"] h1 { font-weight: 650; letter-spacing: -0.022em; }
+html[data-look="pro"] h2 { font-weight: 650; letter-spacing: -0.022em; }
+html[data-look="pro"] h3 { font-weight: 650; letter-spacing: -0.022em; }
 html[data-look="pro"] .banner h1 { font-weight: 700; }
 html[data-look="pro"] .logo { font-weight: 700; }
 html[data-look="pro"] .btn { font-weight: 600; }
 html[data-look="pro"] .flash .n.num { font-weight: 700; letter-spacing: -0.04em; }
 html[data-look="pro"] .game-card .art { border-radius: .55rem; }
+
+/* blocks that exist only in one look */
+html:not([data-look="cg"]) .lk-cg, html:not([data-look="pro"]) .lk-pro, html:not([data-look]) .lk-alt,
+html[data-look="cg"] .lk-main, html[data-look="pro"] .lk-main { display: none !important; }
+.seg button small, .gart, .gart > span { display: none; }
+
+/* ===== «Читай-город»: header ===== */
+html[data-look="cg"] .top nav a { border-radius: 999px; padding: .45rem 1rem; }
+html[data-look="cg"] .top nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+
+/* ===== «Читай-город»: home like a bookshop front page ===== */
+.home-cg { display: grid; gap: 1rem; padding-top: .75rem; }
+.cg-banner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 2rem; min-height: 23rem; padding: clamp(1.5rem, 4vw, 3.25rem); border-radius: var(--r-sheet); background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px #D3E0FB; color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .15s ease; }
+.cg-banner:active { transform: scale(.985); }
+.cg-kick { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px #C9D8FA; color: var(--accent-ink); font-weight: 700; font-size: .85rem; }
+.cg-banner h1 { margin: 1rem 0 .85rem; font-size: clamp(2rem, 3.9vw, 3.4rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }
+.cg-banner p { max-width: 34ch; margin-bottom: 1.6rem; color: #3E4A63; font-size: 1.1rem; }
+.cg-banner .ill { width: 100%; max-width: 27rem; justify-self: center; overflow: visible; }
+@media (max-width: 700px) { .cg-banner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 1rem; } .cg-banner .ill { order: -1; max-width: 15rem; justify-self: start; } }
+
+.cg-pills { display: flex; gap: .6rem; overflow-x: auto; scrollbar-width: none; padding: .15rem; margin: 0 -.15rem; }
+.cg-pills::-webkit-scrollbar { display: none; }
+.cg-pills > * { flex: none; display: inline-flex; align-items: center; gap: .65rem; padding: .35rem 1.15rem .35rem .35rem; border: 0; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); font: 700 .98rem var(--font); letter-spacing: -0.01em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: box-shadow .15s ease, transform .1s ease; }
+.cg-pills > *:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cg-pills > *:active { transform: scale(.96); }
+.cg-pills i { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
+.cg-pills i svg { width: 2rem; height: 2rem; stroke-width: 2; }
+
+.cg-sec { padding: clamp(1.25rem, 3vw, 2.1rem); border-radius: var(--r-sheet); background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line); }
+.cg-sec-head { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1.35rem; }
+.cg-sec-head h2 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); font-weight: 800; letter-spacing: -0.03em; }
+.cg-sec-head span { color: var(--muted); font-size: .95rem; }
+
+.cg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.75rem); }
+.cg-card { display: flex; flex-direction: column; gap: .25rem; min-width: 0; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.cg-art { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 4; margin-bottom: .75rem; border-radius: 1.35rem; background: #F5F8FE; box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; }
+.cg-art .ill { width: 84%; height: auto; overflow: visible; transition: transform .3s var(--ease); }
+.cg-card:hover .cg-art .ill { transform: translateY(-.35rem) rotate(-2deg); }
+.cg-card:active .cg-art { transform: scale(.98); }
+.cg-tag { position: absolute; top: .8rem; left: .8rem; padding: .22rem .65rem; border-radius: .55rem; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line); font-size: .8rem; font-weight: 700; }
+.cg-price { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+.cg-card h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+.cg-desc { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.cg-card .btn { margin-top: auto; }
+.cg-card .cg-desc + .btn { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .cg-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -1.25rem; padding: 0 1.25rem .2rem; }
+  .cg-cards::-webkit-scrollbar { display: none; }
+  .cg-card { scroll-snap-align: center; }
+}
+
+.cg-rounds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem; }
+.cg-rounds a { display: grid; justify-items: center; align-content: start; gap: .7rem; color: var(--ink); text-decoration: none; text-align: center; font-size: .93rem; font-weight: 600; line-height: 1.25; -webkit-tap-highlight-color: transparent; }
+.cg-circle { width: 100%; max-width: 9rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px #D3E0FB; color: var(--accent-ink); font-size: clamp(1.6rem, 2.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; transition: transform .25s var(--ease), box-shadow .15s ease; }
+.nw { white-space: nowrap; }
+.cg-circle.op { font-size: clamp(2.6rem, 4.4vw, 4rem); font-weight: 600; }
+.cg-rounds a:nth-child(even) .cg-circle { background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); }
+.cg-rounds a:hover .cg-circle { transform: scale(1.04); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cg-rounds a:active .cg-circle { transform: scale(.95); }
+@media (max-width: 900px) {
+  .cg-rounds { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 7.5rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.25rem; padding: 0 1.25rem .2rem; }
+  .cg-rounds::-webkit-scrollbar { display: none; }
+}
+.cg-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .cg-duo { grid-template-columns: minmax(0, 1fr); } }
+.home-cg .how li { font-weight: 600; }
+.home-cg .how li::before { border-radius: 50%; }
+.home-cg .cg-banner, .home-cg .cg-pills, .home-cg .cg-card { animation: rise .55s var(--ease) backwards; }
+.home-cg .cg-pills { animation-delay: .06s; }
+.home-cg .cg-card:nth-child(2) { animation-delay: .08s; } .home-cg .cg-card:nth-child(3) { animation-delay: .16s; }
+
+/* ===== «Строгий»: header as a thin ruled bar ===== */
+html[data-look="pro"] .top { padding-top: 0; background: var(--sheet); border-bottom: 1px solid var(--line); }
+html[data-look="pro"] .top-sheet { box-shadow: none; border-radius: 0; min-height: 3.75rem; padding-left: 0; padding-right: 0; }
+html[data-look="pro"] .top nav a { border-radius: 0; padding: .45rem .1rem; margin: 0 .55rem; }
+html[data-look="pro"] .top nav a:hover { background: none; box-shadow: inset 0 -1px 0 var(--line-2); }
+html[data-look="pro"] .top nav a[aria-current="page"] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+html[data-look="pro"] .act:hover { background: var(--field); }
+
+/* ===== «Строгий»: home as an editorial page ===== */
+.home-pro { display: grid; gap: clamp(3rem, 7vw, 6rem); padding-top: clamp(2.25rem, 6vw, 5.5rem); }
+.pro-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 3rem 4.5rem; }
+@media (max-width: 900px) { .pro-hero { grid-template-columns: minmax(0, 1fr); } }
+.pro-eyebrow { margin-bottom: 1.1rem; color: var(--muted); font-size: .9rem; }
+.pro-hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 5vw, 4.6rem); font-weight: 650; line-height: 1.02; letter-spacing: -0.045em; }
+.pro-lead { max-width: 46ch; margin-top: 1.4rem; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
+.pro-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2.1rem; }
+.pro-link { color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: inset 0 -1px 0 var(--line-2); padding-bottom: .1rem; }
+.pro-link::after { content: " →"; }
+.pro-link:hover { box-shadow: inset 0 -1px 0 var(--ink); }
+.pro-cap { padding-bottom: .75rem; color: var(--muted); font-size: .85rem; }
+.pro-recs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.pro-recs > div { display: grid; gap: .35rem; padding: 1rem 1rem 0 0; }
+.pro-recs > div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.pro-recs dt { color: var(--muted); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pro-recs dd { margin: 0; font-size: clamp(2.6rem, 4.6vw, 4.2rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.pro-recs dd.empty { color: #C9CDD4; }
+
+.pro-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .85rem; border-bottom: 1px solid var(--ink); }
+.pro-sec-head h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+.pro-sec-head span { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pro-num { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.pro-list { list-style: none; margin: 0; padding: 0; }
+.pro-list a { display: grid; grid-template-columns: 2.5rem 3.4rem minmax(0, 1fr) auto 6rem; align-items: center; gap: 1.5rem; padding: 1.5rem .25rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease; }
+.pro-list a:hover { background: #FAFBFC; }
+.pro-list a:active { background: var(--field); }
+.pro-ico { width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border-radius: .45rem; box-shadow: inset 0 0 0 1px var(--line); }
+.pro-ico svg { width: 2.3rem; height: 2.3rem; }
+.pro-main { display: grid; gap: .2rem; min-width: 0; }
+.pro-main b { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 600; letter-spacing: -0.03em; }
+.pro-main span { color: var(--muted); }
+.pro-meta { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.pro-go { justify-self: end; color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+.pro-go::after { content: " →"; display: inline-block; transition: transform .15s ease; }
+.pro-list a:hover .pro-go::after { transform: translateX(.2rem); }
+@media (max-width: 760px) {
+  .pro-list a { grid-template-columns: 3rem minmax(0, 1fr); gap: .35rem 1rem; padding: 1.15rem 0; }
+  .pro-list .pro-num, .pro-list .pro-meta { display: none; }
+  .pro-ico { width: 3rem; height: 3rem; grid-row: span 2; align-self: start; }
+  .pro-go { grid-column: 2; justify-self: start; }
+}
+.pro-method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; padding-top: 1.75rem; }
+@media (max-width: 760px) { .pro-method { grid-template-columns: minmax(0, 1fr); } }
+.pro-method h3 { margin: .7rem 0 .5rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
+.pro-method p { color: var(--muted); line-height: 1.55; }
+html[data-look="pro"] .foot { margin-top: clamp(3rem, 7vw, 6rem); }
+html[data-look="pro"] .foot-sheet { border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); padding: 1.5rem 0; }
+
+/* ===== both new looks: game screens become two columns (settings left, game right) ===== */
+.gart { place-items: center; }
+.gart svg { display: block; }
+html[data-look="cg"] body[data-game="bee"] .ga-cg.ga-bee, html[data-look="cg"] body[data-game="tabysh"] .ga-cg.ga-tab, html[data-look="cg"] body[data-game="memory"] .ga-cg.ga-mem,
+html[data-look="pro"] body[data-game="bee"] .ga-pro.ga-bee, html[data-look="pro"] body[data-game="tabysh"] .ga-pro.ga-tab, html[data-look="pro"] body[data-game="memory"] .ga-pro.ga-mem { display: block; }
+html[data-look="cg"] .gart { aspect-ratio: 4 / 3; border-radius: 1.25rem; background: #F5F8FE; box-shadow: inset 0 0 0 1.5px var(--line); }
+html[data-look="cg"] .gart svg { width: 82%; margin: 0 auto; overflow: visible; }
+html[data-look="pro"] .gart { justify-items: start; }
+html[data-look="pro"] .gart > span { width: 3.4rem; height: 3.4rem; border-radius: .45rem; box-shadow: inset 0 0 0 1px var(--line); padding: .5rem; }
+html[data-look="pro"] .gart svg { width: 100%; height: 100%; }
+@media (min-width: 900px) {
+  html[data-look] .gwrap { max-width: 78rem; }
+  html[data-look] .panel { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(1.75rem, 3.5vw, 3.5rem); align-items: start; }
+  html[data-look] .panel > :not(.stage) { grid-column: 1; }
+  html[data-look] .panel > .stage { grid-column: 2; grid-row: 1 / 4; }
+  html[data-look] .panel-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 1.1rem; }
+  html[data-look] .panel-head h1 { font-size: 1.75rem; }
+  html[data-look] .head-actions { flex-direction: column; align-items: stretch; gap: .75rem; }
+  html[data-look] .gart { display: grid; }
+  html[data-look] .seg { flex-direction: column; flex-wrap: nowrap; }
+  html[data-look] .seg button { display: grid; gap: .1rem; text-align: left; padding: .6rem .85rem; }
+  html[data-look] .seg button small { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); line-height: 1.3; }
+  html[data-look] .mselects { flex-direction: column; flex-wrap: nowrap; }
+  html[data-look] .msel { flex: none; }
+  html[data-look] .wgame { padding-top: .25rem; }
+  html[data-look] #wStage > .fs-btn { top: 0; }
+  html[data-look] .flash { margin-top: 0; min-height: clamp(16rem, 44vh, 26rem); }
+  html[data-look] .finish { padding-top: .5rem; }
+}
+
+/* ===== «Читай-город»: game details ===== */
+html[data-look="cg"] .seg { background: var(--sheet); }
+html[data-look="cg"] .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+html[data-look="cg"] .seg button[aria-pressed="true"] small { color: #5B7BD6; }
+html[data-look="cg"] #wListBtn { background: var(--sheet); }
+html[data-look="cg"] .wgame .reply { box-shadow: inset 0 0 0 1.5px #D3E0FB; }
+html[data-look="cg"] .listen .big-hear { box-shadow: 0 0 0 .45rem var(--accent-soft); }
+html[data-look="cg"] .listen .big-hear.speaking { box-shadow: 0 0 0 .75rem #C9D8FA; }
+html[data-look="cg"] .answer { background: var(--sheet); }
+html[data-look="cg"] .flash { background: #F5F8FE; }
+
+/* ===== «Строгий»: game details — left-aligned, rectangular, underlined field, hints as links ===== */
+html[data-look="pro"] .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
+html[data-look="pro"] .gtop .pbar { height: .3rem; background: var(--line); }
+html[data-look="pro"] .wgame { justify-items: start; max-width: 40rem; margin: 0; text-align: left; }
+html[data-look="pro"] .listen { grid-auto-flow: column; align-items: center; justify-content: start; gap: .9rem; }
+html[data-look="pro"] .listen .big-hear { width: 3.4rem; height: 3.4rem; border-radius: .45rem; }
+html[data-look="pro"] .listen .big-hear svg { width: 1.5rem; height: 1.5rem; }
+html[data-look="pro"] .listen .big-hear.speaking { box-shadow: 0 0 0 .3rem var(--accent-soft); }
+html[data-look="pro"] .listen-label { font-size: 1.05rem; }
+html[data-look="pro"] :is(.answer-row, .wform, .wform .result) { justify-items: start; }
+html[data-look="pro"] .answer { height: 4.4rem; padding: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -2px 0 var(--ink); text-align: left; letter-spacing: .05em; }
+html[data-look="pro"] .answer:focus { background: transparent; box-shadow: inset 0 -2px 0 var(--accent); }
+html[data-look="pro"] .answer::placeholder { font-size: 1.25rem; }
+html[data-look="pro"] .answer-row .keys { justify-content: flex-start; }
+html[data-look="pro"] .wform .actions { justify-content: flex-start; }
+html[data-look="pro"] .wform .result .tiles { justify-content: flex-start; }
+html[data-look="pro"] .wgame .reply { justify-content: flex-start; padding: .15rem 0 .15rem 1rem; min-height: 0; border-radius: 0; background: none; box-shadow: inset 2px 0 0 var(--accent); }
+html[data-look="pro"] .wgame .reply .q { color: var(--muted); }
+html[data-look="pro"] .verdict { text-align: left; padding: .15rem 0 .15rem 1rem; border-radius: 0; background: none; box-shadow: inset 2px 0 0 var(--ok); }
+html[data-look="pro"] .verdict.miss { box-shadow: inset 2px 0 0 var(--miss); }
+html[data-look="pro"] .verdict .steps { justify-content: flex-start; }
+html[data-look="pro"] .verdict .steps .st { background: var(--field); }
+html[data-look="pro"] .hintbox summary { padding-left: 0; }
+html[data-look="pro"] .hintbox summary:hover { background: none; }
+html[data-look="pro"] .hintbox .asks { justify-content: flex-start; gap: .2rem 1.4rem; }
+html[data-look="pro"] .hintbox .ask { min-height: 0; padding: .3rem 0; border-radius: 0; background: none; box-shadow: none; color: var(--accent-ink); text-decoration: underline; text-decoration-color: #BCD0FA; text-underline-offset: .28rem; }
+html[data-look="pro"] .hintbox .ask:hover { text-decoration-color: currentColor; }
+html[data-look="pro"] .hintbox .ask[aria-pressed="true"] { background: none; color: var(--ink); text-decoration-color: var(--ink); }
+html[data-look="pro"] .finish { justify-items: start; text-align: left; }
+html[data-look="pro"] :is(.finish .row, .wordlist) { justify-content: flex-start; }
+html[data-look="pro"] .finish .score b { color: var(--ink); font-weight: 650; }
+html[data-look="pro"] .flash { background: #FAFBFC; }
+html[data-look="pro"] .lights-label { font-weight: 600; }
+html[data-look="pro"] .mrow { justify-content: flex-start; }
+html[data-look="pro"] #mVerdict { margin-left: 0; }
+html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-align: left; }
+@media (min-width: 900px) {
+  html[data-look="pro"] .seg { padding: 0; gap: 0; background: none; box-shadow: none; }
+  html[data-look="pro"] .seg button { border-radius: 0; box-shadow: inset 2px 0 0 var(--line); }
+  html[data-look="pro"] .seg button[aria-pressed="true"] { background: none; box-shadow: inset 2px 0 0 var(--ink); }
+  html[data-look="pro"] :is(.stats, .kbd) { padding-left: calc(17.5rem + clamp(1.75rem, 3.5vw, 3.5rem) + clamp(1.25rem, 3vw, 2.25rem)); }
+}
 
 /* look picker (header) */
 .look-list { display: grid; gap: .4rem; }
@@ -544,7 +790,7 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
 
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
-  <div class="wrap home">
+  <div class="wrap home lk-main">
     <div class="hero-grid">
       <a class="banner" href="#memory">
         <div>
@@ -564,12 +810,12 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
             <li>Побивайте свой рекорд</li>
           </ol>
         </section>
-        <section class="sheet side-card" id="records" aria-labelledby="recTitle">
+        <section class="sheet side-card" id="records" data-records aria-labelledby="recTitle">
           <h2 id="recTitle">Ваши рекорды</h2>
           <ul class="rec-list">
-            <li><span>Spelling Bee</span><span><span class="v" id="recBee"></span> <span class="u" id="recBeeU">ещё не играли</span></span></li>
-            <li><span>Так табыш</span><span><span class="v" id="recTab"></span> <span class="u" id="recTabU">ещё не играли</span></span></li>
-            <li><span>Memory mee</span><span><span class="v" id="recMem"></span> <span class="u" id="recMemU">ещё не играли</span></span></li>
+            <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
+            <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
+            <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
           </ul>
           <p class="rec-note">Рекорд — самая длинная серия верных ответов подряд. Он хранится в&nbsp;этом браузере.</p>
         </section>
@@ -614,7 +860,7 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
   <ellipse cx="128" cy="52" rx="20" ry="33" transform="rotate(14 128 52)" fill="#E6EEFD" fill-opacity=".96"/>
   <path d="M124 30 C128 42 130 54 128 70" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
 </svg></span>
-          <span class="meta">36 слов · 3 уровня</span>
+          <span class="meta">90 слов · 3 уровня</span>
           <h3>Spelling Bee</h3>
           <span class="desc">Запоминайте, как пишутся трудные слова</span>
           <span class="btn">Начать</span>
@@ -680,6 +926,121 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
 
   </div>
 
+  <div class="wrap home-cg lk-cg">
+    <a class="cg-banner" href="#memory">
+      <div>
+        <span class="cg-kick">Тренировка памяти</span>
+        <h1>Память и&nbsp;внимание&nbsp;— по&nbsp;10&nbsp;минут в&nbsp;день</h1>
+        <p>Трудные слова на русском и кыргызском, цепочки чисел в уме. Рекорды покажут, как растёт результат.</p>
+        <span class="btn">Начать с Memory mee</span>
+      </div>
+      <svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" font-family="Manrope, Golos Text, sans-serif" font-weight="800"><rect x="22" y="96" width="50" height="60" rx="10" fill="#FFFFFF" transform="rotate(-8 47 126)"/><rect x="78" y="88" width="50" height="60" rx="10" fill="#E6EEFD" transform="rotate(4 103 118)"/><rect x="134" y="100" width="50" height="60" rx="10" fill="#FFFFFF" transform="rotate(10 159 130)"/><text x="47" y="140" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(-8 47 126)">А</text><text x="103" y="132" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(4 103 118)">Ө</text><text x="159" y="144" font-size="32" text-anchor="middle" fill="#1D4ED8" stroke="none" transform="rotate(10 159 130)">7</text><path d="M150 54c-10-15-3-28 8-24 9 4 6 16-8 24z" fill="#E6EEFD"/><path d="M163 52c0-17 12-24 20-17 6 6-3 16-20 17z" fill="#E6EEFD"/><ellipse cx="166" cy="66" rx="24" ry="16" transform="rotate(-10 166 66)" fill="#FFFFFF"/><path d="M156 52c-3 8-3 19 3 29M169 50c-3 9-2 20 3 30"/><circle cx="194" cy="58" r="11" fill="#FFFFFF"/><circle cx="198" cy="56" r="2.4" fill="#1D4ED8" stroke="none"/><path d="M190 48c-1-7 2-11 6-13M197 48c3-6 7-9 12-8"/><path d="M60 60c14-16 30-10 40-2s26 8 36-4" stroke-dasharray="1 8"/></svg>
+    </a>
+
+    <nav class="cg-pills" aria-label="Разделы">
+      <a href="#memory"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></i>Memory mee</a>
+      <a href="#bee"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></i>Spelling Bee</a>
+      <a href="#tabysh"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></i>Так табыш</a>
+      <button type="button" data-scroll="recordsCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8h16v9a8 8 0 0 1-16 0z"/><path d="M32 11h5a4 4 0 0 1-4 7h-1M16 11h-5a4 4 0 0 0 4 7h1M24 25v8M17 40h14M19 33h10"/></svg></i>Мои рекорды</button>
+      <button type="button" data-scroll="howCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14h19M19 24h19M19 34h19"/><path d="M9 12l2 2 4-4M9 22l2 2 4-4M9 32l2 2 4-4"/></svg></i>Как заниматься</button>
+    </nav>
+
+    <section class="cg-sec" aria-labelledby="cgGames">
+      <div class="cg-sec-head"><h2 id="cgGames">Упражнения</h2><span>3</span></div>
+      <div class="cg-cards">
+        <a class="cg-card" href="#memory">
+          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" font-family="Manrope, Golos Text, sans-serif" font-weight="800" stroke-linejoin="round" aria-hidden="true"><text x="52" y="150" font-size="150" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2">7</text><text x="130" y="88" font-size="72" fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3">12</text><text x="148" y="160" font-size="58" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3">5</text><path d="M40 34l9 9M49 34l-9 9M206 112l7 7M213 112l-7 7" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="214" cy="40" r="4" fill="none" stroke="#1D4ED8" stroke-width="2.4"/></svg><span class="cg-tag">Числа</span></span>
+          <b class="cg-price">7 режимов</b>
+          <h3>Memory mee</h3>
+          <span class="cg-desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
+          <span class="btn">Начать</span>
+        </a>
+        <a class="cg-card" href="#bee">
+          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128c16-14 30-8 40 0s24 9 34-2" stroke-dasharray="1 9"/><path d="M118 76c-16-24-4-44 12-37 13 6 8 24-12 37z" fill="#E6EEFD"/><path d="M138 74c0-26 19-37 30-26 9 10-4 24-30 26z" fill="#E6EEFD"/><path d="M84 112l-14 5 14 6"/><ellipse cx="128" cy="106" rx="47" ry="33" transform="rotate(-10 128 106)" fill="#FFFFFF"/><path d="M106 78c-7 15-6 37 5 56M130 74c-6 17-5 41 5 59M152 78c-4 13-3 31 4 45"/><circle cx="180" cy="92" r="21" fill="#FFFFFF"/><circle cx="187" cy="88" r="4" fill="#1D4ED8" stroke="none"/><path d="M174 72c-3-13 2-21 10-25M187 73c4-11 12-17 21-16"/><circle cx="184" cy="47" r="3" fill="#1D4ED8"/><circle cx="208" cy="57" r="3" fill="#1D4ED8"/><path d="M212 82l9-3M214 96l9 2M206 108l7 6" stroke-width="2.4"/></svg><span class="cg-tag">Русский</span></span>
+          <b class="cg-price">90 слов</b>
+          <h3>Spelling Bee</h3>
+          <span class="cg-desc">Услышьте слово и&nbsp;запишите его по&nbsp;памяти</span>
+          <span class="btn">Начать</span>
+        </a>
+        <a class="cg-card" href="#tabysh">
+          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M74 136C72 100 86 60 112 33Q120 25 128 33C154 60 168 100 166 136" fill="#FFFFFF"/><path d="M120 31v100" stroke-dasharray="1 6" stroke-width="2.4"/><path d="M117 36C103 64 97 100 97 136M123 36C137 64 143 100 143 136" stroke-width="2"/><path d="M120 122c0-8-6-11-10-9s-6 7-2 9 6 0 5-3M120 122c0-8 6-11 10-9s6 7 2 9-6 0-5-3M120 122v-12" stroke-width="2.4"/><path d="M54 138q4-10 18-10l44 4 4 12 4-12 44-4q14 0 18 10l-4 22q-56 9-124 0z" fill="#E6EEFD"/><path d="M84 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M84 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2M156 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M156 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2" stroke-width="2.2"/><path d="M120 29c6-9 15-10 19-4"/><path d="M137 23c8 3 10 13 4 20-4-6-6-12-4-20z" fill="#1D4ED8"/><path d="M40 60l8 8M48 60l-8 8M196 48l7 7M203 48l-7 7" stroke-width="2.2"/></svg><span class="cg-tag">Кыргызча</span></span>
+          <b class="cg-price">36 сөз</b>
+          <h3>Так табыш</h3>
+          <span class="cg-desc">Кыргызские слова и&nbsp;буквы ң, ө, ү</span>
+          <span class="btn">Начать</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cg-sec" aria-labelledby="cgPicks">
+      <div class="cg-sec-head"><h2 id="cgPicks">Подборки</h2><span>сразу к нужному уровню</span></div>
+      <div class="cg-rounds">
+        <a href="#bee" data-preset="bee:0"><span class="cg-circle">1–2</span>Словарные слова, <span class="nw">1–2 класс</span></a>
+        <a href="#bee" data-preset="bee:1"><span class="cg-circle">3–4</span>Словарные слова, <span class="nw">3–4 класс</span></a>
+        <a href="#bee" data-preset="bee:2"><span class="cg-circle">Аа</span>Трудные слова</a>
+        <a href="#tabysh" data-preset="tabysh:1"><span class="cg-circle">ӨҮ</span>Буквы ө, ү и&nbsp;ң</a>
+        <a href="#memory" data-preset="memory:mulOnly"><span class="cg-circle op">×</span>Только умножение</a>
+        <a href="#memory" data-preset="memory:divOnly"><span class="cg-circle op">÷</span>Только деление</a>
+      </div>
+    </section>
+
+    <div class="cg-duo">
+      <section class="cg-sec" id="howCg" aria-labelledby="cgHow">
+        <div class="cg-sec-head"><h2 id="cgHow">Как заниматься</h2></div>
+        <ol class="how">
+          <li>Выберите упражнение или подборку</li>
+          <li>Занимайтесь 10 минут каждый день</li>
+          <li>Побивайте свой рекорд</li>
+        </ol>
+      </section>
+      <section class="cg-sec" id="recordsCg" data-records aria-labelledby="cgRec">
+        <div class="cg-sec-head"><h2 id="cgRec">Мои рекорды</h2></div>
+        <ul class="rec-list">
+          <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
+          <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
+          <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap home-pro lk-pro">
+    <section class="pro-hero">
+      <div>
+        <p class="pro-eyebrow">Тренировка памяти и внимания</p>
+        <h1>Десять минут в&nbsp;день. Слова и&nbsp;числа.</h1>
+        <p class="pro-lead">Три упражнения: правописание русских и кыргызских слов на слух и счёт цепочкой в уме. Без регистрации — результаты остаются в этом браузере.</p>
+        <div class="pro-cta"><a class="btn" href="#memory">Начать с Memory mee</a><a class="pro-link" href="#bee">Spelling Bee</a></div>
+      </div>
+      <div class="pro-recbox" id="recordsPro" data-records>
+        <p class="pro-cap">Лучшая серия верных ответов подряд</p>
+        <dl class="pro-recs">
+          <div><dt>Spelling Bee</dt><dd data-rec="bee" data-empty="0">0</dd></div>
+          <div><dt>Так табыш</dt><dd data-rec="tabysh" data-empty="0">0</dd></div>
+          <div><dt>Memory mee</dt><dd data-rec="memory" data-empty="0">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="proGames">
+      <header class="pro-sec-head"><h2 id="proGames">Упражнения</h2><span>3</span></header>
+      <ol class="pro-list">
+        <li><a href="#memory"><span class="pro-num">01</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></span><span class="pro-main"><b>Memory mee</b><span>Числа появляются по одному — посчитайте цепочку в уме</span></span><span class="pro-meta">7 режимов</span><span class="pro-go">Начать</span></a></li>
+        <li><a href="#bee"><span class="pro-num">02</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></span><span class="pro-main"><b>Spelling Bee</b><span>Слово звучит один раз — запишите его по буквам</span></span><span class="pro-meta">90 слов · 3 уровня</span><span class="pro-go">Начать</span></a></li>
+        <li><a href="#tabysh"><span class="pro-num">03</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></span><span class="pro-main"><b>Так табыш</b><span>То же на кыргызском: буквы ң, ө, ү и перевод</span></span><span class="pro-meta">36 сөз · 3 уровня</span><span class="pro-go">Начать</span></a></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="proMethod">
+      <header class="pro-sec-head"><h2 id="proMethod">Методика</h2></header>
+      <div class="pro-method">
+        <div><span class="pro-num">01</span><h3>Коротко, но каждый день</h3><p>Десять минут ежедневно дают больше, чем час раз в неделю. Память тренируется, как мышца.</p></div>
+        <div><span class="pro-num">02</span><h3>Удерживать целиком</h3><p>Слово звучит, числа мелькают по одному. Чтобы ответить, нужно удержать в голове всё сразу.</p></div>
+        <div><span class="pro-num">03</span><h3>Видеть рост</h3><p>Рекорд — самая длинная серия верных ответов подряд. Цель на завтра — побить его.</p></div>
+      </div>
+    </section>
+  </div>
+
   <footer class="foot">
     <div class="wrap">
       <div class="foot-sheet sheet">
@@ -713,6 +1074,7 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
 
     <section class="panel">
       <div class="panel-head">
+        <div class="gart lk-alt" aria-hidden="true"><span class="ga-cg ga-bee"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128c16-14 30-8 40 0s24 9 34-2" stroke-dasharray="1 9"/><path d="M118 76c-16-24-4-44 12-37 13 6 8 24-12 37z" fill="#E6EEFD"/><path d="M138 74c0-26 19-37 30-26 9 10-4 24-30 26z" fill="#E6EEFD"/><path d="M84 112l-14 5 14 6"/><ellipse cx="128" cy="106" rx="47" ry="33" transform="rotate(-10 128 106)" fill="#FFFFFF"/><path d="M106 78c-7 15-6 37 5 56M130 74c-6 17-5 41 5 59M152 78c-4 13-3 31 4 45"/><circle cx="180" cy="92" r="21" fill="#FFFFFF"/><circle cx="187" cy="88" r="4" fill="#1D4ED8" stroke="none"/><path d="M174 72c-3-13 2-21 10-25M187 73c4-11 12-17 21-16"/><circle cx="184" cy="47" r="3" fill="#1D4ED8"/><circle cx="208" cy="57" r="3" fill="#1D4ED8"/><path d="M212 82l9-3M214 96l9 2M206 108l7 6" stroke-width="2.4"/></svg></span><span class="ga-cg ga-tab"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M74 136C72 100 86 60 112 33Q120 25 128 33C154 60 168 100 166 136" fill="#FFFFFF"/><path d="M120 31v100" stroke-dasharray="1 6" stroke-width="2.4"/><path d="M117 36C103 64 97 100 97 136M123 36C137 64 143 100 143 136" stroke-width="2"/><path d="M120 122c0-8-6-11-10-9s-6 7-2 9 6 0 5-3M120 122c0-8 6-11 10-9s6 7 2 9-6 0-5-3M120 122v-12" stroke-width="2.4"/><path d="M54 138q4-10 18-10l44 4 4 12 4-12 44-4q14 0 18 10l-4 22q-56 9-124 0z" fill="#E6EEFD"/><path d="M84 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M84 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2M156 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M156 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2" stroke-width="2.2"/><path d="M120 29c6-9 15-10 19-4"/><path d="M137 23c8 3 10 13 4 20-4-6-6-12-4-20z" fill="#1D4ED8"/><path d="M40 60l8 8M48 60l-8 8M196 48l7 7M203 48l-7 7" stroke-width="2.2"/></svg></span><span class="ga-pro ga-bee"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></span><span class="ga-pro ga-tab"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></span></div>
         <div><h1 id="wTitle">Spelling Bee</h1><span class="count" id="wCount"></span></div>
         <div class="head-actions">
           <div class="seg" id="wRounds" role="group" aria-label="Уровень"></div>
@@ -803,6 +1165,7 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
 
     <section class="panel">
       <div class="panel-head">
+        <div class="gart lk-alt" aria-hidden="true"><span class="ga-cg ga-mem"><svg class="ill" viewBox="0 0 240 180" font-family="Manrope, Golos Text, sans-serif" font-weight="800" stroke-linejoin="round" aria-hidden="true"><text x="52" y="150" font-size="150" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2">7</text><text x="130" y="88" font-size="72" fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3">12</text><text x="148" y="160" font-size="58" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3">5</text><path d="M40 34l9 9M49 34l-9 9M206 112l7 7M213 112l-7 7" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="214" cy="40" r="4" fill="none" stroke="#1D4ED8" stroke-width="2.4"/></svg></span><span class="ga-pro ga-mem"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></span></div>
         <div><h1>Memory mee</h1><span class="count" id="mDesc"></span></div>
       </div>
       <div class="mselects">
@@ -986,14 +1349,16 @@ const Sound = (() => {
 const VIEWS = { "": "vMenu", bee: "vWord", tabysh: "vWord", memory: "vMemory" };
 const TITLES = { bee: "Spelling Bee", tabysh: "Так табыш", memory: "Memory mee" };
 function renderRecords() {
-  const set = (id, n, unit) => { $(id).textContent = n || ""; $(id + "U").textContent = n ? unit : "ещё не играли"; };
-  const words = n => new Intl.PluralRules("ru").select(n) === "one" ? "слово подряд" : ["few"].includes(new Intl.PluralRules("ru").select(n)) ? "слова подряд" : "слов подряд";
-  const b = store.get("bee-best", 0), t = store.get("tabysh-best", 0), m = store.get("m-best", 0);
-  set("recBee", b, words(b)); set("recTab", t, words(t)); set("recMem", m, "верных ответов подряд");
+  const pr = new Intl.PluralRules("ru");
+  const form = (n, one, few, many) => { const r = pr.select(n); return r === "one" ? one : r === "few" ? few : many; };
+  const best = { bee: store.get("bee-best", 0), tabysh: store.get("tabysh-best", 0), memory: store.get("m-best", 0) };
+  const unit = (g, n) => g === "memory" ? form(n, "верный ответ подряд", "верных ответа подряд", "верных ответов подряд") : form(n, "слово подряд", "слова подряд", "слов подряд");
+  document.querySelectorAll("[data-rec]").forEach(el => { const n = best[el.dataset.rec]; el.textContent = n || el.dataset.empty || ""; el.classList.toggle("empty", !n); });
+  document.querySelectorAll("[data-rec-u]").forEach(el => { const n = best[el.dataset.recU]; el.textContent = n ? unit(el.dataset.recU, n) : "ещё не играли"; });
 }
 Sound.setMuted(false);
 $("actRec").onclick = () => {
-  const go = () => $("records").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  const go = () => { const t = [...document.querySelectorAll("[data-records]")].find(el => el.offsetParent); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); };
   if (location.hash.slice(1)) { location.hash = ""; setTimeout(go, 60); } else go();
 };
 // phones and tablets: sections slide up as they scroll into view; week bars grow
@@ -1064,6 +1429,17 @@ document.addEventListener("keydown", e => {
   const set = v => { if (v === "main") delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; store.set("look", v); };
   document.querySelectorAll('input[name="look"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => set(r.value)); });
 })();
+// home links that jump to a section, or straight to a level / Memory mee mode
+document.addEventListener("click", e => {
+  const t = e.target instanceof Element ? e.target : document.body;
+  const sc = t.closest("[data-scroll]");
+  if (sc) { $(sc.dataset.scroll).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); return; }
+  const pre = t.closest("[data-preset]");
+  if (!pre) return;
+  const [g, v] = pre.dataset.preset.split(":");
+  if (g === "memory") { $("mOp").value = v; $("mOp").dispatchEvent(new Event("change")); }
+  else store.set(g + "-round", +v);
+});
 let firstRoute = true, navTok = 0;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
@@ -1141,7 +1517,7 @@ const Word = (() => {
     S.game = game; const c = S.c = CFG[game];
     $("wTitle").textContent = c.title;
     $("wSkip").textContent = c.skip;
-    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.roundLabel(i)}</button>`).join("");
+    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.roundLabel(i)}<small>${esc(r.name.split(". ").slice(1).join(". "))}</small></button>`).join("");
     $("wAsks").innerHTML = c.asks.map(([t, a]) => `<button type="button" class="ask" data-t="${t}">${a}</button>`).join("");
     $("wKeys").hidden = !c.keys.length;
     $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="Буква ${k}">${k}</button>`).join("");
