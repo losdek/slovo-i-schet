@@ -1,6 +1,6 @@
 """Pre-record every phrase the site speaks, on the local GPU.
 
-Russian: Silero TTS (v5_ru, falls back to v4_ru).  Kyrgyz: Meta MMS-TTS (facebook/mms-tts-kir).
+Russian: Silero TTS (v5_ru, falls back to v4_ru).  Kyrgyz: Meta MMS-TTS with OpenVoice V2 tone conversion.
 Output: audio/<sprite>.mp3 + audio/manifest.js  (window.AUDIO = {key: [sprite, start, dur]}).
 Run:  tts/.venv/bin/python tts/gen.py   (from the project root)
 """
@@ -11,12 +11,15 @@ import numpy as np
 import torch
 import torchaudio.functional as AF
 
+from voice_transfer import VoiceTransfer
+
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "audio"
+OUT = Path(os.environ.get("TTS_OUTPUT_DIR", ROOT / "audio")).resolve()
 SR = 24000
 GAP = 0.25  # seconds of silence between clips in a sprite
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
-RU_SPEAKER = os.environ.get("RU_SPEAKER", "xenia")
+RU_SPEAKER = os.environ.get("RU_SPEAKER", "aidar")
+VOICE_ASSETS = Path(os.environ.get("TTS_VOICE_ASSETS", Path.home() / ".local/share/spelling-bee-voices"))
 
 data = json.loads((ROOT / "data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
 
@@ -92,7 +95,7 @@ def say_ru(text):
     a = silero.apply_tts(text=text, speaker=RU_SPEAKER, sample_rate=48000, put_accent=True, put_yo=True)
     return AF.resample(a.detach().float().cpu(), 48000, SR).numpy()
 
-def say_ky(text):
+def say_ky_base(text):
     torch.manual_seed(7)
     inp = mms_tok(text, return_tensors="pt").to(DEV)
     if inp["input_ids"].shape[-1] == 0:
@@ -100,6 +103,15 @@ def say_ky(text):
     with torch.no_grad():
         w = mms(**inp).waveform[0].float().cpu()
     return AF.resample(w, mms.config.sampling_rate, SR).numpy()
+
+voice = VoiceTransfer(VOICE_ASSETS, DEV)
+kyrgyz_reference = "Кыргыз тилиндеги сөздү кунт коюп уккула. Кааласаңар, аны кайталап айтып берем."
+russian_reference = "Следующее слово — достопримечательность. Вы можете попросить повторить слово."
+source_voice = voice.embedding(say_ky_base(kyrgyz_reference), SR)
+target_voice = voice.embedding(say_ru(russian_reference), SR)
+
+def say_ky(text):
+    return voice.convert(say_ky_base(text), SR, source_voice, target_voice)
 
 # ---------- synthesize + pack sprites ----------
 OUT.mkdir(exist_ok=True)
@@ -114,6 +126,11 @@ for sprite, key, lang, text in items:
     manifest[key] = [sprite, round(start, 3), round(len(x) / SR, 3)]
     buf += [x, np.zeros(int(GAP * SR), np.float32)]
 
+if failed:
+    for key, text, error in failed:
+        print(f"  FAILED {key} {text!r}: {error}", file=sys.stderr)
+    sys.exit(f"{len(failed)} clips failed. Existing audio files were kept.")
+
 for name, chunks in sprites.items():
     pcm = (np.clip(np.concatenate(chunks), -1, 1) * 32767).astype("<i2")
     wav = OUT / f"{name}.wav"
@@ -126,7 +143,6 @@ for name, chunks in sprites.items():
 
 (OUT / "manifest.js").write_text("window.AUDIO = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
 print(f"{len(manifest)} clips, {len(failed)} failed")
-for f in failed: print("  FAILED", f)
 
 # wrap sprites as <script>-loadable files for the page
-subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py"))], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), str(OUT)], check=True)

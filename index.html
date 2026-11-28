@@ -36,7 +36,8 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.btn:focus-visible, .big-hear:focus-visible, .seg button:focus-visible, .ask:focus-visible, .chip:focus-visible { outline: none; box-shadow: 0 0 0 4px #BCD0FA; }
+.btn:focus-visible, .big-hear:focus-visible, .seg button:focus-visible, .ask:focus-visible, .chip:focus-visible, .icon-btn:focus-visible, .icon-back:focus-visible, .fs-btn:focus-visible, .wplay:focus-visible, .act:focus-visible { outline: none; box-shadow: 0 0 0 4px #BCD0FA; }
+.wlist:focus { outline: none; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
@@ -777,7 +778,7 @@ html[data-look="pro"] .game-card .art { border-radius: .55rem; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <ol class="wlist" id="wListItems"></ol>
+  <ol class="wlist" id="wListItems" tabindex="-1" autofocus></ol>
   <div class="dlg-foot"><button type="button" class="btn" id="wListGo">Начать проверку</button></div>
 </dialog>
 
@@ -1244,7 +1245,8 @@ const Word = (() => {
   function finish() {
     const c = S.c, out = S.miss >= LIVES, missed = S.log.filter(r => !r.ok).map(r => r.w), total = S.log.length;
     $("wPlay").hidden = true; const f = $("wFinish"); f.hidden = false;
-    f.innerHTML = `${S.record ? `<span class="label lime">Новый рекорд: ${plural(store.get(S.game + "-best", 0), "слово", "слова", "слов")} подряд</span>` : ""}
+    const showRecord = S.record && store.get(S.game + "-best", 0) >= 3;
+    f.innerHTML = `${showRecord ? `<span class="label lime">Новый рекорд: ${plural(store.get(S.game + "-best", 0), "слово", "слова", "слов")} подряд</span>` : ""}
       <div class="score"><b>${S.ok}</b><span>из ${total}</span></div>
       <h2>${out ? "Три ошибки — раунд окончен" : S.ok === total ? "Без единой ошибки" : "Раунд пройден"}</h2>
       <p>${missed.length ? "Повторите слова с ошибками — так они запомнятся быстрее." : "Все слова записаны верно. Попробуйте следующий уровень."}</p>

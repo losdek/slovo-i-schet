@@ -15,7 +15,9 @@
 - `audio/*.js` — заранее записанные голоса (base64-mp3) и `audio/manifest.js` с отметками времени.
 - `fonts/` — шрифт Golos Text (с кыргызскими буквами).
 - `tools/build_pages.py` — собирает сайт для GitHub Pages в `_site/` (добавляет `<!doctype>`, `charset`, `viewport`).
-- `tts/gen.py`, `tts/pack.py` — запись голосов локально на видеокарте: русский — Silero v5, кыргызский — Meta MMS-TTS (`facebook/mms-tts-kir`, лицензия CC-BY-NC).
+- `tts/gen.py`, `tts/pack.py` — запись голосов локально на видеокарте: русский — Айдар (Silero v5), кыргызский — Meta MMS-TTS (`facebook/mms-tts-kir`, CC-BY-NC) с тембром Айдара через OpenVoice V2.
+
+Для перезаписи голосов в каталоге `~/.local/share/spelling-bee-voices` нужны исходники OpenVoice (`OpenVoice/`) и файлы конвертера V2 (`openvoice-v2/config.json` и `openvoice-v2/checkpoint.pth`). Другой каталог можно указать через `TTS_VOICE_ASSETS`. По умолчанию `RU_SPEAKER=aidar` задаёт голос русских реплик и тембр кыргызских реплик.
 
 Перезаписать голоса после правки слов:
 
