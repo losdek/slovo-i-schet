@@ -1,4 +1,4 @@
-"""Generate clear English (Silero v3_en) and Kyrgyz (Meta MMS) word recordings for the spelling games."""
+"""Generate English and Kyrgyz word recordings for the spelling games with OmniVoice, cloned from tts/refs/."""
 import json, os, subprocess, sys, wave
 from pathlib import Path
 
@@ -17,18 +17,16 @@ VOICE_ASSETS = Path(os.environ.get("TTS_VOICE_ASSETS", Path.home() / ".local/sha
 
 data = json.loads((ROOT / "data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
 
-def local_model(filename):
-    path = VOICE_ASSETS / filename
-    model = torch.package.PackageImporter(str(path)).load_pickle("tts_models", "model")
-    model.to(torch.device(DEV))
-    return model
-
-def load_mms():
-    from transformers import VitsModel, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("facebook/mms-tts-kir")
-    m = VitsModel.from_pretrained("facebook/mms-tts-kir").to(DEV).eval()
-    print("MMS kir on", DEV)
-    return tok, m
+# OmniVoice (k2-fsa): one voice per language, cloned from a short reference recording the user picked,
+# so every word sounds like the same person. Short single words are unreliable without a reference.
+from omnivoice import OmniVoice
+REFS = {
+    "bee": (ROOT / "tts/refs/en.wav", "Anchor. Ancient. Anxious.", "en"),
+    "tab": (ROOT / "tts/refs/ky.wav", "Мектеп. Үй. Таң. Көпөлөк. Чабалекей. Жөргөмүш.", "ky"),
+}
+ov = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=DEV, dtype=torch.float16)
+prompts = {k: ov.create_voice_clone_prompt(ref_audio=str(a), ref_text=t) for k, (a, t, _) in REFS.items()}
+GEN = dict(num_step=64, guidance_scale=2.0, position_temperature=1.0, speed=0.88, fade_duration=0.02, pad_duration=0.08)
 
 def trim(x, thr=0.01):
     idx = np.where(np.abs(x) > thr)[0]
@@ -40,29 +38,26 @@ def norm(x):
     p = np.max(np.abs(x)) or 1.0
     return (x / p * 0.89).astype(np.float32)
 
-en = local_model("v3_en.pt")
-mms_tok, mms = load_mms()
-# Clarity first: each language keeps its own native voice (no voice conversion, which smeared the sounds),
-# words are spoken a little slower, Kyrgyz with less sampling noise so every letter is articulated.
-EN_SPEAKER = os.environ.get("EN_SPEAKER", "en_0")
-mms.speaking_rate = mms.config.speaking_rate = float(os.environ.get("KY_RATE", "0.85"))   # < 1 is slower; model default noise
-
-def say_en(word):
-    ssml = f'<speak><prosody rate="slow">{word}.</prosody></speak>'
-    audio = en.apply_tts(ssml_text=ssml, speaker=EN_SPEAKER, sample_rate=48000)
-    return AF.resample(audio.detach().float().cpu(), 48000, SR).numpy()
-
-def say_ky(text):
-    torch.manual_seed(7)
-    inp = mms_tok(text, return_tensors="pt").to(DEV)
-    if inp["input_ids"].shape[-1] == 0:
-        raise ValueError("empty after tokenizing")
-    with torch.no_grad():
-        w = mms(**inp).waveform[0].float().cpu()
-    return AF.resample(w, mms.config.sampling_rate, SR).numpy()
-
 def say_word(word, lang):
-    return say_en(word) if lang == "bee" else say_ky(word)
+    text = word[0].upper() + word[1:] + "."
+    last, best = None, None
+    for seed in (7, 19, 31, 43, 59, 71):               # retry with another seed if a take comes out empty or odd
+        torch.manual_seed(seed)
+        try:
+            a = ov.generate(text=text, language=REFS[lang][2], voice_clone_prompt=prompts[lang], **GEN)[0]
+        except Exception as e:
+            last = e; continue
+        a = np.asarray(a, dtype=np.float32).reshape(-1)
+        a = AF.resample(torch.from_numpy(a), ov.sampling_rate, SR).numpy() if ov.sampling_rate != SR else a
+        voiced = (np.abs(a) > 0.02).sum() / SR
+        if 0.12 < voiced and len(a) / SR < 0.35 + 0.22 * len(word):
+            return a
+        if len(a) / SR < 0.35 + 0.3 * len(word) and (best is None or voiced > best[0]): best = (voiced, a)
+        last = ValueError(f"odd take: {len(a)/SR:.2f}s, voiced {voiced:.2f}s")
+    if best is not None:
+        print(f"  kept best take for {word!r} (voiced {best[0]:.2f}s)")
+        return best[1]
+    raise last
 
 items = [(sprite, f"{lang}:w:{word}", lang, word)
          for lang, sprite in (("bee", "en_bee"), ("tab", "ky_main"))
