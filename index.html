@@ -1400,6 +1400,12 @@ html[data-look="ru"] .seg button { text-align: left; }
 
 /* home content lines up with the header (logo on the left edge) */
 html:not([data-look]) .launcher, html[data-look="pro"] .launcher { max-width: var(--wide); }
+
+html[data-look="pro"] body::before { background: none; }
+
+.cg-ban-main { background: #2563EB; --art-bg: #2563EB; }
+.cg-ban-main .cg-ban-text > span:not(.cg-ban-btn) { color: #DCE8FF; }
+.cg-ban-main .cg-ban-btn { color: #1D4ED8; }
 </style>
 
 <header class="top">
@@ -1455,36 +1461,33 @@ html:not([data-look]) .launcher, html[data-look="pro"] .launcher { max-width: va
   <radialGradient id="ap-red" cx="35%" cy="30%" r="80%"><stop stop-color="#FF8A7A"/><stop offset="1" stop-color="#D92D20"/></radialGradient>
   <linearGradient id="ap-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6CB4FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#1C4FD6"/></linearGradient>
   <linearGradient id="ap-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC56B"/><stop offset=".5" stop-color="#FF9F0A"/><stop offset="1" stop-color="#E86A00"/></linearGradient>
+  <clipPath id="flat-bee-body"><rect x="28" y="42" width="90" height="48" rx="24"/></clipPath>
   <clipPath id="ap-bee-ball"><circle cx="80" cy="64" r="36"/></clipPath>
   <clipPath id="ap-bee-body"><ellipse cx="66" cy="66" rx="36" ry="27"/></clipPath>
 
   <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
   <symbol id="sprite-bee" viewBox="0 0 160 112">
-    <ellipse cx="54" cy="34" rx="15" ry="22" transform="rotate(-38 54 34)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
-    <ellipse cx="106" cy="34" rx="15" ry="22" transform="rotate(38 106 34)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
-    <path d="M70 32 Q65 18 57 15 M90 32 Q95 18 103 15" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="57" cy="15" r="4" fill="#1C1C1E"/><circle cx="103" cy="15" r="4" fill="#1C1C1E"/>
-    <path d="M76 98 L80 107 L84 98Z" fill="#1C1C1E"/>
-    <circle cx="80" cy="64" r="36" fill="url(#ap-honey)"/>
-    <g clip-path="url(#ap-bee-ball)" fill="#1C1C1E"><path d="M40 72 Q80 84 120 72 L120 81 Q80 93 40 81Z"/><path d="M40 88 Q80 100 120 88 L120 96 Q80 108 40 96Z"/></g>
-    <ellipse cx="64" cy="42" rx="12" ry="6" transform="rotate(-24 64 42)" fill="#FFFFFF" fill-opacity=".5"/>
-    <ellipse cx="69" cy="57" rx="4.6" ry="6.2" fill="#1C1C1E"/><ellipse cx="91" cy="57" rx="4.6" ry="6.2" fill="#1C1C1E"/>
-    <circle cx="70.6" cy="54.6" r="1.6" fill="#FFFFFF"/><circle cx="92.6" cy="54.6" r="1.6" fill="#FFFFFF"/>
-    <ellipse cx="61" cy="67" rx="5.5" ry="3.2" fill="#FF8FA3" fill-opacity=".55"/><ellipse cx="99" cy="67" rx="5.5" ry="3.2" fill="#FF8FA3" fill-opacity=".55"/>
-    <path d="M75 66 Q80 70.5 85 66" fill="none" stroke="#1C1C1E" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="64" cy="34" rx="13" ry="21" transform="rotate(-22 64 34)" fill="#CFE0F7"/>
+    <ellipse cx="86" cy="31" rx="13" ry="22" transform="rotate(16 86 31)" fill="#E3EEFC"/>
+    <path d="M31 60.5 L17 66 L31 71.5Z" fill="#1C1C1E"/>
+    <rect x="28" y="42" width="90" height="48" rx="24" fill="#FFC531"/>
+    <g clip-path="url(#flat-bee-body)" fill="#1C1C1E"><rect x="47" y="40" width="11" height="54"/><rect x="67" y="40" width="11" height="54"/><rect x="87" y="40" width="11" height="54"/></g>
+    <circle cx="116" cy="60" r="21" fill="#1C1C1E"/>
+    <circle cx="123" cy="55" r="5.4" fill="#FFFFFF"/><circle cx="124.6" cy="55.6" r="2.5" fill="#1C1C1E"/>
+    <path d="M110 40 Q106 28 112 21 M121 41 Q126 30 135 28" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="112" cy="21" r="3.4" fill="#1C1C1E"/><circle cx="135" cy="28" r="3.4" fill="#1C1C1E"/>
 </symbol>
   <symbol id="sprite-tabysh" viewBox="0 0 160 112">
-    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="url(#ap-felt)"/>
-    <path d="M80 12 C78.5 40 78.5 62 80 80" fill="none" stroke="#C9D1DC" stroke-width="1.4"/>
-    <path d="M77 15 C66 34 62 58 62 80 M83 15 C94 34 98 58 98 80" fill="none" stroke="#DCE2EA" stroke-width="1.2"/>
-    <path d="M80 70 c0-6-4.5-8-8-6.6s-4.5 5.3-2 6.6 4.5 0 4-2 M80 70 c0-6 4.5-8 8-6.6s4.5 5.3 2 6.6-4.5 0-4-2 M80 70 v-9" fill="none" stroke="#2C2C30" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="62" cy="40" rx="5" ry="16" transform="rotate(18 62 40)" fill="#FFFFFF" fill-opacity=".9"/>
-    <path d="M34 85 Q35 77 45 76 L77 79 L78 99 Q58 102 39 97 Q32 94 34 85Z" fill="url(#ap-brim)"/>
-    <path d="M126 85 Q125 77 115 76 L83 79 L82 99 Q102 102 121 97 Q128 94 126 85Z" fill="url(#ap-brim)"/>
-    <path d="M38 80 Q44 77 76 80 M122 80 Q116 77 84 80" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1.6"/>
-    <path d="M56 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M56 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9 M104 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M104 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9" fill="none" stroke="url(#ap-gold)" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M80 13 C84 7 90 6 93 10" fill="none" stroke="#2C2C30" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M92 8 C98 10 100 17 96 23 C93 19 91 14 92 8Z" fill="url(#ap-red)"/>
+    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="#FFFFFF"/>
+    <path d="M80 11 Q83 12 86 14 C106 30 119 58 116 82 L88 82 C92 56 89 32 80 11Z" fill="#E6EAF0"/>
+    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82" fill="none" stroke="#D3D9E2" stroke-width="1.6"/>
+    <path d="M77 15 C66 34 62 58 62 80 M83 15 C94 34 98 58 98 80" fill="none" stroke="#D3D9E2" stroke-width="1.3"/>
+    <path d="M80 70 c0-6-4.5-8-8-6.6s-4.5 5.3-2 6.6 4.5 0 4-2 M80 70 c0-6 4.5-8 8-6.6s4.5 5.3 2 6.6-4.5 0-4-2 M80 70 v-9" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M34 85 Q35 77 45 76 L77 79 L78 99 Q58 102 39 97 Q32 94 34 85Z" fill="#1C1C1E"/>
+    <path d="M126 85 Q125 77 115 76 L83 79 L82 99 Q102 102 121 97 Q128 94 126 85Z" fill="#1C1C1E"/>
+    <path d="M56 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M56 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9 M104 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M104 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9" fill="none" stroke="#F0B23A" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M80 13 C84 7 90 6 93 10" fill="none" stroke="#1C1C1E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M92 8 C98 10 100 17 96 23 C93 19 91 14 92 8Z" fill="#E5484D"/>
 </symbol>
   <symbol id="sprite-memory" viewBox="0 0 160 112">
     <text x="64" y="96" font-size="104" fill="#BFDBFE" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
