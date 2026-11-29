@@ -1756,6 +1756,22 @@ html[data-variant="cg"] .m-faq { max-width: none; grid-template-columns: repeat(
 html[data-variant="cg"] .m-faq summary::after { color: var(--cg-ink); }
 @media (max-width: 900px) { html[data-variant="cg"] .m-hero2 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { html[data-variant="cg"] .launch-info small { font-size: .64rem; padding: .18rem .45rem; } html[data-variant="cg"] .m-hero2 .cgv-cta { gap: .5rem 1.25rem; } }
+
+/* «Читай-город» games: each game keeps its card's colour */
+html[data-variant="cg"] body[data-game="bee"] { --g-tint: var(--cg-honey); --g-line: #F2DF9E; }
+html[data-variant="cg"] body[data-game="tabysh"] { --g-tint: var(--cg-rose); --g-line: #F4CACA; }
+html[data-variant="cg"] body[data-game="memory"] { --g-tint: var(--cg-sky); --g-line: #C9D9FB; }
+html[data-variant="cg"] .panel { border-radius: 1.1rem; box-shadow: inset 0 0 0 1.5px #E5E7EB; }
+html[data-variant="cg"] .game-art { background: var(--g-tint); box-shadow: none; border-radius: .8rem; --art-bg: var(--g-tint); }
+html[data-variant="cg"] :is(#wStage, #mStage .flash) { background: var(--g-tint); box-shadow: inset 0 0 0 1.5px var(--g-line); border-radius: 1rem; }
+html[data-variant="cg"] .panel-head h1 { font-weight: 700; }
+html[data-variant="cg"] .seg { background: #F3F4F6; box-shadow: none; border-radius: .7rem; }
+html[data-variant="cg"] .seg button[aria-pressed="true"] { background: var(--cg-ink); color: #FFFFFF; box-shadow: none; }
+html[data-variant="cg"] #wListBtn { border-radius: .7rem; }
+html[data-variant="cg"] :is(.answer, .mrow input, .msel select) { border-radius: .8rem; }
+html[data-variant="cg"] .stat { border-radius: .6rem; background: var(--g-tint, #F3F4F6); box-shadow: none; }
+html[data-variant="cg"] .pbar i { background: var(--cg-ink); }
+html[data-variant="cg"] .keys button { background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--g-line); color: var(--cg-ink); }
 </style>
 
 <header class="top">
