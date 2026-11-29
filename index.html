@@ -1878,13 +1878,42 @@ html[data-look="ru"] .ru-lead { animation-delay: .12s; } html[data-look="ru"] .r
 @media (max-width: 860px) { .ru-card-art { width: 4.8rem; height: 3.4rem; } .ru-card .ru-card-demo { padding-right: 5rem; } .ru-card .ru-chain { font-size: 1.9rem; } }
 
 .ru-day-word.hid { white-space: nowrap; overflow: hidden; letter-spacing: .18em; font-size: min(clamp(3.4rem, 11vw, 9rem), calc((min(100vw, 82rem) - 3rem) / (var(--n, 8) * 1.05))); }
+
+/* ================= «Тест» in classic blue instead of yellow ================= */
+html[data-look="ru"] { --yellow: #2563EB; --accent-soft: #E6EEFD; --chip: #E6EEFD; --chip-hover: #D6E3FC; }
+/* header: white with a black rule, so the blue cube reads */
+html[data-look="ru"] .top { background: #FFFFFF; border-bottom: 1px solid var(--ink); }
+/* hero: blue with white type */
+.ru-hero { color: #FFFFFF; }
+html[data-look="ru"] .ru-kicker { color: rgba(255, 255, 255, .78); }
+html[data-look="ru"] .ru-btn { background: #FFFFFF; color: var(--ink); }
+html[data-look="ru"] .ru-btn:hover { background: #E6EEFD; }
+html[data-look="ru"] .ru-hero .ru-dash { text-decoration-color: rgba(255, 255, 255, .55); }
+html[data-look="ru"] .ru-demo-n { color: #FFFFFF; }
+html[data-look="ru"] .ru-demo-chain i.on { color: #FFFFFF; }
+/* the Memory mee card turns blue with white text; its drawing sits on a white tile */
+.ru-card-y { color: #FFFFFF; } .ru-card-y:hover { background: #1D4ED8; }
+.ru-card-y .ru-chain i { color: rgba(255, 255, 255, .6); }
+.ru-card-y .ru-card-name { text-decoration-color: #FFFFFF; }
+.ru-card-y .ru-card-foot { color: rgba(255, 255, 255, .8); } .ru-card-y .ru-card-foot b { color: #FFFFFF; }
+.ru-card-y .ru-card-art { padding: .35rem; border-radius: 4px; background: #FFFFFF; --art-bg: #FFFFFF; }
+.ru-card:hover, .ru-list a:hover { background: #F3F7FF; }
+/* buttons, selected levels, your row: blue with white text */
+html[data-look="ru"] .btn { background: var(--yellow); border-color: var(--yellow); color: #FFFFFF; }
+html[data-look="ru"] .btn:hover { background: #1D4ED8; }
+html[data-look="ru"] .btn.ghost { background: #FFFFFF; border-color: var(--ink); color: var(--ink); }
+html[data-look="ru"] #wStage #wHear { color: #FFFFFF; }
+html[data-look="ru"] #mStart { color: #FFFFFF; }
+html[data-look="ru"] .seg button[aria-pressed="true"], html[data-look="ru"] .lb-games button[aria-pressed="true"], html[data-look="ru"] .lb-list li.me { color: #FFFFFF; }
+html[data-look="ru"] .seg button[aria-pressed="true"] .lvn, html[data-look="ru"] .lb-list li.me :is(.pos, em) { color: rgba(255, 255, 255, .8); }
+.ru-try button { color: #FFFFFF; }
 </style>
 
 <header class="top">
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#FFD43B"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF"/></svg></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#2563EB"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/></svg></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
