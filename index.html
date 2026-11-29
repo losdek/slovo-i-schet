@@ -1936,6 +1936,26 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
   .ru-card-y .ru-card-demo { padding-right: 6rem !important; }
   .ru-card-y .ru-chain { font-size: clamp(1.8rem, 11cqi, 2.4rem); }
 }
+
+/* «Тест» word of the day: explained, with a big listen button */
+.ru-day-head { display: grid; gap: .8rem; max-width: 44rem; margin-bottom: 2rem; }
+.ru-day-badge { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.ru-day-badge span { padding: .3rem .7rem; border-radius: 4px; background: var(--ink); color: #FFFFFF; font-size: .85rem; font-weight: 600; }
+.ru-day-badge span + span { background: #FFFFFF; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 500; }
+.ru-day-title { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.ru-day-lead { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
+.ru-day-steps { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: .2rem 0 0; padding: 0; list-style: none; counter-reset: st; font-weight: 500; }
+.ru-day-steps li { counter-increment: st; display: flex; align-items: center; gap: .5rem; }
+.ru-day-steps li::before { content: counter(st); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 4px; background: var(--yellow); color: #FFFFFF; font-size: .85rem; font-weight: 700; }
+.ru-day-count { margin: .3rem 0 1.25rem; color: var(--muted); font-weight: 600; }
+.ru-day-word.hid { color: #B9B2A1; }
+.ru-listen { display: inline-flex; align-items: center; gap: .8rem; min-height: 4rem; padding: 0 2rem; border: 0; border-radius: 4px; background: var(--yellow); color: #FFFFFF; font: 700 1.2rem var(--font); cursor: pointer; transition: background-color .2s ease, transform .12s ease; }
+.ru-listen svg { width: 1.7rem; height: 1.7rem; }
+.ru-listen:hover { background: #1D4ED8; } .ru-listen:active { transform: scale(.97); }
+.ru-listen.speaking { box-shadow: 0 0 0 .4rem #BFD3FF; }
+.ru-day-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.ru-day-acts .ru-day-note { margin: 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 600px) { .ru-listen { width: 100%; justify-content: center; } }
 </style>
 
 <header class="top">
@@ -2066,10 +2086,18 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
 
   <section class="ru-sec ru-day ru-rv" id="ruDay" aria-labelledby="ruDayT">
     <div class="ru-wrap ru-day-in">
-      <p class="ru-kicker" id="ruDayT">Слово дня · <span id="ruDayDate"></span></p>
-      <p class="ru-day-word" id="ruDayWord">apple</p>
-      <p class="ru-day-acts"><button type="button" class="ru-dash" id="ruDayListen">Послушать</button><a id="ruDayGo" href="#bee" data-preset="bee:0">Тренировать этот уровень</a></p>
-      <p class="ru-day-note">Каждый день&nbsp;— новое слово из&nbsp;Spelling Bee. Попробуйте записать его, не&nbsp;подглядывая.</p>
+      <div class="ru-day-head">
+        <p class="ru-day-badge"><span>Слово дня</span><span id="ruDayDate"></span></p>
+        <h2 class="ru-day-title" id="ruDayT">Одно английское слово на&nbsp;сегодня</h2>
+        <p class="ru-day-lead">Каждый день здесь новое слово из&nbsp;Spelling Bee&nbsp;— одно и&nbsp;то&nbsp;же для всех. Буквы скрыты: чёрточки показывают, сколько их в&nbsp;слове. Послушайте, запишите по&nbsp;памяти и&nbsp;проверьте себя.</p>
+        <ol class="ru-day-steps"><li>Нажмите «Послушать слово»</li><li>Напишите его в&nbsp;поле</li><li>Нажмите «Проверить»</li></ol>
+      </div>
+      <p class="ru-day-word hid" id="ruDayWord" aria-live="polite">apple</p>
+      <p class="ru-day-count" id="ruDayCount"></p>
+      <button type="button" class="ru-listen" id="ruDayListen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>Послушать слово</button>
+      <form class="ru-try" id="ruTry" autocomplete="off"><input id="ruTryIn" spellcheck="false" autocapitalize="off" placeholder="Напишите слово" aria-label="Ваш ответ"><button type="submit">Проверить</button></form>
+      <p class="ru-try-msg" id="ruTryMsg" role="status"></p>
+      <p class="ru-day-acts"><a id="ruDayGo" href="#bee" data-preset="bee:0">Тренировать этот уровень</a><span class="ru-day-note">Завтра будет новое слово.</span></p>
     </div>
   </section>
 
@@ -2874,6 +2902,8 @@ placeBoard();
   const el = $("ruDayWord"), real = el.textContent.trim();
   el.dataset.word = real; el.textContent = real.replace(/[^\s]/g, "_");          // letter slots until you try
   el.style.setProperty("--n", real.length);
+  const n = real.replace(/\s/g, "").length, pr = new Intl.PluralRules("ru").select(n);
+  $("ruDayCount").textContent = `${n} ${pr === "one" ? "буква" : pr === "few" ? "буквы" : "букв"}`;
   const word = () => real.toLowerCase();
   f.addEventListener("submit", e => {
     e.preventDefault();
