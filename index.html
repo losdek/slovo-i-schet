@@ -1923,6 +1923,15 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
 .ru-card-desc { font-size: 1.05rem; }
 .ru-lb-low { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .ru-card { min-height: 15rem; } .ru-card-art { width: 5.5rem; height: 4rem; } .ru-card .ru-card-demo { padding-right: 6rem; min-height: 4.4rem; } }
+
+/* «Тест»: the leaderboard is a card like the three game cards */
+html[data-look="ru"] .ru-lb-low { border-top: 0; }
+html[data-look="ru"] .lb { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--ink); border-radius: 4px; background: #FFFFFF; transition: box-shadow .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) and (pointer: fine) { html[data-look="ru"] .lb:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink); } }
+html[data-look="ru"] .lb-head { border-bottom: 0; padding-bottom: 0; }
+html[data-look="ru"] .lb-head h2 { font-size: 1.6rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); text-underline-offset: .2em; }
+html[data-look="ru"] .lb-games { padding-bottom: .9rem; border-bottom: 1px solid var(--ink); }
+html[data-look="ru"] .lb-local { padding-top: .9rem; border-top: 1px solid currentColor; color: var(--muted); }
 </style>
 
 <header class="top">
