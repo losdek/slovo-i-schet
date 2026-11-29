@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")); if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -870,6 +870,76 @@ html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline:
 }
 
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.launcher { max-width: 68rem; margin: auto; padding-block: clamp(2rem,6vh,4.2rem) 3rem; }
+.launcher h1 { margin: 0 0 1.6rem; font: 720 clamp(2.1rem,5vw,4.4rem)/1.05 var(--font); letter-spacing: -.055em; }
+.launch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.launch-game { display: grid; position: relative; grid-template-rows: 9rem 1fr; gap: 1.2rem; padding: 1.35rem; text-decoration: none; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 1.5rem; transition: transform .2s, box-shadow .2s; }
+.launch-game > svg { width: 100%; height: 100%; }
+.launch-game use { display: none; }
+html:not([data-look]) .launch-game .art-main, html[data-look="cg"] .launch-game .art-cg, html[data-look="pro"] .launch-game .art-pro { display: inline; }
+.launch-info { display: grid; align-content: start; gap: .35rem; }
+.launch-info small { font-size: .85rem; font-weight: 650; color: var(--accent-ink); }
+.launch-info strong { font-size: clamp(1.35rem,2.3vw,2rem); letter-spacing: -.045em; line-height: 1.13; }
+.launch-info > span { color: #354e70; line-height: 1.4; }
+.launch-arrow { position: absolute; right: 1rem; top: 1rem; display: grid; place-items: center; width: 2rem; height: 2rem; background: #ffffffa6; color: #163f79; border-radius: 50%; }
+@media (hover:hover) { .launch-game:hover { transform: translateY(-3px); box-shadow: 0 8px 25px -14px #103e86a0; } }
+.launch-records { margin-top: 2rem; padding: 1.4rem; background: var(--sheet); border-radius: 1.2rem; }
+.launch-records h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+.launch-records .rec-list { margin: 0; }
+.practice-picks { margin-top: 1rem; padding: .85rem 1rem; background: white; border-radius: .8rem; }
+.practice-picks summary { cursor:pointer; }
+html[data-look="cg"] .launcher h1 { color: #174cbe; }
+html[data-look="cg"] .launch-game { border-radius: .75rem; border-top: .35rem solid #2158ca; }
+.gtop .icon-back { width: auto; padding-inline: .85rem; min-height: 44px; font-size: 1rem; font-weight: 600; }
+.top { position: relative; z-index: 40; }
+#wStage #wHear { display: inline-flex; width: auto; height: auto; min-height: 3.25rem; align-items: center; gap: .65rem; padding: .65rem 1.15rem; border-radius: 2rem; }
+#wStage #wHear svg { width: 1.4rem; height: 1.4rem; }
+#wStage #wHear .listen-label { color: inherit; }
+#wSubmit:disabled { background: #d8e3f0; color: #455970; cursor: default; }
+html[data-look="pro"] { --font: -apple-system,BlinkMacSystemFont,"Manrope","Golos Text",sans-serif; }
+html[data-look="pro"] body { background: #c7e4ff; }
+html[data-look="pro"] body::before {
+  inset: -8%; border-radius: 0;
+  background: radial-gradient(ellipse at 72% 0%,#f3fcff 0%,transparent 49%), linear-gradient(130deg,#a6d4fb 4%,#e1f4ff 39%,#68a5f0 59%,#afc9fd 84%,#dbe9ff);
+}
+html[data-look="pro"] body::after {
+  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none;
+  background: center / cover no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='.74' y2='1'%3E%3Cstop stop-color='%23ffffff' stop-opacity='.06'/%3E%3Cstop offset='.66' stop-color='%232677d5' stop-opacity='.32'/%3E%3Cstop offset='.94' stop-color='%23b9edff' stop-opacity='.77'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M-350 860Q220 980 780 430T1740-60V120Q1280 38 879 512T-350 985Z'/%3E%3Cpath d='M-200 600Q350 850 900 218T1710-100Q1300-230 851 303T-200 740Z'/%3E%3Cpath d='M130 990Q620 780 977 570t690-190v350Q1350 580 1020 718T450 990Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-look="pro"] :is(.launch-game,.launch-records,.panel,.top-sheet,.cfg-pop,.dlg) {
+  border: 1px solid #ffffffd6; background: linear-gradient(145deg,#ffffffa6,#ebf7ff52 60%,#ffffff85);
+  box-shadow: inset 0 1.5px 0 white,inset 0 -1px 1px #ffffffd9,0 8px 30px -15px #173d7890;
+  -webkit-backdrop-filter: blur(14px) saturate(145%); backdrop-filter: blur(14px) saturate(145%);
+}
+html[data-look="pro"] header.top { padding-top: .75rem; border: 0; box-shadow: none; background: none; backdrop-filter: none; }
+html[data-look="pro"] .top .top-sheet { padding-inline: 1.1rem; border-radius: 1.6rem; }
+html[data-look="pro"] .launch-game { border-radius: 2rem; }
+html[data-look="pro"] .cfg-pop, html[data-look="pro"] .dlg { background-color: #eef6fff0; }
+html[data-look="pro"] #wStage, html[data-look="pro"] #mStage .flash { background: #f7fbff99; }
+@media (prefers-reduced-transparency: reduce) { html[data-look="pro"] :is(.launch-game,.launch-records,.panel,.top-sheet,.cfg-pop,.dlg) { background: #f2f8ff; backdrop-filter: none; } }
+@media (max-width: 700px) {
+  .launcher { padding-top: 1.3rem; }
+  .launcher h1 { margin-bottom: 1rem; }
+  .launch-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .launch-game { grid-template: auto / 3.9rem minmax(0,1fr) 1.4rem; align-items: center; gap: .8rem; padding: .9rem; }
+  .launch-game > svg { height: 3.9rem; }
+  .launch-arrow { position: static; width: 1.4rem; height: 1.4rem; }
+  .launch-records { margin-top: 1.2rem; }
+  html[data-look="pro"] .launch-game { border-radius: 1.45rem; }
+  #wStage .actions { display: grid; grid-template-columns: minmax(0,1fr) auto; width: 100%; align-items: center; }
+  #wStage .actions .btn:only-child, #wStage .actions:has(#wSkip[hidden]) .btn { grid-column: 1/-1; }
+}
+#wAlphabetHint { color: #9e332e; font-size: .95rem; }
+#wStage .answer[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #b94b40; }
+@media (max-width: 700px) {
+  body[data-game=""] .top nav { display: none; }
+  .launch-info > span { font-size: .94rem; }
+}
+@media (max-width: 360px) {
+  .launch-game { grid-template-columns: 3.2rem minmax(0,1fr) 1rem; gap: .55rem; padding: .75rem; }
+  .top .logo { gap: .3rem; font-size: 1rem; }
+  .top .act { min-width: 3rem; }
+}
 </style>
 
 <header class="top">
@@ -967,151 +1037,26 @@ html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline:
 </defs></svg>
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
-  <div class="wrap home lk-main">
-    <div class="hero-grid">
-      <a class="banner" href="#memory">
-        <div>
-          <span class="label lime kick">Тренировка памяти</span>
-          <h1>Тренируйте память и&nbsp;внимание по&nbsp;10&nbsp;минут в&nbsp;день</h1>
-          <p>Запоминайте трудные слова на английском и кыргызском и удерживайте в голове цепочки чисел. Рекорды покажут, как растёт результат.</p>
-          <span class="btn">Начать с Memory mee</span>
-        </div>
-        <svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg>
-      </a>
-      <div class="side">
-        <section class="sheet side-card" aria-labelledby="howTitle">
-          <h2 id="howTitle">Как заниматься</h2>
-          <ol class="how">
-            <li>Выберите упражнение</li>
-            <li>Занимайтесь 10 минут в день</li>
-            <li>Побивайте свой рекорд</li>
-          </ol>
-        </section>
-        <section class="sheet side-card" id="records" data-records aria-labelledby="recTitle">
-          <h2 id="recTitle">Ваши рекорды</h2>
-          <ul class="rec-list">
-            <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
-            <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
-            <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
-          </ul>
-          <p class="rec-note">Рекорд — самая длинная серия верных ответов подряд. Он хранится в&nbsp;этом браузере.</p>
-        </section>
-      </div>
-    </div>
-
-    <section class="sheet games-sheet" id="games" data-reveal aria-labelledby="gamesTitle">
-      <div class="sheet-head"><h2 id="gamesTitle">Упражнения</h2></div>
-      <div class="games">
-        <a class="game-card" href="#memory">
-          <span class="art memory"><span class="label rose">Память</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg></span>
-          <span class="meta">7 режимов · от сложения до деления</span>
-          <h3>Memory mee</h3>
-          <span class="desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
-          <span class="btn">Начать</span>
-        </a>
-        <a class="game-card" href="#bee">
-          <span class="art bee"><span class="label sun">English</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg></span>
-          <span class="meta">90 слов · 3 уровня</span>
-          <h3>Spelling Bee</h3>
-          <span class="desc">Услышьте и запишите английское слово</span>
-          <span class="btn">Начать</span>
-        </a>
-        <a class="game-card" href="#tabysh">
-          <span class="art tabysh"><span class="label lime">Кыргызча</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></span>
-          <span class="meta">36 сөз · 3 уровня</span>
-          <h3>Так табыш</h3>
-          <span class="desc">Запоминайте кыргызские слова и буквы ң, ө, ү</span>
-          <span class="btn">Начать</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="sheet hero2" data-reveal aria-labelledby="h2a">
-      <div class="hero2-text">
-        <span class="label sun">Как это работает</span>
-        <h2 id="h2a">Память тренируется, как мышца</h2>
-        <p>Короткие ежедневные занятия дают больше, чем редкие долгие. Когда вы удерживаете в голове цепочку чисел или восстанавливаете слово по буквам, работает рабочая память — та, что помогает решать задачи и запоминать новое.</p>
-        <ul class="facts">
-          <li><b>10 минут</b><span>в день достаточно</span></li>
-          <li><b>3 уровня</b><span>в каждом упражнении</span></li>
-          <li><b>0 регистраций</b><span>прогресс хранится в браузере</span></li>
-        </ul>
-      </div>
-      <div class="week" aria-label="Пример недели занятий">
-        <span class="week-cap">Пример недели</span>
-        <div class="week-row">
-          <i class="d on" style="--h:0.30"><s>Пн</s></i><i class="d on" style="--h:0.45"><s>Вт</s></i><i class="d on" style="--h:0.40"><s>Ср</s></i><i class="d on" style="--h:0.60"><s>Чт</s></i><i class="d on" style="--h:0.70"><s>Пт</s></i><i class="d on" style="--h:0.85"><s>Сб</s></i><i class="d now" style="--h:0.95"><s>Вс</s></i>
-        </div>
-        <span class="week-cap">Рекорд растёт, когда занимаетесь каждый день</span>
-      </div>
-    </section>
-
-    <div class="duo">
-      <a class="promo blue" href="#bee" data-reveal>
-        <span class="label lime">Слова</span>
-        <h2>Запоминайте, как пишется слово</h2>
-        <p>Spelling Bee и Так табыш учат удерживать слово целиком и восстанавливать его по буквам — на английском и кыргызском.</p>
-        <span class="btn">Открыть Spelling Bee</span>
-      </a>
-      <a class="promo sun" href="#memory" data-reveal>
-        <span class="label rose">Числа</span>
-        <h2>Держите цепочку чисел в голове</h2>
-        <p>Memory mee показывает числа по одному. Чтобы ответить, нужно удержать всю цепочку и сложить её в уме.</p>
-        <span class="btn">Открыть Memory mee</span>
-      </a>
-    </div>
-
-  </div>
-
-  <div class="wrap home-cg lk-cg">
-    <a class="cg-banner" href="#memory">
-      <div>
-        <span class="cg-kick">Тренировка памяти</span>
-        <h1>Тренировка на&nbsp;слух и&nbsp;в&nbsp;уме</h1>
-        <p>Трудные слова на английском и кыргызском, цепочки чисел в уме. Рекорды покажут, как растёт результат.</p>
-        <span class="btn">Начать с Memory mee</span>
-      </div>
-      <svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg>
-    </a>
-
-    <nav class="cg-pills" aria-label="Разделы">
-      <a href="#memory"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg></i>Memory mee</a>
-      <a href="#bee"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-bee"/></svg></i>Spelling Bee</a>
-      <a href="#tabysh"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-tabysh"/></svg></i>Так табыш</a>
-      <button type="button" data-scroll="recordsCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8h16v9a8 8 0 0 1-16 0z"/><path d="M32 11h5a4 4 0 0 1-4 7h-1M16 11h-5a4 4 0 0 0 4 7h1M24 25v8M17 40h14M19 33h10"/></svg></i>Мои рекорды</button>
-      <button type="button" data-scroll="howCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14h19M19 24h19M19 34h19"/><path d="M9 12l2 2 4-4M9 22l2 2 4-4M9 32l2 2 4-4"/></svg></i>Как заниматься</button>
-    </nav>
-
-    <section class="cg-sec" aria-labelledby="cgGames">
-      <div class="cg-sec-head"><h2 id="cgGames">Упражнения</h2><span>3</span></div>
-      <div class="cg-cards">
-        <a class="cg-card" href="#memory">
-          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg><span class="cg-tag">Числа</span></span>
-          <b class="cg-price">7 режимов</b>
-          <h3>Memory mee</h3>
-          <span class="cg-desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
-          <span class="btn">Начать</span>
-        </a>
-        <a class="cg-card" href="#bee">
-          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-bee"/></svg><span class="cg-tag">English</span></span>
-          <b class="cg-price">90 слов</b>
-          <h3>Spelling Bee</h3>
-          <span class="cg-desc">Услышьте слово и&nbsp;запишите его по&nbsp;памяти</span>
-          <span class="btn">Начать</span>
-        </a>
-        <a class="cg-card" href="#tabysh">
-          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-tabysh"/></svg><span class="cg-tag">Кыргызча</span></span>
-          <b class="cg-price">36 сөз</b>
-          <h3>Так табыш</h3>
-          <span class="cg-desc">Кыргызские слова и&nbsp;буквы ң, ө, ү</span>
-          <span class="btn">Начать</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="cg-sec" aria-labelledby="cgPicks">
-      <div class="cg-sec-head"><h2 id="cgPicks">Подборки</h2><span>сразу к нужному уровню</span></div>
-      <div class="cg-rounds">
+<div class="wrap launcher">
+<h1>Во что сыграем?</h1>
+<div class="launch-grid">
+  <a class="launch-game" href="#bee">
+    <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
+    <span class="launch-info"><small>Английский</small><strong>Spelling Bee</strong><span>Послушайте слово и запишите его.</span></span>
+    <span class="launch-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="launch-game" href="#tabysh">
+    <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-tabysh"/><use class="art-cg" href="#catalog-tabysh"/><use class="art-pro" href="#aqua-tabysh"/></svg>
+    <span class="launch-info"><small>Кыргызский</small><strong>Так табыш</strong><span>Запишите слово с&nbsp;буквами ң, ө, ү.</span></span>
+    <span class="launch-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="launch-game" href="#memory">
+    <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-memory"/><use class="art-cg" href="#catalog-memory"/><use class="art-pro" href="#aqua-memory"/></svg>
+    <span class="launch-info"><small>Устный счёт</small><strong>Memory mee</strong><span>Сосчитайте цепочку чисел.</span></span>
+    <span class="launch-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
+<details class="practice-picks lk-cg"><summary>Выбрать подборку</summary>      <div class="cg-rounds">
         <a href="#bee" data-preset="bee:0"><span class="cg-circle">Aa</span>Базовые слова</a>
         <a href="#bee" data-preset="bee:1"><span class="cg-circle">Sh</span>Сочетания букв</a>
         <a href="#bee" data-preset="bee:2"><span class="cg-circle">Rh</span>Трудные слова</a>
@@ -1119,80 +1064,20 @@ html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline:
         <a href="#memory" data-preset="memory:mulOnly"><span class="cg-circle op">×</span>Только умножение</a>
         <a href="#memory" data-preset="memory:divOnly"><span class="cg-circle op">÷</span>Только деление</a>
       </div>
-    </section>
-
-    <div class="cg-duo">
-      <section class="cg-sec" id="howCg" aria-labelledby="cgHow">
-        <div class="cg-sec-head"><h2 id="cgHow">Как заниматься</h2></div>
-        <ol class="how">
-          <li>Выберите упражнение или подборку</li>
-          <li>Занимайтесь 10 минут каждый день</li>
-          <li>Побивайте свой рекорд</li>
-        </ol>
-      </section>
-      <section class="cg-sec" id="recordsCg" data-records aria-labelledby="cgRec">
-        <div class="cg-sec-head"><h2 id="cgRec">Мои рекорды</h2></div>
-        <ul class="rec-list">
-          <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
-          <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
-          <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <div class="wrap home-pro lk-pro">
-    <section class="pro-hero">
-      <div>
-        <p class="pro-eyebrow">Тренировка памяти и внимания</p>
-        <h1>Слова и&nbsp;числа</h1>
-        <p class="pro-lead">Три упражнения: правописание английских и кыргызских слов на слух и счёт цепочкой в уме. Без регистрации — результаты остаются в этом браузере.</p>
-        <div class="pro-cta"><a class="btn" href="#memory">Начать с Memory mee</a><a class="pro-link" href="#bee">Spelling Bee</a></div>
-      </div>
-      <div class="pro-recbox" id="recordsPro" data-records>
-        <p class="pro-cap">Лучшая серия верных ответов подряд</p>
-        <dl class="pro-recs">
-          <div><dt>Spelling Bee</dt><dd data-rec="bee" data-empty="0">0</dd></div>
-          <div><dt>Так табыш</dt><dd data-rec="tabysh" data-empty="0">0</dd></div>
-          <div><dt>Memory mee</dt><dd data-rec="memory" data-empty="0">0</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section aria-labelledby="proGames">
-      <header class="pro-sec-head"><h2 id="proGames">Упражнения</h2><span>3</span></header>
-      <ol class="pro-list">
-        <li><a href="#memory"><span class="pro-num">01</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-memory"/></svg></span><span class="pro-main"><b>Memory mee</b><span>Числа появляются по одному — посчитайте цепочку в уме</span></span><span class="pro-meta">7 режимов</span><span class="pro-go">Начать</span></a></li>
-        <li><a href="#bee"><span class="pro-num">02</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-bee"/></svg></span><span class="pro-main"><b>Spelling Bee</b><span>Английское слово на слух</span></span><span class="pro-meta">90 слов · 3 уровня</span><span class="pro-go">Начать</span></a></li>
-        <li><a href="#tabysh"><span class="pro-num">03</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-tabysh"/></svg></span><span class="pro-main"><b>Так табыш</b><span>Кыргызское слово на слух</span></span><span class="pro-meta">36 сөз · 3 уровня</span><span class="pro-go">Начать</span></a></li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="proMethod">
-      <header class="pro-sec-head"><h2 id="proMethod">Методика</h2></header>
-      <div class="pro-method">
-        <div><span class="pro-num">01</span><h3>Коротко, но каждый день</h3><p>Десять минут ежедневно дают больше, чем час раз в неделю. Память тренируется, как мышца.</p></div>
-        <div><span class="pro-num">02</span><h3>Удерживать целиком</h3><p>Слово звучит, числа мелькают по одному. Чтобы ответить, нужно удержать в голове всё сразу.</p></div>
-        <div><span class="pro-num">03</span><h3>Видеть рост</h3><p>Рекорд — самая длинная серия верных ответов подряд. Цель на завтра — побить его.</p></div>
-      </div>
-    </section>
-  </div>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-sheet sheet">
-        <span class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg>Слово и счёт</span>
-        <span>Упражнения для памяти и внимания.</span>
-      </div>
-    </div>
-  </footer>
+</details>
+<section class="launch-records" data-records><h2>Ваши рекорды</h2>          <ul class="rec-list">
+            <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
+            <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
+            <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
+          </ul></section>
+</div>
 </main>
 
 <!-- ============ WORD GAME (bee + tabysh) ============ -->
 <main id="vWord" class="view" hidden>
   <div class="gwrap">
     <div class="gtop">
-      <a class="icon-back" href="#" aria-label="Все игры">←</a>
+      <a class="icon-back" href="#" aria-label="Все игры">← Игры</a>
       <div class="pbar" aria-hidden="true"><i id="wProg"></i></div>
       <span class="lives" id="pBells"></span>
       <div class="cfg">
@@ -1229,13 +1114,14 @@ html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline:
         <div class="listen">
           <button type="button" class="big-hear" id="wHear" aria-label="Послушать слово">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <span class="listen-label" id="wHearLabel">Послушать слово</span>
           </button>
-          <b class="listen-label" id="wHearLabel">Послушать слово</b>
         </div>
 
         <form class="wform" id="wForm" autocomplete="off">
           <div class="answer-row" id="wAnswerRow">
-            <input id="wInput" class="answer" name="answer" spellcheck="false" autocapitalize="off" autocorrect="off" required enterkeyhint="done" maxlength="30" placeholder="Напишите слово" aria-label="Ваш ответ">
+            <input id="wInput" class="answer" name="answer" aria-describedby="wAlphabetHint" spellcheck="false" autocapitalize="off" autocorrect="off" required enterkeyhint="done" maxlength="30" placeholder="Напишите слово" aria-label="Ваш ответ">
+            <span id="wAlphabetHint" aria-live="polite" hidden></span>
             <div class="keys" id="wKeys" hidden></div>
           </div>
           <div class="result" id="wResult" hidden>
@@ -1271,7 +1157,7 @@ html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline:
 <main id="vMemory" class="view" hidden>
   <div class="gwrap">
     <div class="gtop">
-      <a class="icon-back" href="#" aria-label="Все игры">←</a>
+      <a class="icon-back" href="#" aria-label="Все игры">← Игры</a>
       <div class="pbar" aria-hidden="true"><i id="mProg"></i></div>
       <div class="cfg">
         <button type="button" class="icon-btn" data-cfg="mCfg" aria-expanded="false" aria-controls="mCfg" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -1479,19 +1365,6 @@ $("actRec").onclick = () => {
   const go = () => { const t = [...document.querySelectorAll("[data-records]")].find(el => el.offsetParent); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); };
   if (location.hash.slice(1)) { location.hash = ""; setTimeout(go, 60); } else go();
 };
-// phones and tablets: sections slide up as they scroll into view; week bars grow
-(function reveal() {
-  const els = [...document.querySelectorAll("[data-reveal]")];
-  const week = document.querySelector(".week");
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.remove("rv");
-    if (e.target.contains(week)) week.classList.add("grow");
-    io.unobserve(e.target);
-  }), { threshold: 0.15 });
-  els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add("rv"); io.observe(el); });
-})();
 // full screen for the playing area itself (numbers / the two word steps); in-page fallback if the browser refuses
 const Stage = (() => {
   let fake = null;
@@ -1543,15 +1416,19 @@ document.addEventListener("keydown", e => {
 })();
 // site look: main / «Читай-город» / «Аква» (remembered; applied early in <head> to avoid a flash)
 (function looks() {
-  const cur = store.get("look", "main");
+  const cur = store.get("look", "pro");
   const set = v => { if (v === "main") delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; store.set("look", v); };
-  document.querySelectorAll('input[name="look"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => set(r.value)); });
+  document.querySelectorAll('input[name="look"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { set(r.value); const button = document.querySelector('[data-cfg="lookCfg"]'); button.click(); button.focus(); }); });
 })();
-// home links that jump to a section, or straight to a level / Memory mee mode
+let playOnEntry = "";
+// Unlock audio in the activating gesture, including on mobile browsers.
 document.addEventListener("click", e => {
   const t = e.target instanceof Element ? e.target : document.body;
-  const sc = t.closest("[data-scroll]");
-  if (sc) { $(sc.dataset.scroll).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); return; }
+  const link = t.closest('a[href="#bee"], a[href="#tabysh"]');
+  if (link && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && link.hash !== location.hash) {
+    playOnEntry = link.hash.slice(1);
+    Sound.unlock();
+  }
   const pre = t.closest("[data-preset]");
   if (!pre) return;
   const [g, v] = pre.dataset.preset.split(":");
@@ -1570,7 +1447,8 @@ function route() {
   }
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === game ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = game ? TITLES[game] + " · Слово и счёт" : "Слово и счёт";
-  if (game === "bee" || game === "tabysh") Word.open(game);
+  if (game === "bee" || game === "tabysh") Word.open(game, playOnEntry === game);
+  playOnEntry = "";
   if (!game) renderRecords();
   Stage.exit();
   if (game === "memory") Memory.refresh();
@@ -1590,11 +1468,11 @@ const Word = (() => {
   const CFG = {
     bee: {
       title: "Spelling Bee", lang: "en", rounds: D.bee.rounds, sprite: "en_bee", prefix: "bee",
-      level: "Level", listen: "Listen", again: "Listen again", input: "Type the word",
+      level: "Level", listen: "Listen", again: "Listen again", input: "Type the English word",
       check: "Check", skip: "Skip", next: "Next", results: "Results",
       ok: "Correct", wrong: "Incorrect", skipped: "Skipped", misses: "Misses",
       list: "Words", review: "Retry missed words", restart: "Play again",
-      allowed: /^[a-z]$/i, keys: []
+      alphabetHint: "Use English letters.", allowed: /^[a-z]+$/i, keys: []
     },
     tabysh: {
       title: "Так табыш", lang: "ky", rounds: D.tabysh.rounds, sprite: "ky_main", prefix: "tab",
@@ -1602,7 +1480,7 @@ const Word = (() => {
       check: "Текшерүү", skip: "Өткөрүү", next: "Кийинки сөз", results: "Жыйынтык",
       ok: "Туура", wrong: "Туура эмес", skipped: "Өткөрүлдү", misses: "Ката",
       list: "Сөздөр", review: "Каталарды кайталоо", restart: "Кайра ойноо",
-      allowed: /^[а-яёңөү-]$/i, keys: ["ң", "ө", "ү"]
+      alphabetHint: "Кыргыз тамгалары менен жазыңыз.", allowed: /^[а-яёңөү-]+$/i, keys: ["ң", "ө", "ү"]
     }
   };
   const S = { game: "bee", c: CFG.bee, round: 0, queue: [], i: 0, ok: 0, streak: 0, miss: 0, log: [], answered: false };
@@ -1610,7 +1488,7 @@ const Word = (() => {
   const key = w => S.c.prefix + ":w:" + w;
   const isLast = () => S.miss >= LIVES || S.i === S.queue.length - 1;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function open(game) {
+  function open(game, play) {
     S.game = game; const c = S.c = CFG[game];
     $("wTitle").textContent = c.title;
     $("wSkip").textContent = c.skip;
@@ -1626,6 +1504,7 @@ const Word = (() => {
     $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="${k}">${k}</button>`).join("");
     Sound.preload([c.sprite]);
     start(Math.min(store.get(game + "-round", 0), c.rounds.length - 1));
+    if (play) hear();
   }
   function start(r, words) {
     S.round = r; store.set(S.game + "-round", r);
@@ -1640,8 +1519,9 @@ const Word = (() => {
     const inp = $("wInput"); inp.value = ""; inp.disabled = false;
     $("wAnswerRow").hidden = false; $("wResult").hidden = true; $("wTiles").className = "tiles"; $("wTiles").innerHTML = "";
     $("wHearLabel").textContent = S.c.listen;
-    $("wHear").setAttribute("aria-label", S.c.listen);
+    $("wHear").removeAttribute("aria-label");
     $("wSubmit").textContent = S.c.check; $("wSkip").hidden = false;
+    typed(inp);
     side();
   }
   function tiles(text, { animateLast = false, marks = null } = {}) {
@@ -1660,11 +1540,16 @@ const Word = (() => {
   function hear() {
     Sound.say([key(word())], $("wHear"));
     $("wHearLabel").textContent = S.c.again;
-    $("wInput").focus({ preventScroll: true });
+    if (!S.answered) $("wInput").focus();
   }
   function typed(el) {
-    const clean = [...el.value].filter(ch => S.c.allowed.test(ch)).join("");
-    if (clean !== el.value) el.value = clean;
+    const value = el.value.trim();
+    const invalid = value !== "" && !S.c.allowed.test(value);
+    el.setAttribute("aria-invalid", String(invalid));
+    const hint = $("wAlphabetHint");
+    hint.hidden = !invalid;
+    hint.textContent = invalid ? S.c.alphabetHint : "";
+    $("wSubmit").disabled = invalid || !value;
   }
   function judge(answer) {
     const c = S.c, w = word(), ok = !!answer && answer.toLowerCase() === w.toLowerCase();
@@ -1691,12 +1576,13 @@ const Word = (() => {
       fx("bell"); buzz([60, 40, 60]);
     }
     Sound.stop();
+    $("wSubmit").disabled = false;
     $("wSubmit").textContent = isLast() ? c.results : c.next;
     side(!ok); $("wSubmit").focus();
   }
   function next() {
     if (isLast()) return finish();
-    S.i++; load(); $("wHear").focus();
+    S.i++; load(); hear();
   }
   function finish() {
     const c = S.c, out = S.miss >= LIVES, missed = S.log.filter(r => !r.ok).map(r => r.w), total = S.log.length;
@@ -1710,8 +1596,8 @@ const Word = (() => {
     fx(out ? "bell" : "fanfare");
     const words = c.rounds[S.round].words.filter(w => missed.includes(w));
     const rv = $("wReview");
-    if (rv) rv.onclick = () => start(S.round, words);
-    $("wAgain").onclick = () => start(S.round);
+    if (rv) rv.onclick = () => { start(S.round, words); hear(); };
+    $("wAgain").onclick = () => { start(S.round); hear(); };
     (rv || $("wAgain")).focus();
   }
 
@@ -1729,7 +1615,7 @@ const Word = (() => {
   function closeList() { const d = $("wList"); Sound.stop(); if (d.close) d.close(); else d.removeAttribute("open"); }
   $("wListBtn").onclick = openList;
   $("wListClose").onclick = closeList;
-  $("wListGo").onclick = () => { closeList(); start(S.round); $("wHear").focus(); };
+  $("wListGo").onclick = () => { closeList(); start(S.round); hear(); };
   $("wList").addEventListener("click", e => {
     const b = (e.target instanceof Element ? e.target : document.body).closest(".wplay");
     if (b) { Sound.unlock(); Sound.say([key(b.dataset.w)]); return; }
@@ -1749,7 +1635,7 @@ const Word = (() => {
     e.preventDefault();
     if (S.answered) return next();
     const a = $("wInput").value.trim();
-    if (!a) return $("wInput").focus();
+    if (!S.c.allowed.test(a)) return $("wInput").focus();
     judge(a);
   });
   $("wSkip").onclick = () => { if (!S.answered) judge(""); };
@@ -1914,7 +1800,7 @@ const Memory = (() => {
   $("mInput").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
 
   function hotkey(e) {
-    if (e.code !== "Space" || (e.target instanceof Element ? e.target : document.body).closest("input, button, a, [role=tab]")) return false;
+    if (e.code !== "Space" || (e.target instanceof Element ? e.target : document.body).closest("input, button, a, select, summary, [role=tab]")) return false;
     if ($("mInput").disabled) { e.preventDefault(); $("mStart").click(); return true; }
     return false;
   }
