@@ -2360,7 +2360,7 @@ document.addEventListener("click", e => {
 /* ================= ONLINE: accounts (email) and the shared records table, on Firebase =================
    Loaded only when someone opens it. Works on the published site; the Claude preview blocks outside servers. */
 const FB_CONFIG = {"apiKey": "AIzaSyCX7lB6w2nLPrueibVNJtFMNNaKniQ5bak", "authDomain": "slovo-i-schet-kg.firebaseapp.com", "projectId": "slovo-i-schet-kg", "storageBucket": "slovo-i-schet-kg.firebasestorage.app", "messagingSenderId": "313469566072", "appId": "1:313469566072:web:c9c5b9d3c0e26eb1ff418d"};   // Firebase project slovo-i-schet-kg (web config is public by design)
-const ONLINE_READY = false;   // true once Email/Password sign-in is enabled in the Firebase console
+const ONLINE_READY = true;    // Email/Password sign-in is on (Firebase console), losdek.github.io is an authorized domain
 const Online = (() => {
   const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const KEYS = { "bee-en-best": "bee", "tabysh-best": "tabysh", "m-best": "memory" };
