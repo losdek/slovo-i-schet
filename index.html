@@ -1779,7 +1779,8 @@ html[data-variant="cg"] .keys button { background: #FFFFFF; box-shadow: inset 0 
 
 /* the table rises by shrinking the space above it (smooth, slow), fading in as it comes */
 .lb.lb-wait { transform: none; }
-.lb { transition: margin-top 1.6s cubic-bezier(.16, 1, .3, 1), opacity 1.2s ease; }
+.lb { transition: opacity 1.2s ease; }
+.lb-up .lb { transition: margin-top 1.6s cubic-bezier(.16, 1, .3, 1), opacity 1.2s ease; }
 @media (prefers-reduced-motion: reduce) { .lb { transition: none; } }
 </style>
 
@@ -1977,7 +1978,7 @@ html[data-variant="cg"] .keys button { background: #FFFFFF; box-shadow: inset 0 
         <a href="#memory" data-preset="memory:divOnly"><span class="cg-circle op">÷</span>Только деление</a>
       </div>
 </details>
-<section class="launch-records lb" id="lb" data-records aria-labelledby="lbT">
+<section class="launch-records lb lb-wait" id="lb" data-records aria-labelledby="lbT">
   <div class="lb-head"><h2 id="lbT">Таблица лидеров</h2></div>
   <div class="lb-games" role="group" aria-label="Игра"><button type="button" data-lb="bee" aria-pressed="true">Spelling Bee</button><button type="button" data-lb="tabysh" aria-pressed="false">Так табыш</button><button type="button" data-lb="memory" aria-pressed="false">Memory mee</button></div>
   <ol class="lb-list" id="lbList"><li class="lb-empty">Загружаем таблицу…</li></ol>
@@ -2631,8 +2632,10 @@ const Board = window.Board = (() => {
     sec.classList.add("lb-in"); refresh();
   };
   addEventListener("scroll", function first() { if (scrollY > 12) { removeEventListener("scroll", first); show(); } }, { passive: true });
-  if ("IntersectionObserver" in window) { sec.classList.add("lb-wait"); new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }).observe(sec); }
-  else show();
+  const mainLike = () => !document.documentElement.dataset.look && innerWidth > 700;
+  sec.classList.add("lb-wait");
+  if (!mainLike() && "IntersectionObserver" in window) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.05 }).observe(sec);
+  else if (!mainLike()) show();
   return { refresh };
 })();
 // main look: the first screen is the hero and the cards; the table starts just below the fold
