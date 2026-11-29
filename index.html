@@ -1043,6 +1043,25 @@ html:not([data-look]) .verdict .steps .st { font-family: var(--display); font-we
 html:not([data-look]) .dlg { border-radius: .9rem; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 4rem -1rem rgba(11, 18, 32, .35); }
 html:not([data-look]) .cfg-pop { border-radius: .75rem; box-shadow: 0 0 0 1px var(--line), 0 1rem 2.5rem -.75rem rgba(11, 18, 32, .25); }
 html:not([data-look]) .wplay { background: #EFF6FF; }
+
+/* cards: no arrow bubble in any look */
+.launch-arrow { display: none !important; }
+@media (max-width: 700px) { .launch-game { grid-template-columns: 3.9rem minmax(0, 1fr) !important; } }
+/* main look: Apple-like cards — no border, soft shadow, big radius, drawing floating on a soft light field */
+html:not([data-look]) .launch-game { border: 0; border-radius: 1.6rem; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 .9rem 2.4rem -1.1rem rgba(15, 23, 42, .22); }
+html:not([data-look]) .launch-game > svg { padding: 1.6rem 1.6rem .6rem; border: 0; background: radial-gradient(70% 80% at 50% 45%, #FFFFFF 0%, #F5F5F7 100%); }
+html:not([data-look]) .launch-info { gap: .3rem; padding: 1.2rem 1.6rem 1.6rem; }
+html:not([data-look]) .launch-info small { padding: 0; border-radius: 0; background: none; color: #BF4800; font-size: .8rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html:not([data-look]) .launch-info strong { font-family: var(--font); font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: -0.03em; }
+html:not([data-look]) .launch-info > span { color: #6E6E73; font-size: 1rem; line-height: 1.45; }
+@media (hover: hover) { html:not([data-look]) .launch-game:hover { transform: scale(1.015); border-color: transparent; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 1.4rem 3rem -1.2rem rgba(15, 23, 42, .3); } html:not([data-look]) .launch-game:hover > svg { transform: scale(1.04); } }
+html:not([data-look]) .launch-records { border: 0; border-radius: 1.6rem; background: #F5F5F7; }
+@media (max-width: 700px) {
+  html:not([data-look]) .launch-game { grid-template-columns: 5.4rem minmax(0, 1fr) !important; border-radius: 1.25rem; padding: .7rem .9rem .7rem .7rem; }
+  html:not([data-look]) .launch-game > svg { padding: .3rem; border: 0; border-radius: .9rem; }
+  html:not([data-look]) .launch-info { padding: 0; }
+  html:not([data-look]) .launch-info small { font-size: .74rem; }
+}
 </style>
 
 <header class="top">
@@ -1079,45 +1098,60 @@ html:not([data-look]) .wplay { background: #EFF6FF; }
 </header>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
-  <symbol id="sprite-bee" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="20 22 210 172">
-<ellipse fill="#0B1220" fill-opacity=".08" cx="122" cy="184" rx="62" ry="7"/>
-<ellipse fill="#DBEAFE" fill-opacity=".95" cx="100" cy="64" rx="21" ry="33" transform="rotate(-26 100 64)"/>
-<g transform="rotate(-10 112 118)"><path fill="#1D1B2E" d="M48 112 L28 119 L48 127Z"/><ellipse fill="#F0B23A" cx="112" cy="118" rx="60" ry="43"/><path fill="#1D1B2E" d="M86.0 79.2 L87.6 78.7 L89.2 78.2 L90.8 77.8 L92.4 77.4 L94.0 77.0 L95.6 76.6 L97.2 76.3 L98.8 76.1 L100.4 75.8 L102.0 75.6 L102.0 160.4 L100.4 160.2 L98.8 159.9 L97.2 159.7 L95.6 159.4 L94.0 159.0 L92.4 158.6 L90.8 158.2 L89.2 157.8 L87.6 157.3 L86.0 156.8Z"/><path fill="#1D1B2E" d="M118.0 75.2 L119.6 75.3 L121.2 75.5 L122.8 75.7 L124.4 75.9 L126.0 76.2 L127.6 76.5 L129.2 76.8 L130.8 77.2 L132.4 77.6 L134.0 78.0 L134.0 158.0 L132.4 158.4 L130.8 158.8 L129.2 159.2 L127.6 159.5 L126.0 159.8 L124.4 160.1 L122.8 160.3 L121.2 160.5 L119.6 160.7 L118.0 160.8Z"/><path fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="6" stroke-linecap="round" d="M78 96 Q100 80 132 84"/></g>
-<circle fill="#1D1B2E" cx="176" cy="102" r="31"/>
-<circle fill="#FFFFFF" cx="187" cy="96" r="10.5"/><circle fill="#1D1B2E" cx="190" cy="97" r="5.2"/>
-<path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" d="M172 120 Q182 127 194 120"/>
-<path fill="none" stroke="#1D1B2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M163 74 C158 56 163 42 174 36 M186 73 C193 58 203 51 214 52"/><circle fill="#1D1B2E" cx="174" cy="35" r="6"/><circle fill="#1D1B2E" cx="214" cy="52" r="6"/>
-<ellipse fill="#FFFFFF" fill-opacity=".9" cx="132" cy="56" rx="20" ry="32" transform="rotate(16 132 56)"/>
-</svg></symbol>
-  <symbol id="sprite-tabysh" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="36 8 168 186">
-<ellipse fill="#0B1220" fill-opacity=".08" cx="120" cy="186" rx="74" ry="7"/>
-<path fill="#FFFFFF" d="M66 150 C62 110 80 62 110 30 Q120 20 130 30 C160 62 178 110 174 150Z"/>
-<path fill="#E1E7F0" d="M120 23 Q125 25 130 30 C160 62 178 110 174 150 L132 150 C136 108 132 66 120 23Z"/>
-<path fill="none" stroke="#C3CAD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M120 30 C118 72 118 112 120 148"/>
-<path fill="none" stroke="#C3CAD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M116 34 C100 66 92 106 92 148 M124 34 C140 66 148 106 148 148"/>
-<path fill="none" stroke="#1D1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M120 132 c0-9-7-12-12-10s-7 8-3 10 7 0 6-3 M120 132 c0-9 7-12 12-10s7 8 3 10-7 0-6-3 M120 132 v-14"/>
-<path fill="#1D1B2E" d="M52 152 Q54 140 68 139 L116 144 L118 180 Q88 184 58 177 Q48 173 52 152Z"/>
-<path fill="#1D1B2E" d="M188 152 Q186 140 172 139 L124 144 L122 180 Q152 184 182 177 Q192 173 188 152Z"/>
-<path fill="none" stroke="#F0B23A" stroke-width="2.4" stroke-linecap="round" d="M86 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M86 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3 M154 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M154 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3"/>
-<path fill="none" stroke="#1D1B2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M120 24 C126 15 136 14 141 20"/>
-<path fill="#E1513A" d="M139 18 C148 21 151 32 145 41 C140 35 137 27 139 18Z"/>
-</svg></symbol>
-  <symbol id="sprite-memory" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="6 36 228 142" font-family="Unbounded, Onest, Golos Text, sans-serif" font-weight="700" text-anchor="middle">
-<ellipse fill="#0B1220" fill-opacity=".08" cx="120" cy="170" rx="96" ry="7"/>
-<rect fill="#1E8C78" x="12" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="42" y="133" font-size="30">5</text><rect fill="#F0B23A" x="90" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="120" y="133" font-size="30">8</text><rect fill="#2563EB" x="168" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="198" y="133" font-size="27">16</text>
-<path fill="none" stroke="#1D1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M44 84 Q81 46 118 84"/><path fill="none" stroke="#1D1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M122 84 Q159 46 196 84"/>
-<path fill="#1D1B2E" d="M112 78 l9 7 -11 3z"/><path fill="#1D1B2E" d="M190 78 l9 7 -11 3z"/>
-<text fill="#1E8C78" x="81" y="52" font-size="17">+3</text><text fill="#E1513A" x="159" y="52" font-size="17">×2</text>
-</svg></symbol>
+  <radialGradient id="ap-shadow"><stop stop-color="#0B1220" stop-opacity=".18"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ap-honey" cx="38%" cy="30%" r="80%"><stop stop-color="#FFE992"/><stop offset=".45" stop-color="#FFC531"/><stop offset="1" stop-color="#E08A00"/></radialGradient>
+  <linearGradient id="ap-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#48484C"/><stop offset="1" stop-color="#141416"/></linearGradient>
+  <radialGradient id="ap-head" cx="35%" cy="30%" r="75%"><stop stop-color="#5A5A60"/><stop offset=".6" stop-color="#232326"/><stop offset="1" stop-color="#0E0E10"/></radialGradient>
+  <linearGradient id="ap-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#B9DBFF" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="ap-felt" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F6F9"/><stop offset="1" stop-color="#D5DCE6"/></linearGradient>
+  <linearGradient id="ap-brim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A3A3E"/><stop offset="1" stop-color="#0D0D0F"/></linearGradient>
+  <linearGradient id="ap-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE08A"/><stop offset="1" stop-color="#E0A21C"/></linearGradient>
+  <radialGradient id="ap-red" cx="35%" cy="30%" r="80%"><stop stop-color="#FF8A7A"/><stop offset="1" stop-color="#D92D20"/></radialGradient>
+  <linearGradient id="ap-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6CB4FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#1C4FD6"/></linearGradient>
+  <linearGradient id="ap-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC56B"/><stop offset=".5" stop-color="#FF9F0A"/><stop offset="1" stop-color="#E86A00"/></linearGradient>
+  <clipPath id="ap-bee-body"><ellipse cx="68" cy="64" rx="38" ry="27" transform="rotate(-10 68 64)"/></clipPath>
 
-  <symbol id="catalog-memory" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="6 36 228 142" font-family="Unbounded, Onest, Golos Text, sans-serif" font-weight="700" text-anchor="middle">
-<ellipse fill="none" cx="120" cy="170" rx="96" ry="7"/>
-<rect fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="12" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="42" y="133" font-size="30">5</text><rect fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="90" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="120" y="133" font-size="30">8</text><rect fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="168" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="198" y="133" font-size="27">16</text>
-<path fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M44 84 Q81 46 118 84"/><path fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M122 84 Q159 46 196 84"/>
-<path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M112 78 l9 7 -11 3z"/><path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M190 78 l9 7 -11 3z"/>
-<text fill="#1D4ED8" x="81" y="52" font-size="17">+3</text><text fill="#1D4ED8" x="159" y="52" font-size="17">×2</text>
-</svg></symbol>
+  <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
+  <symbol id="sprite-bee" viewBox="0 0 160 112">
+    <ellipse cx="78" cy="101" rx="44" ry="6" fill="url(#ap-shadow)"/>
+    <ellipse cx="62" cy="30" rx="15" ry="24" transform="rotate(-30 62 30)" fill="url(#ap-wing)"/>
+    <path d="M31 70 L18 74 L31 79Z" fill="url(#ap-ink)"/>
+    <ellipse cx="68" cy="64" rx="38" ry="27" transform="rotate(-10 68 64)" fill="url(#ap-honey)"/>
+    <g clip-path="url(#ap-bee-body)" fill="url(#ap-ink)"><rect x="49" y="28" width="11" height="74" transform="rotate(-10 55 64)"/><rect x="71" y="28" width="11" height="74" transform="rotate(-10 77 64)"/></g>
+    <ellipse cx="58" cy="48" rx="19" ry="6" transform="rotate(-14 58 48)" fill="#FFFFFF" fill-opacity=".55"/>
+    <circle cx="110" cy="55" r="21" fill="url(#ap-head)"/>
+    <ellipse cx="102" cy="44" rx="8" ry="4.5" transform="rotate(-25 102 44)" fill="#FFFFFF" fill-opacity=".22"/>
+    <circle cx="117" cy="51" r="7.5" fill="#FFFFFF"/><circle cx="119" cy="52" r="4" fill="#111113"/><circle cx="120.5" cy="50.3" r="1.4" fill="#FFFFFF"/>
+    <path d="M108 66 q7 5 14 -1" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M103 36 q-4-12 3-19 M116 35 q4-12 14-13" fill="none" stroke="#232326" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="106" cy="17" r="4" fill="url(#ap-head)"/><circle cx="130" cy="22" r="4" fill="url(#ap-head)"/>
+    <ellipse cx="84" cy="27" rx="14" ry="23" transform="rotate(14 84 27)" fill="url(#ap-wing)"/>
+    <path d="M80 12 q6 10 5 26" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".9"/>
+</symbol>
+  <symbol id="sprite-tabysh" viewBox="0 0 160 112">
+    <ellipse cx="80" cy="103" rx="50" ry="6" fill="url(#ap-shadow)"/>
+    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="url(#ap-felt)"/>
+    <path d="M80 12 C78.5 40 78.5 62 80 80" fill="none" stroke="#C9D1DC" stroke-width="1.4"/>
+    <path d="M77 15 C66 34 62 58 62 80 M83 15 C94 34 98 58 98 80" fill="none" stroke="#DCE2EA" stroke-width="1.2"/>
+    <path d="M80 70 c0-6-4.5-8-8-6.6s-4.5 5.3-2 6.6 4.5 0 4-2 M80 70 c0-6 4.5-8 8-6.6s4.5 5.3 2 6.6-4.5 0-4-2 M80 70 v-9" fill="none" stroke="#2C2C30" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="62" cy="40" rx="5" ry="16" transform="rotate(18 62 40)" fill="#FFFFFF" fill-opacity=".9"/>
+    <path d="M34 85 Q35 77 45 76 L77 79 L78 99 Q58 102 39 97 Q32 94 34 85Z" fill="url(#ap-brim)"/>
+    <path d="M126 85 Q125 77 115 76 L83 79 L82 99 Q102 102 121 97 Q128 94 126 85Z" fill="url(#ap-brim)"/>
+    <path d="M38 80 Q44 77 76 80 M122 80 Q116 77 84 80" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1.6"/>
+    <path d="M56 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M56 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9 M104 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M104 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9" fill="none" stroke="url(#ap-gold)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M80 13 C84 7 90 6 93 10" fill="none" stroke="#2C2C30" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M92 8 C98 10 100 17 96 23 C93 19 91 14 92 8Z" fill="url(#ap-red)"/>
+</symbol>
+  <symbol id="sprite-memory" viewBox="0 0 160 112">
+    <ellipse cx="80" cy="103" rx="52" ry="6" fill="url(#ap-shadow)"/>
+    <text x="57" y="96" font-size="104" fill="url(#ap-blue)" font-family="-apple-system, BlinkMacSystemFont, Onest, Inter, Golos Text, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="-4">8</text>
+    <text x="120" y="96" font-size="70" fill="url(#ap-orange)" font-family="-apple-system, BlinkMacSystemFont, Onest, Inter, Golos Text, sans-serif" font-weight="700" text-anchor="middle">5</text>
+</symbol>
+
+  <symbol id="catalog-memory" viewBox="0 0 160 112">
+    <text x="57" y="96" font-size="104" fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, Onest, Inter, Golos Text, sans-serif" font-weight="700" text-anchor="middle">8</text>
+    <text x="120" y="96" font-size="70" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, Onest, Inter, Golos Text, sans-serif" font-weight="700" text-anchor="middle">5</text>
+</symbol>
   <symbol id="catalog-bee" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="20 22 210 172">
 <ellipse fill="none" cx="122" cy="184" rx="62" ry="7"/>
 <ellipse fill="#E6EEFD" fill-opacity=".95" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="100" cy="64" rx="21" ry="33" transform="rotate(-26 100 64)"/>
@@ -1143,9 +1177,9 @@ html:not([data-look]) .wplay { background: #EFF6FF; }
 </svg></symbol>
   <radialGradient id="lens" cx="32%" cy="22%" r="88%"><stop stop-color="white"/><stop offset=".5" stop-color="#c1e7ff"/><stop offset=".82" stop-color="#80b9fc"/><stop offset="1" stop-color="#ecf9ff"/></radialGradient>
   <g id="glass-lens"><path d="M25 65C18 30 54 9 94 12s55 24 48 52-30 37-72 34Q30 96 25 65Z" fill="url(#lens)" stroke="white" stroke-width="2"/><path d="M36 43q7-16 33-21" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
-  <symbol id="aqua-bee" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-bee" x="17" y="10" width="126" height="88"/></symbol>
-  <symbol id="aqua-memory" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-memory" x="17" y="10" width="126" height="88"/></symbol>
-  <symbol id="aqua-tabysh" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-tabysh" x="17" y="10" width="126" height="88"/></symbol>
+  <symbol id="aqua-bee" viewBox="0 0 160 112"><use href="#sprite-bee"/></symbol>
+  <symbol id="aqua-memory" viewBox="0 0 160 112"><use href="#sprite-memory"/></symbol>
+  <symbol id="aqua-tabysh" viewBox="0 0 160 112"><use href="#sprite-tabysh"/></symbol>
 </defs></svg>
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
@@ -1156,17 +1190,17 @@ html:not([data-look]) .wplay { background: #EFF6FF; }
 <div class="launch-grid">
   <a class="launch-game" href="#bee">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
-    <span class="launch-info"><small>Английский</small><strong>Spelling Bee</strong><span>Послушайте слово и запишите его.</span></span>
+    <span class="launch-info"><small>Английский</small><strong>Spelling Bee</strong><span>Услышьте слово и&nbsp;напишите его по&nbsp;буквам.</span></span>
     <span class="launch-arrow" aria-hidden="true">→</span>
   </a>
   <a class="launch-game" href="#tabysh">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-tabysh"/><use class="art-cg" href="#catalog-tabysh"/><use class="art-pro" href="#aqua-tabysh"/></svg>
-    <span class="launch-info"><small>Кыргызский</small><strong>Так табыш</strong><span>Запишите слово с&nbsp;буквами ң, ө, ү.</span></span>
+    <span class="launch-info"><small>Кыргызский</small><strong>Так табыш</strong><span>Кыргызские слова с&nbsp;буквами ң, ө и&nbsp;ү.</span></span>
     <span class="launch-arrow" aria-hidden="true">→</span>
   </a>
   <a class="launch-game" href="#memory">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-memory"/><use class="art-cg" href="#catalog-memory"/><use class="art-pro" href="#aqua-memory"/></svg>
-    <span class="launch-info"><small>Устный счёт</small><strong>Memory mee</strong><span>Сосчитайте цепочку чисел.</span></span>
+    <span class="launch-info"><small>Ментальная арифметика</small><strong>Memory mee</strong><span>Числа мелькают по одному — держите сумму в&nbsp;голове.</span></span>
     <span class="launch-arrow" aria-hidden="true">→</span>
   </a>
 </div>
