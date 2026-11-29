@@ -1956,6 +1956,13 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
 .ru-day-acts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; margin-top: 1.5rem; }
 .ru-day-acts .ru-day-note { margin: 0; color: var(--muted); font-size: .92rem; }
 @media (max-width: 600px) { .ru-listen { width: 100%; justify-content: center; } }
+
+/* «Тест» cards: one drawing per card, all the same size; Memory mee stays blue on hover */
+.ru-card-y:hover, .ru-card-y:focus-visible { background: #1D4ED8 !important; }
+.ru-card .ru-card-art, .ru-card-y .ru-card-art { position: static; justify-self: start; width: 9rem; height: 6.4rem; padding: 0; background: none; place-items: start; }
+.ru-card .ru-card-art svg { width: auto; height: 100%; }
+@container (max-width: 400px) { .ru-card .ru-card-art, .ru-card-y .ru-card-art { width: 7rem; height: 5rem; } }
+.ru-cards .ru-card .ru-card-art { width: 9rem; height: 6.4rem; margin: 0; }
 </style>
 
 <header class="top">
@@ -2075,7 +2082,7 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
     <div class="ru-wrap">
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
       <div class="ru-cards">
-        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><text x="66" y="98" font-size="108" fill="#FFFFFF" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text><text x="124" y="56" font-size="50" fill="#BFD3FF" transform="rotate(12 124 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text></svg></span><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
+        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><text x="58" y="106" font-size="138" fill="#FFFFFF" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text><text x="128" y="62" font-size="78" fill="#0B1220" transform="rotate(12 128 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text></svg></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
         <a class="ru-card" href="#bee"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-bee"/></svg></span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
         <a class="ru-card" href="#tabysh"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-tabysh"/></svg></span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
       </div>
