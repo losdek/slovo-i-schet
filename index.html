@@ -1640,26 +1640,6 @@ html:not([data-look]) .acts { gap: .5rem; margin-left: auto; }
 }
 html:not([data-look]) .launch-records { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
 
-/* ===== «Читай-город»: the main look with sharp corners and three cards in a row ===== */
-html[data-variant="cg"] .m-hero2 { border-radius: .6rem; }
-html[data-variant="cg"] .top-sheet { border-radius: .5rem; }
-html[data-variant="cg"] :is(.launch-game, .launch-records, .m-steps3 li, .m-faq details, .panel, #wStage, .flash, .cfg-pop, .dlg) { border-radius: .55rem; }
-html[data-variant="cg"] :is(.btn, .answer, .mrow input, .msel select, .seg, .seg button, .icon-btn, .icon-back, .stat, .lives) { border-radius: .4rem; }
-@media (min-width: 701px) {
-  html[data-variant="cg"] .launch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: none; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) { grid-area: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) > svg { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 10; padding: 1.5rem; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info { padding: .4rem 1.5rem 1.5rem; }
-  html[data-variant="cg"] .launch-game:nth-child(2) .launch-info > span { display: block; }
-}
-@media (max-width: 700px) {
-  html[data-variant="cg"] .launch-grid { grid-template-columns: minmax(0, 1fr); }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) { order: 0; grid-column: auto; grid-template-columns: 6rem minmax(0, 1fr) !important; grid-template-rows: auto; align-items: center; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) > svg { aspect-ratio: 1; padding: .5rem; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info { padding: 1rem 1rem 1rem 0; }
-  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info > span { display: block; }
-}
-
 /* ===== «Аква»: real jelly — squashes on press, wobbles back on release ===== */
 @keyframes jelly { 0% { transform: scale(1.08, .88); } 30% { transform: scale(.94, 1.07); } 50% { transform: scale(1.04, .97); } 70% { transform: scale(.98, 1.02); } 85% { transform: scale(1.01, .99); } 100% { transform: none; } }
 html[data-look="pro"] .squish { transform: scale(1.08, .88) !important; transition: transform .12s ease-out !important; }
@@ -1674,16 +1654,16 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
 /* ===== main: the 2 + 1 block is exactly as tall as the blue hero (height measured by a script);
    Так табыш is a thin column with a bigger kalpak ===== */
 @media (min-width: 701px) {
-  html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; min-height: var(--hero-h, 19rem); }
-  html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-  html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: auto; height: min(100%, 11rem); min-height: 8rem; aspect-ratio: 1; padding: 1.2rem; }
-  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) { grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
-  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) > svg { width: 100%; height: 100%; max-height: none; min-height: 0; padding: .6rem; transform: none; }
-  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) .launch-info { position: relative; padding: 0 .9rem 1.1rem; }
+  html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; min-height: var(--hero-h, 19rem); }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: auto; height: min(100%, 11rem); min-height: 8rem; aspect-ratio: 1; padding: 1.2rem; }
+  html:not([data-look]) .launch-game:nth-child(2) { grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+  html:not([data-look]) .launch-game:nth-child(2) > svg { width: 100%; height: 100%; max-height: none; min-height: 0; padding: .6rem; transform: none; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info { position: relative; padding: 0 .9rem 1.1rem; }
 }
 
 /* ===== main: wider Так табыш, more room under the header ===== */
-@media (min-width: 701px) { html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); } }
+@media (min-width: 701px) { html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); } }
 html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
 /* ===== Таблица лидеров ===== */
 .lb { display: grid; gap: 1rem; }
@@ -1712,7 +1692,70 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
 .lb.lb-wait { opacity: 0; transform: translateY(2.5rem) scale(.98); }
 .lb.lb-in { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .lb.lb-wait { opacity: 1; transform: none; } }
-@media (min-width: 701px) { html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr); } }
+@media (min-width: 701px) { html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr); } }
+
+/* ================= «Читай-город»: the main page, made warmer and more like a bookshop window ================= */
+.cgv { display: none !important; }
+html[data-variant="cg"] { --cg-honey: #FFF4D2; --cg-rose: #FDECEC; --cg-sky: #E8F0FF; --cg-ink: #111827; }
+/* hero: blue panel with the three drawings on the right and two actions */
+html[data-variant="cg"] .m-hero2 { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); grid-template-rows: auto auto auto 1fr; column-gap: 2rem; overflow: hidden; border-radius: 1.4rem; background: linear-gradient(135deg, #2563EB 0%, #1E4FD6 100%); }
+html[data-variant="cg"] .m-hero2 > :not(.cgv-art) { grid-column: 1; }
+html[data-variant="cg"] .m-hero2 .cgv-cta { display: flex !important; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.6rem; }
+html[data-variant="cg"] .cgv-btn { background: #FFFFFF; border-color: #FFFFFF; color: #1D4ED8; }
+html[data-variant="cg"] .cgv-btn:hover { background: #EAF1FF; }
+html[data-variant="cg"] .cgv-link { padding: .5rem 0; border: 0; background: none; color: #FFFFFF; font: 600 1rem var(--display); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: .3em; cursor: pointer; }
+html[data-variant="cg"] .cgv-link:hover { text-decoration-color: #FFFFFF; }
+html[data-variant="cg"] .m-hero2 .cgv-art { display: block !important; grid-column: 2; grid-row: 1 / -1; position: relative; min-height: 15rem; }
+html[data-variant="cg"] .cgv-art span { position: absolute; display: grid; place-items: center; border-radius: 1.2rem; background: #FFFFFF; box-shadow: 0 1.25rem 2.5rem -1.25rem rgba(8, 20, 60, .55); }
+html[data-variant="cg"] .cgv-art svg { width: 82%; height: auto; }
+html[data-variant="cg"] .cgv-a1 { width: 46%; aspect-ratio: 1; left: 4%; top: 6%; transform: rotate(-7deg); --art-bg: #FFFFFF; }
+html[data-variant="cg"] .cgv-a2 { width: 44%; aspect-ratio: 1; right: 2%; top: 2%; transform: rotate(6deg); }
+html[data-variant="cg"] .cgv-a3 { width: 48%; aspect-ratio: 1; left: 30%; bottom: 0; transform: rotate(-2deg); }
+@media (max-width: 900px) { html[data-variant="cg"] .m-hero2 { grid-template-columns: minmax(0, 1fr); } html[data-variant="cg"] .m-hero2 .cgv-art { display: none !important; } }
+/* cards: each game gets its own warm tint and a dark badge, like books on a shelf */
+html[data-variant="cg"] .launch-game { border-radius: 1.1rem; box-shadow: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+html[data-variant="cg"] .launch-game:nth-child(1) { background: var(--cg-honey); --art-bg: var(--cg-honey); }
+html[data-variant="cg"] .launch-game:nth-child(2) { background: var(--cg-rose); --art-bg: var(--cg-rose); }
+html[data-variant="cg"] .launch-game:nth-child(3) { background: var(--cg-sky); --art-bg: var(--cg-sky); }
+html[data-variant="cg"] .launch-info small { justify-self: start; padding: .22rem .6rem; border-radius: .45rem; background: var(--cg-ink); color: #FFFFFF; font-size: .72rem; letter-spacing: .02em; }
+html[data-variant="cg"] .launch-info strong { font-weight: 700; }
+html[data-variant="cg"] .launch-info > span { color: #3F3F46; }
+@media (hover: hover) and (pointer: fine) { html[data-variant="cg"] .launch-game:hover { box-shadow: 0 1rem 2rem -1.25rem rgba(17, 24, 39, .35), inset 0 0 0 1.5px rgba(17, 24, 39, .12); } }
+/* leaderboard: one clean sheet, podium colours for the top three */
+html[data-variant="cg"] .lb { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.1rem; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #E5E7EB; }
+html[data-variant="cg"] .lb-list li { border-radius: .7rem; background: #F7F8FA; box-shadow: none; }
+html[data-variant="cg"] .lb-list li:nth-child(1):not(.me):not(.lb-empty) { background: #FFF4D2; } html[data-variant="cg"] .lb-list li:nth-child(2):not(.me):not(.lb-empty) { background: #F1F3F7; } html[data-variant="cg"] .lb-list li:nth-child(3):not(.me):not(.lb-empty) { background: #FBEDE3; }
+html[data-variant="cg"] .lb-games button { border-radius: .6rem; }
+html[data-variant="cg"] .lb-games button[aria-pressed="true"] { background: var(--cg-ink); }
+/* text sections */
+html[data-variant="cg"] :is(.m-steps3 li, .m-faq details) { border-radius: .9rem; background: #F7F8FA; box-shadow: inset 0 0 0 1.5px #EEF0F3; }
+html[data-variant="cg"] .m-steps3 li::before { border-radius: .5rem; background: var(--cg-ink); }
+html[data-variant="cg"] .m-more h2 { font-weight: 700; }
+/* footer */
+html[data-variant="cg"] .cgv-foot { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding: 1.75rem 2rem; border-radius: 1.1rem; background: var(--cg-ink); color: #9CA3AF; }
+html[data-variant="cg"] .cgv-foot div { display: grid; gap: .2rem; } html[data-variant="cg"] .cgv-foot b { color: #FFFFFF; font: 700 1.1rem var(--display); }
+html[data-variant="cg"] .cgv-foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } html[data-variant="cg"] .cgv-foot a { color: #E5E7EB; text-decoration: none; font-weight: 600; } html[data-variant="cg"] .cgv-foot a:hover { text-decoration: underline; }
+/* header and games: slightly crisper corners */
+html[data-variant="cg"] .top-sheet { border-radius: 1rem; }
+html[data-variant="cg"] :is(.panel, #wStage, .flash, .dlg, .cfg-pop) { border-radius: 1rem; }
+
+html[data-variant="cg"] .m-hero2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+html[data-variant="cg"] .m-hero2 .cgv-art { min-height: 17rem; }
+html[data-variant="cg"] .cgv-a1 { width: 36%; left: 0; top: 18%; transform: rotate(-8deg); }
+html[data-variant="cg"] .cgv-a2 { width: 36%; left: 32%; top: 0; transform: rotate(4deg); z-index: 1; }
+html[data-variant="cg"] .cgv-a3 { width: 36%; left: auto; right: 0; bottom: 4%; transform: rotate(9deg); z-index: 2; }
+
+html[data-variant="cg"] .lb-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; }
+html[data-variant="cg"] .lb-list .lb-empty { background: none !important; padding-left: 0; }
+html[data-variant="cg"] .m-what > div { padding: 1.4rem 1.5rem 1.5rem; border-radius: .9rem; }
+html[data-variant="cg"] .m-what > div:nth-child(1) { background: var(--cg-honey); } html[data-variant="cg"] .m-what > div:nth-child(2) { background: var(--cg-rose); } html[data-variant="cg"] .m-what > div:nth-child(3) { background: var(--cg-sky); }
+html[data-variant="cg"] .m-what { gap: 1rem; }
+html[data-variant="cg"] .m-what b { font: 700 1.15rem var(--display); }
+html[data-variant="cg"] .m-faq { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 860px) { html[data-variant="cg"] .m-faq { grid-template-columns: minmax(0, 1fr); } }
+html[data-variant="cg"] .m-faq summary::after { color: var(--cg-ink); }
+@media (max-width: 900px) { html[data-variant="cg"] .m-hero2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { html[data-variant="cg"] .launch-info small { font-size: .64rem; padding: .18rem .45rem; } html[data-variant="cg"] .m-hero2 .cgv-cta { gap: .5rem 1.25rem; } }
 </style>
 
 <header class="top">
@@ -1737,7 +1780,7 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
             <h3>Оформление</h3>
             <div class="look-list">
               <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Плитки и крупные иллюстрации</span></label>
-              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но с острыми углами и тремя карточками в ряд</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но теплее: цветные карточки и рисунки в шапке</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
@@ -1881,7 +1924,8 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
 <div class="wrap launcher">
 <div class="m-hero2"><p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
 <h1>Во что <span class="hl">сыграем?</span></h1>
-<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме. Каждое занимает 5–10 минут и тренирует то, что нужно в школе каждый день: удерживать в голове услышанное и считать без бумаги.</p></div>
+<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме. Каждое занимает 5–10 минут и тренирует то, что нужно в школе каждый день: удерживать в голове услышанное и считать без бумаги.</p><div class="cgv cgv-cta"><a class="btn cgv-btn" href="#memory">Начать с Memory mee</a><button type="button" class="cgv-link" data-scroll="lb">Таблица лидеров</button></div>
+<div class="cgv cgv-art" aria-hidden="true"><span class="cgv-a1"><svg viewBox="0 0 160 112"><use href="#sprite-bee"/></svg></span><span class="cgv-a2"><svg viewBox="0 0 160 112"><use href="#sprite-tabysh"/></svg></span><span class="cgv-a3"><svg viewBox="0 0 160 112"><use href="#sprite-memory"/></svg></span></div></div>
 <div class="launch-grid">
   <a class="launch-game" href="#bee">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
@@ -1945,6 +1989,7 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
     <details><summary>Почему слово звучит только один раз?</summary><p>Так тренируется память. Если не расслышали, нажмите «Послушать» ещё раз — это не считается ошибкой.</p></details>
   </div>
 </section>
+<footer class="cgv cgv-foot"><div><b>Слово и счёт</b><span>Упражнения для памяти и внимания. 10 минут в день.</span></div><nav aria-label="Игры"><a href="#bee">Spelling Bee</a><a href="#tabysh">Так табыш</a><a href="#memory">Memory mee</a></nav></footer>
 </div>
 </main>
 
@@ -2593,6 +2638,12 @@ const Board = window.Board = (() => {
   const sync = () => grid.style.setProperty("--hero-h", hero.offsetHeight + "px");
   new ResizeObserver(sync).observe(hero); sync();
 })();
+
+// buttons that scroll to a section of the page
+document.addEventListener("click", e => {
+  const b = (e.target instanceof Element ? e.target : document.body).closest("[data-scroll]"); if (!b) return;
+  const t = $(b.dataset.scroll); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+});
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
