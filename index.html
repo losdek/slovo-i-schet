@@ -1712,6 +1712,7 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
 .lb.lb-wait { opacity: 0; transform: translateY(2.5rem) scale(.98); }
 .lb.lb-in { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .lb.lb-wait { opacity: 1; transform: none; } }
+@media (min-width: 701px) { html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr); } }
 </style>
 
 <header class="top">
