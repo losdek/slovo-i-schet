@@ -1397,6 +1397,9 @@ html[data-look="ru"] .hintbox .ask { border-radius: 0; background: none; box-sha
 html[data-look="ru"] :is(.panel-head, .head-actions) { align-items: flex-start; justify-content: flex-start; margin-inline-start: 0; }
 html[data-look="ru"] .seg { align-items: flex-start; }
 html[data-look="ru"] .seg button { text-align: left; }
+
+/* home content lines up with the header (logo on the left edge) */
+html:not([data-look]) .launcher, html[data-look="pro"] .launcher { max-width: var(--wide); }
 </style>
 
 <header class="top">
