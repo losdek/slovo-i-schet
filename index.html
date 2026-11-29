@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")); if (look) document.documentElement.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")); if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -79,9 +79,11 @@ a { color: inherit; }
 .act .off { display: none; }
 .act[aria-pressed="true"] .on { display: none; } .act[aria-pressed="true"] .off { display: block; }
 @media (max-width: 720px) {
-  .top-sheet { flex-wrap: wrap; padding: .6rem .9rem; gap: .4rem .75rem; }
+  .top-sheet { position: relative; flex-wrap: wrap; padding: .6rem .9rem; gap: .4rem .75rem; }
   .top nav { order: 3; flex-basis: 100%; margin-right: 0; }
   .acts { margin-left: auto; }
+  .acts .cfg { position: static; }
+  .acts #lookCfg { right: 0; width: min(21rem,100%); }
 }
 
 /* ---------- HOME ---------- */
@@ -455,7 +457,7 @@ body.fs-lock { overflow: hidden; }
 }
 @keyframes slide-in { from { transform: translateX(1.5rem); opacity: .3; } }
 @keyframes pop-phone { from { transform: translateY(.8rem) scale(.9); opacity: .2; } }
-/* ---------- LOOKS: «Читай-город» (borders + Manrope) and «Строгий» (white, thin borders, Inter) ----------
+/* ---------- LOOKS: «Читай-город» (borders + Manrope) and «Аква» (white, thin borders, Inter) ----------
    The main look is the default; these only override tokens and a few shapes. */
 
 /* «Читай-город»: every block and control gets a thin outline, softer and rounder shapes, Manrope */
@@ -483,7 +485,7 @@ html[data-look="cg"] h3 { font-weight: 800; letter-spacing: -0.02em; }
 html[data-look="cg"] .game-card .art { border-radius: 1.4rem; }
 html[data-look="cg"] .label { border-radius: .55rem; padding: .2rem .6rem; }
 
-/* «Строгий»: not for kids — white page, thin grey borders, slightly rounded corners, neutral greys, Inter */
+/* «Аква»: not for kids — white page, thin grey borders, slightly rounded corners, neutral greys, Inter */
 html[data-look="pro"] {
   --page: #FFFFFF; --sheet: #FFFFFF; --field: #F6F7F8; --field-2: #EDEFF2;
   --ink: #111318; --muted: #636975; --line: #E4E6EA; --line-2: #D3D7DD;
@@ -601,7 +603,7 @@ html[data-look="cg"] .top nav a[aria-current="page"] { background: var(--accent)
 .home-cg .cg-pills { animation-delay: .06s; }
 .home-cg .cg-card:nth-child(2) { animation-delay: .08s; } .home-cg .cg-card:nth-child(3) { animation-delay: .16s; }
 
-/* ===== «Строгий»: header as a thin ruled bar ===== */
+/* ===== «Аква»: header as a thin ruled bar ===== */
 html[data-look="pro"] .top { padding-top: 0; background: var(--sheet); border-bottom: 1px solid var(--line); }
 html[data-look="pro"] .top-sheet { box-shadow: none; border-radius: 0; min-height: 3.75rem; padding-left: 0; padding-right: 0; }
 html[data-look="pro"] .top nav a { border-radius: 0; padding: .45rem .1rem; margin: 0 .55rem; }
@@ -609,7 +611,7 @@ html[data-look="pro"] .top nav a:hover { background: none; box-shadow: inset 0 -
 html[data-look="pro"] .top nav a[aria-current="page"] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
 html[data-look="pro"] .act:hover { background: var(--field); }
 
-/* ===== «Строгий»: home as an editorial page ===== */
+/* ===== «Аква»: home as an editorial page ===== */
 .home-pro { display: grid; gap: clamp(3rem, 7vw, 6rem); padding-top: clamp(2.25rem, 6vw, 5.5rem); }
 .pro-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 3rem 4.5rem; }
 @media (max-width: 900px) { .pro-hero { grid-template-columns: minmax(0, 1fr); } }
@@ -699,7 +701,7 @@ html[data-look="cg"] .listen .big-hear.speaking { box-shadow: 0 0 0 .75rem #C9D8
 html[data-look="cg"] .answer { background: var(--sheet); }
 html[data-look="cg"] .flash { background: #F5F8FE; }
 
-/* ===== «Строгий»: game details — left-aligned, rectangular, underlined field, hints as links ===== */
+/* ===== «Аква»: game details — left-aligned, rectangular, underlined field, hints as links ===== */
 html[data-look="pro"] .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
 html[data-look="pro"] .gtop .pbar { height: .3rem; background: var(--line); }
 html[data-look="pro"] .wgame { justify-items: start; max-width: 40rem; margin: 0; text-align: left; }
@@ -754,49 +756,117 @@ html[data-look="pro"] :is(.stats, .kbd) { justify-content: flex-start; text-alig
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Blue writing desk */
-html[data-look="pro"] {
-  --page:#eff5fb; --field:#edf4fc; --field-2:#deebf8; --ink:#19334e; --muted:#506983;
-  --accent:#225da2; --accent-ink:#184c85; --accent-soft:#dcecfb; --line:#c8d9e8; --line-2:#99b6cf;
+/* The three layouts share their paper, ink and action colors. */
+:root, html[data-look] {
+  --page: #edf4ff; --sheet: #fff; --field: #eff5ff; --field-2: #dae8ff;
+  --ink: #132c56; --muted: #526782; --line: #cdddf1; --line-2: #a0b9d9;
+  --accent: #205bd7; --accent-hover: #1548b8; --accent-soft: #deebff; --accent-ink: #1746a1;
+  --on-accent: white; --chip: #e0edff; --chip-ink: #204c98; --chip-hover: #d1e4ff;
+  --sun: #e3edff; --lime: #cbe4ff; --rose: #d9edff;
 }
-.pro-hero { padding:clamp(1.4rem,4vw,3.5rem); background:#dcecf9; border-radius:1.5rem; }
-.pro-recs { border-color:#829eb7; }
-.pro-recs dd.empty { color:#69849e; }
-.pro-ico { background:#daeafa; color:#21578d; border-radius:.8rem; }
-.pro-list li:nth-child(2) .pro-ico { background:#d5ebe6; color:#286051; }
-.pro-list li:nth-child(3) .pro-ico { background:#f4e5cd; color:#855822; }
-html[data-look="pro"] .flash { background:#e5f0fa; }
-html[data-look="pro"] .answer { padding-inline:1rem; background:var(--field); border-radius:.75rem; box-shadow:inset 0 0 0 1px var(--line-2); }
-html[data-look="pro"] .seg button[aria-pressed="true"] { background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); }
-/* Book cloth, paper and printer's ink */
-html[data-look="cg"] {
-  --page:#f2f0e9; --sheet:#fffdf7; --field:#f1efe4; --ink:#253b34; --muted:#58665d;
-  --line:#d5d6c7; --accent:#285346; --accent-ink:#204a3d; --accent-soft:#e1ebe0; --r-sheet:.85rem;
+.art.bee, .art.memory, .art.tabysh, .promo.sun { background: var(--field); }
+.game-art { width: 5.25rem; flex: none; }
+.game-art use:not(.art-main), html[data-look] .game-art .art-main { display: none; }
+html[data-look="cg"] .game-art .art-cg, html[data-look="pro"] .game-art .art-pro { display: inline; }
+.game-art svg { width: 100%; height: auto; display: none; }
+body[data-game="bee"] .game-art .bee, body[data-game="tabysh"] .game-art .tabysh,
+body[data-game="memory"] .game-art .memory { display: block; }
+.game-sprite { overflow: visible; }
+.panel { border: 1px solid var(--line); }
+.panel-head { justify-content: flex-start; }
+.panel-head .head-actions { margin-inline-start: auto; }
+.panel :is(button,select,input,summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.panel :is(.linkbtn,.keys button,.seg button), .wplay { min-height: 44px; }
+.panel .keys button { min-width: 44px; }
+.wgame .listen { display: flex; align-items: center; gap: .8rem; }
+#wStage { padding: clamp(1rem,3vw,2.5rem); border-radius: 1.2rem; background: var(--field); margin-top: 1rem; }
+#wStage .wgame { max-width: 38rem; margin-inline: auto; gap: 1.2rem; }
+#wStage .answer { background: white; box-shadow: inset 0 0 0 1px var(--line-2); }
+#wStage .answer:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+#wStage .big-hear { width: 3.75rem; height: 3.75rem; border-radius: 50%; }
+#mStage .flash { background: var(--field); border: 1px solid var(--line); border-radius: 1.2rem; }
+#mInput:disabled, #mCheck:disabled, #mStart .stop-mark, .running #mStart .play-mark { display: none; }
+.running #mStart .stop-mark { display: inline; }
+#mForm:has(#mInput:enabled) #mStart { order: 1; background: var(--field); color: var(--ink); }
+#mForm:has(#mInput:enabled) #mCheck { background: var(--accent); color: white; }
+#mStage .mrow { gap: .6rem; }
+#mStage .mrow > * { min-height: 44px; }
+
+/* Catalog: feature banner, category strip, shelves of exercises. */
+html[data-look="cg"] { --tile: #144bbc; --back: #fff; --honey: #ffd568; --wing: #fff; }
+.cg-banner { background: #164cbf; color: white; border-radius: 1rem; min-height: 18rem; }
+.cg-banner h1 { color: white; font-weight: 800; }
+.cg-banner p, .cg-kick { color: #e5efff; }
+.cg-kick { background: transparent; padding: 0; }
+.cg-banner .btn { background: white; color: var(--accent-ink); }
+.cg-banner .ill { max-height: 15rem; filter: drop-shadow(0 12px 0 #0e3b9e); }
+.cg-sec { background: white; border-radius: .9rem; }
+.cg-sec-head h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); }
+.cg-art { background: var(--field); border-radius: .65rem; }
+.cg-circle { background: var(--accent-soft); color: var(--accent-ink); }
+html[data-look="cg"] .game-art { width: 6rem; }
+html[data-look="cg"] .panel { border-radius: .85rem; }
+html[data-look="cg"] .seg button[aria-pressed="true"] { background: var(--accent); color: white; }
+
+/* Aqua: translucent panels set over moving pools of blue light. */
+html[data-look="pro"] { --font: "Manrope", "Golos Text", system-ui, sans-serif; --tile: url(#water); --back: #fff; --wing: url(#water); --felt: url(#water); }
+html[data-look="pro"] body {
+  isolation: isolate; background: linear-gradient(135deg,#e8f4ff,#cee6ff 58%,#edf4ff);
+  font-size: 1rem; min-height: 100vh;
 }
-.cg-banner { background:#213f35; color:#fff9e9; box-shadow:none; }
-.cg-banner h1, .cg-sec-head h2 { font-family:Georgia,serif; font-weight:500 !important; }
-.cg-banner p { color:#e0e8db; }
-.cg-banner .btn { background:#f4e8c9; color:#223d33; }
-.cg-kick { padding:0; border-radius:0; box-shadow:none; background:none; color:#e2d0a4; }
-.cg-banner .ill { color:#e6d3aa; }
-.cg-art { background:#eceadc; border-radius:.45rem; }
-.cg-card:hover .cg-art .ill { transform:translateY(-2px); }
-.cg-circle { aspect-ratio:auto; padding:.8rem .3rem; border-radius:.4rem; font-family:Georgia,serif; }
-.cg-pills > * { border-radius:.45rem; }
-.cg-price { font-size:1rem; }
-.cg-card h3 { font-size:1.35rem; }
-html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
-.panel :is(button,select,input,summary):focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-.panel .linkbtn, .panel .keys button, .panel .hintbox summary, html[data-look] .panel .hintbox .ask { min-height:44px; }
-.panel .keys button { min-width:44px; }
-.panel .btn:disabled { opacity:.55; cursor:default; }
-@media(max-width:600px) {
-  .cg-banner .ill { display:none; }
-  .cg-pills { flex-wrap:wrap; }
-  .cg-pills > * { padding:.45rem .65rem; }
-  .cg-pills i { display:none; }
-  .pro-hero { gap:1.75rem; }
-  .panel .mrow { flex-wrap:wrap; }
+html[data-look="pro"] body::before {
+  content: ""; position: fixed; inset: -15vh -12vw; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 20% 40%,#88caff 0,transparent 35%),radial-gradient(ellipse at 76% 60%,#9caeff 0,transparent 31%);
+  border-radius: 35% 65% 48% 52%; animation: water-drift 12s ease-in-out infinite alternate;
+}
+@keyframes water-drift { to { border-radius: 60% 40% 66% 34%; transform: translate(4vw,-3vh) scale(1.1); } }
+html[data-look="pro"] :is(.pro-hero,.pro-list a,.panel,.top,.pro-recbox,.dlg) {
+  background: #ffffffb8; border: 1px solid #ffffffdf; border-radius: 1.6rem;
+  box-shadow: inset 0 1px 2px white, 0 12px 35px -20px #355ea599;
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+html[data-look="pro"] .top { border-radius: 0 0 1.2rem 1.2rem; }
+.home-pro { gap: 2.25rem; padding-top: 1.4rem; }
+.pro-hero { padding: clamp(1.5rem,4vw,3.6rem); align-items: center; }
+.pro-hero h1 { font-size: clamp(2.9rem,6vw,5.6rem); line-height: 1.02; }
+.pro-recbox { padding: 1.2rem; }
+.pro-recs { border-color: var(--line); }
+.pro-sec-head { border: 0; }
+.pro-sec-head h2 { font-size: 1.65rem; }
+.pro-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.pro-list a { height: 100%; grid-template-columns: 1fr; align-content: start; gap: .75rem; padding: 1.3rem; }
+.pro-list .pro-num { display: none; }
+.pro-list .pro-ico { width: 100%; height: 7.5rem; background: transparent; box-shadow: none; grid-row: auto; }
+.pro-list .pro-ico { grid-template: minmax(0,1fr) / minmax(0,1fr); }
+.pro-ico svg { min-height: 0; width: 100%; height: 100%; filter: drop-shadow(0 7px 7px #3769a833); }
+.pro-list .pro-go { grid-column: 1; justify-self: start; }
+html[data-look="pro"] .pro-list a:hover { background: #ffffffe6; }
+html[data-look="pro"] .btn { border-radius: 2rem; }
+html[data-look="pro"] .panel { display: block; max-width: 55rem; margin-inline: auto; }
+html[data-look="pro"] .panel-head { flex-direction: row; align-items: center; flex-wrap: wrap; }
+html[data-look="pro"] :is(.head-actions,.seg,.mselects) { flex-direction: row; flex-wrap: wrap; }
+html[data-look="pro"] .seg { background: var(--field); padding: .2rem; border-radius: 2rem; }
+html[data-look="pro"] .seg button { border-radius: 2rem; box-shadow: none; }
+html[data-look="pro"] .seg button[aria-pressed="true"] { background: var(--accent); color: white; }
+html[data-look="pro"] :is(#wStage,#mStage .flash) { background: #f2f8ffbf; }
+html[data-look="pro"] .wgame, html[data-look="pro"] .wform { justify-items: center; }
+html[data-look="pro"] .answer { padding-inline: 1rem; border-radius: .85rem; }
+html[data-look="pro"] :is(.gtop,.stats,.kbd) { max-width: 55rem; padding-inline: 0; margin-inline: auto; }
+@media (min-width: 1000px) {
+  html[data-look="cg"] .panel-head .head-actions { margin: 0; }
+  html[data-look="cg"] .game-art { width: 9rem; }
+  html[data-look="cg"] #wStage { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .pro-list { grid-template-columns: 1fr; }
+  .pro-list a { grid-template-columns: 5rem 1fr; gap: .4rem .9rem; padding: 1rem; }
+  .pro-list .pro-ico { height: 4rem; grid-row: span 2; }
+  .pro-list .pro-go { grid-column: 2; }
+  .pro-hero { gap: 1.2rem; }
+  .panel-head .head-actions { margin-inline-start: 0; }
+  .game-art, html[data-look="cg"] .game-art { width: 3.6rem; }
+  .panel .mrow { flex-wrap: wrap; }
+  #wStage { padding: 1.4rem .6rem 1rem; }
 }
 
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
@@ -820,9 +890,9 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
           <div class="cfg-pop" id="lookCfg" role="dialog" aria-label="Оформление" hidden>
             <h3>Оформление</h3>
             <div class="look-list">
-              <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Серый фон, белые карточки, шрифт Golos</span></label>
-              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Рамки вокруг блоков, шрифт Manrope</span></label>
-              <label class="look-opt"><input type="radio" name="look" value="pro"><b>Строгий</b><span>Белый фон, тонкие рамки, шрифт Inter</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Плитки и крупные иллюстрации</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Синий каталог упражнений</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
           </div>
         </div>
@@ -835,6 +905,66 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
   </div>
 </header>
 
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
+  <symbol id="sprite-bee" viewBox="0 0 160 112">
+    <g transform="rotate(-12 80 60)" stroke="#173b78" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M80 53C39 44 45 12 61 15c13 2 22 22 19 38Zm3-2c-3-21 11-43 24-37 16 9 0 30-24 37Z" fill="var(--wing,#daefff)"/>
+      <path d="m38 71-12-5 14-5" fill="#173b78"/>
+      <ellipse cx="70" cy="65" rx="33" ry="21" fill="var(--honey,#ffc857)"/>
+      <path d="M53 47q-8 16-2 34m15-37q-8 19-1 41" fill="none" stroke-width="7"/>
+      <path d="m70 85-7 8m17-10-1 9" fill="none"/>
+      <circle cx="105" cy="59" r="16" fill="var(--honey,#ffc857)"/><circle cx="111" cy="56" r="2" fill="#173b78"/>
+      <path d="M103 43q1-10 8-11m-1 13q7-9 13-6" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="sprite-tabysh" viewBox="0 0 160 112">
+    <g stroke="#1e427e" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M32 81Q37 52 58 25l19-13q3-3 6 0l19 13q20 27 26 56Z" fill="var(--felt,#fff)"/>
+      <path d="M80 14q-13 26-12 60m14-60q12 28 11 61" fill="none" stroke="#6599d1"/>
+      <path d="M76 50q-9-17-15-8-5 8 5 9m18-1q9-17 15-8 5 8-5 9m-16-3v17m4-17v17" fill="none"/>
+      <path d="M28 70q22-3 42 7l10 9 10-9q20-10 42-7l-5 23q-46 15-94-1Z" fill="#234e90"/>
+      <path d="M35 77q20 0 34 9m56-9q-20 0-34 9" stroke="#e1efff" fill="none"/>
+      <path d="M80 13q7-9 14-4l6 5" fill="none" stroke-width="4"/>
+    </g>
+  </symbol>
+  <symbol id="sprite-memory" viewBox="0 0 160 112">
+    <g stroke="#183d83" stroke-width="2.5" stroke-linejoin="round">
+      <g transform="rotate(-14 55 53)"><rect x="18" y="20" width="61" height="67" rx="12" fill="var(--back,#c6ddff)"/><path d="M36 40h25L45 69" stroke="#1c4c9d" stroke-width="7" fill="none"/></g>
+      <g transform="rotate(9 100 63)"><rect x="72" y="29" width="67" height="68" rx="12" fill="var(--tile,#2563eb)"/><path d="M86 62h13m-6.5-6.5v13m12-19q17-7 17 4 0 6-9 8 11 1 10 8-1 10-18 7" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
+    </g>
+  </symbol>
+
+  <symbol id="catalog-memory" viewBox="0 0 160 112">
+    <g transform="rotate(-7 80 56)" stroke="#0e3593" stroke-width="3">
+      <path d="M12 26h136v62H12V67q10-2 10-10T12 47Z" fill="#fff"/>
+      <path d="M94 27v60" stroke-dasharray="4 4"/><path d="M102 42v27m5-27v27m8-27v27m4-27v27m8-27v27m5-27v27"/>
+      <path d="M33 48q2-12 16-9 14 5 2 17L37 70h24m6-28h16L72 70" fill="none" stroke="#205bd7" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="catalog-bee" viewBox="0 0 160 112">
+    <g transform="rotate(16 80 56)" stroke="#173e98" stroke-width="3" stroke-linejoin="round">
+      <path d="M69 43Q29 7 22 33q-5 26 44 27-37 6-32 24t37-11m18-30q41-36 48-10 5 26-44 27 37 6 32 24T89 73" fill="white"/>
+      <path d="M80 99q-25-22-16-49 6-13 16-14 23 4 18 34-4 18-18 29Z" fill="#ffcf62"/>
+      <path d="M62 54q16 8 36 0m-34 17q17 8 32-1" stroke-width="7"/>
+      <circle cx="80" cy="30" r="13" fill="#174395"/><path d="m74 20-8-10m19 9 9-10" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="catalog-tabysh" viewBox="0 0 160 112">
+    <g stroke="#184396" stroke-width="3" stroke-linejoin="round">
+      <path d="M28 84q15-43 36-61l21-12 18 16q16 20 26 53Z" fill="#fff"/>
+      <path d="M85 15q-23 32-25 65m29-63q0 36 17 62" fill="none"/>
+      <path d="m76 52 7-13 7 13-7 12Z" fill="#b5d6ff"/>
+      <path d="M23 69q23 13 51 11l10 9 5-12q20-3 43-15l-5 24q-48 24-101 5Z" fill="#2d63cf"/>
+      <path d="m33 82 7 4 7-2 7 4 7-2m36-2 6-5 6 1 6-5 6 1" stroke="#fff" fill="none"/>
+    </g>
+  </symbol>
+  <radialGradient id="lens" cx="32%" cy="22%" r="88%"><stop stop-color="white"/><stop offset=".5" stop-color="#c1e7ff"/><stop offset=".82" stop-color="#80b9fc"/><stop offset="1" stop-color="#ecf9ff"/></radialGradient>
+  <g id="glass-lens"><path d="M25 65C18 30 54 9 94 12s55 24 48 52-30 37-72 34Q30 96 25 65Z" fill="url(#lens)" stroke="white" stroke-width="2"/><path d="M36 43q7-16 33-21" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
+  <symbol id="aqua-bee" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-bee" x="17" y="10" width="126" height="88"/></symbol>
+  <symbol id="aqua-memory" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-memory" x="17" y="10" width="126" height="88"/></symbol>
+  <symbol id="aqua-tabysh" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-tabysh" x="17" y="10" width="126" height="88"/></symbol>
+</defs></svg>
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
   <div class="wrap home lk-main">
@@ -843,10 +973,10 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
         <div>
           <span class="label lime kick">Тренировка памяти</span>
           <h1>Тренируйте память и&nbsp;внимание по&nbsp;10&nbsp;минут в&nbsp;день</h1>
-          <p>Запоминайте трудные слова на русском и кыргызском и удерживайте в голове цепочки чисел. Рекорды покажут, как растёт результат.</p>
+          <p>Запоминайте трудные слова на английском и кыргызском и удерживайте в голове цепочки чисел. Рекорды покажут, как растёт результат.</p>
           <span class="btn">Начать с Memory mee</span>
         </div>
-        <svg class="ill" viewBox="0 0 220 170" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="700" text-anchor="middle"><g><rect x="10" y="8" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="41" y="60" font-size="40" fill="#121212">7</text></g><g class="flipper"><rect x="78" y="8" width="62" height="74" rx="12" fill="#121212"/><circle cx="94" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="94" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="94" cy="62" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="109" cy="62" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="28" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="45" r="2.8" fill="#7EA6F6"/><circle cx="124" cy="62" r="2.8" fill="#7EA6F6"/></g><g><rect x="146" y="8" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="177" y="60" font-size="40" fill="#121212">А</text></g><g><rect x="10" y="90" width="62" height="74" rx="12" fill="#2563EB"/><text x="41" y="142" font-size="40" fill="#FFFFFF">Ө</text></g><g><rect x="78" y="90" width="62" height="74" rx="12" fill="#FFFFFF"/><text x="109" y="142" font-size="40" fill="#121212">3</text></g><g class="flipper late"><rect x="146" y="90" width="62" height="74" rx="12" fill="#121212"/><circle cx="162" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="162" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="162" cy="144" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="177" cy="144" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="110" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="127" r="2.8" fill="#7EA6F6"/><circle cx="192" cy="144" r="2.8" fill="#7EA6F6"/></g></svg>
+        <svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg>
       </a>
       <div class="side">
         <section class="sheet side-card" aria-labelledby="howTitle">
@@ -873,61 +1003,21 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
       <div class="sheet-head"><h2 id="gamesTitle">Упражнения</h2></div>
       <div class="games">
         <a class="game-card" href="#memory">
-          <span class="art memory"><span class="label rose">Память</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="800" text-anchor="middle">
-  <text x="80" y="156" font-size="150" fill="#121212" letter-spacing="-6">7</text>
-  <text x="178" y="90" font-size="68" fill="#2563EB" letter-spacing="-3">12</text>
-  <text x="176" y="168" font-size="58" fill="#93B0F0">5</text>
-</svg></span>
+          <span class="art memory"><span class="label rose">Память</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg></span>
           <span class="meta">7 режимов · от сложения до деления</span>
           <h3>Memory mee</h3>
           <span class="desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
           <span class="btn">Начать</span>
         </a>
         <a class="game-card" href="#bee">
-          <span class="art bee"><span class="label sun">Русский</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true">
-  <ellipse cx="122" cy="178" rx="62" ry="7" fill="#1F2430" fill-opacity=".08"/>
-  <ellipse cx="98" cy="68" rx="22" ry="36" transform="rotate(-28 98 68)" fill="#C9DAFB"/>
-  <ellipse cx="128" cy="67" rx="20" ry="33" transform="rotate(14 128 67)" fill="#E6EEFD" fill-opacity=".96"/>
-  <path d="M124 45 C128 57 130 69 128 85" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
-  <g transform="rotate(-12 115 118)">
-    <clipPath id="beeBodyClip"><ellipse cx="112" cy="118" rx="64" ry="47"/></clipPath>
-    <ellipse cx="112" cy="118" rx="64" ry="47" fill="#FFC531"/>
-    <g clip-path="url(#beeBodyClip)">
-      <rect x="84" y="60" width="17" height="120" fill="#1F2430"/>
-      <rect x="116" y="60" width="17" height="120" fill="#1F2430"/>
-      <ellipse cx="112" cy="160" rx="70" ry="14" fill="#E0A100" fill-opacity=".45"/>
-      <ellipse cx="96" cy="94" rx="30" ry="9" fill="#FFFFFF" fill-opacity=".38"/>
-    </g>
-    <path d="M50 112 L32 119 L50 126 Z" fill="#1F2430"/>
-  </g>
-<path d="M101 154l-6 12-10 2m37-17-3 13-9 5m32-24 4 12-7 8" fill="none" stroke="#292a33" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="174" cy="98" r="35" fill="#1F2430"/>
-  <circle cx="186" cy="92" r="10" fill="#FFFFFF"/>
-  <circle cx="189" cy="93" r="5" fill="#1F2430"/>
-  <circle cx="191" cy="90" r="1.8" fill="#FFFFFF"/>
-  <path d="M164 66 C160 50 164 38 174 32 M184 68 C190 54 200 48 210 48" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="174" cy="32" r="5" fill="#1F2430"/><circle cx="210" cy="48" r="5" fill="#1F2430"/>
-</svg></span>
+          <span class="art bee"><span class="label sun">English</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg></span>
           <span class="meta">90 слов · 3 уровня</span>
           <h3>Spelling Bee</h3>
-          <span class="desc">Запоминайте, как пишутся трудные слова</span>
+          <span class="desc">Услышьте и запишите английское слово</span>
           <span class="btn">Начать</span>
         </a>
         <a class="game-card" href="#tabysh">
-          <span class="art tabysh"><span class="label lime">Кыргызча</span><svg class="ill" viewBox="0 0 240 200" aria-hidden="true">
-  <ellipse cx="120" cy="184" rx="70" ry="7" fill="#1F2430" fill-opacity=".08"/>
-  <path d="M68 152 C64 112 80 62 110 30 Q120 20 130 30 C160 62 176 112 172 152 Z" fill="#FFFFFF"/>
-  <path d="M120 24 Q125 26 130 30 C160 62 176 112 172 152 L120 152 Z" fill="#E7EBF2"/>
-  <path d="M68 152 C64 112 80 62 110 30 Q120 20 130 30 C160 62 176 112 172 152" fill="none" stroke="#D5DBE5" stroke-width="2"/>
-  <path d="M120 27 C118 70 118 112 120 150" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>
-  <path d="M117 32 C100 64 92 104 92 150 M123 32 C140 64 148 104 148 150" fill="none" stroke="#C3CAD6" stroke-width="1.6"/>
-  <path d="M120 136c0-9-7-12-12-10s-7 8-3 10 7 0 6-3M120 136c0-9 7-12 12-10s7 8 3 10-7 0-6-3M120 136v-14" fill="none" stroke="#1F2430" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M48 135Q80 143 109 138L120 157L131 138Q162 143 192 135L187 167Q155 181 120 177Q84 181 53 167Z" fill="#233c45"/>
-  <path d="M53 142Q85 149 105 144L120 165L135 144Q161 149 187 142" fill="none" stroke="#acd5cc" stroke-width="2"/>
-  <path d="M88 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M88 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3M152 163c0-6-5-8-9-7s-5 5-2 7 5 0 4-3M152 163c0-6 5-8 9-7s5 5 2 7-5 0-4-3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M120 24 C127 16 136 16 140 22" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M138 20 C146 24 148 34 143 42 C139 36 136 29 138 20 Z" fill="#1F2430"/>
-</svg></span>
+          <span class="art tabysh"><span class="label lime">Кыргызча</span><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></span>
           <span class="meta">36 сөз · 3 уровня</span>
           <h3>Так табыш</h3>
           <span class="desc">Запоминайте кыргызские слова и буквы ң, ө, ү</span>
@@ -960,7 +1050,7 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
       <a class="promo blue" href="#bee" data-reveal>
         <span class="label lime">Слова</span>
         <h2>Запоминайте, как пишется слово</h2>
-        <p>Spelling Bee и Так табыш учат удерживать слово целиком и восстанавливать его по буквам — на русском и кыргызском.</p>
+        <p>Spelling Bee и Так табыш учат удерживать слово целиком и восстанавливать его по буквам — на английском и кыргызском.</p>
         <span class="btn">Открыть Spelling Bee</span>
       </a>
       <a class="promo sun" href="#memory" data-reveal>
@@ -977,20 +1067,17 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
     <a class="cg-banner" href="#memory">
       <div>
         <span class="cg-kick">Тренировка памяти</span>
-        <h1>Память и&nbsp;внимание&nbsp;— по&nbsp;10&nbsp;минут в&nbsp;день</h1>
-        <p>Трудные слова на русском и кыргызском, цепочки чисел в уме. Рекорды покажут, как растёт результат.</p>
+        <h1>Тренировка на&nbsp;слух и&nbsp;в&nbsp;уме</h1>
+        <p>Трудные слова на английском и кыргызском, цепочки чисел в уме. Рекорды покажут, как растёт результат.</p>
         <span class="btn">Начать с Memory mee</span>
       </div>
-      <svg class="ill" viewBox="0 0 260 180" aria-hidden="true" fill="none" stroke="currentColor">
-        <g transform="rotate(-7 130 90)"><rect x="35" y="18" width="48" height="149" rx="3" fill="#d9c59d"/><rect x="86" y="30" width="50" height="137" rx="3" fill="#91b5a1"/><rect x="140" y="8" width="60" height="159" rx="3" fill="#f4eddb"/>
-        <path d="M42 30h34m-34 124h34m18-111h34m-34 111h34m20-132h44m-44 132h44" stroke="#30483c" stroke-width="2"/>
-        <g font-family="Georgia,serif" font-size="34" fill="#254436" stroke="none" text-anchor="middle"><text x="59" y="101">А</text><text x="111" y="107">Ө</text><text x="170" y="98">7</text></g></g></svg>
+      <svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg>
     </a>
 
     <nav class="cg-pills" aria-label="Разделы">
-      <a href="#memory"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></i>Memory mee</a>
-      <a href="#bee"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></i>Spelling Bee</a>
-      <a href="#tabysh"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></i>Так табыш</a>
+      <a href="#memory"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg></i>Memory mee</a>
+      <a href="#bee"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-bee"/></svg></i>Spelling Bee</a>
+      <a href="#tabysh"><i><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-tabysh"/></svg></i>Так табыш</a>
       <button type="button" data-scroll="recordsCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8h16v9a8 8 0 0 1-16 0z"/><path d="M32 11h5a4 4 0 0 1-4 7h-1M16 11h-5a4 4 0 0 0 4 7h1M24 25v8M17 40h14M19 33h10"/></svg></i>Мои рекорды</button>
       <button type="button" data-scroll="howCg"><i><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14h19M19 24h19M19 34h19"/><path d="M9 12l2 2 4-4M9 22l2 2 4-4M9 32l2 2 4-4"/></svg></i>Как заниматься</button>
     </nav>
@@ -999,21 +1086,21 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
       <div class="cg-sec-head"><h2 id="cgGames">Упражнения</h2><span>3</span></div>
       <div class="cg-cards">
         <a class="cg-card" href="#memory">
-          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" font-family="Manrope, Golos Text, sans-serif" font-weight="800" stroke-linejoin="round" aria-hidden="true"><text x="52" y="150" font-size="150" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2">7</text><text x="130" y="88" font-size="72" fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3">12</text><text x="148" y="160" font-size="58" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3">5</text><path d="M40 34l9 9M49 34l-9 9M206 112l7 7M213 112l-7 7" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="214" cy="40" r="4" fill="none" stroke="#1D4ED8" stroke-width="2.4"/></svg><span class="cg-tag">Числа</span></span>
+          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-memory"/></svg><span class="cg-tag">Числа</span></span>
           <b class="cg-price">7 режимов</b>
           <h3>Memory mee</h3>
           <span class="cg-desc">Цепочки чисел в&nbsp;уме: плюс, минус, умножение, деление</span>
           <span class="btn">Начать</span>
         </a>
         <a class="cg-card" href="#bee">
-          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128c16-14 30-8 40 0s24 9 34-2" stroke-dasharray="1 9"/><path d="M118 76c-16-24-4-44 12-37 13 6 8 24-12 37z" fill="#E6EEFD"/><path d="M138 74c0-26 19-37 30-26 9 10-4 24-30 26z" fill="#E6EEFD"/><path d="M84 112l-14 5 14 6"/><ellipse cx="128" cy="106" rx="47" ry="33" transform="rotate(-10 128 106)" fill="#FFFFFF"/><path d="M106 78c-7 15-6 37 5 56M130 74c-6 17-5 41 5 59M152 78c-4 13-3 31 4 45"/><circle cx="180" cy="92" r="21" fill="#FFFFFF"/><circle cx="187" cy="88" r="4" fill="#1D4ED8" stroke="none"/><path d="M174 72c-3-13 2-21 10-25M187 73c4-11 12-17 21-16"/><circle cx="184" cy="47" r="3" fill="#1D4ED8"/><circle cx="208" cy="57" r="3" fill="#1D4ED8"/><path d="M212 82l9-3M214 96l9 2M206 108l7 6" stroke-width="2.4"/></svg><span class="cg-tag">Русский</span></span>
+          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-bee"/></svg><span class="cg-tag">English</span></span>
           <b class="cg-price">90 слов</b>
           <h3>Spelling Bee</h3>
           <span class="cg-desc">Услышьте слово и&nbsp;запишите его по&nbsp;памяти</span>
           <span class="btn">Начать</span>
         </a>
         <a class="cg-card" href="#tabysh">
-          <span class="cg-art"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M74 136C72 100 86 60 112 33Q120 25 128 33C154 60 168 100 166 136" fill="#FFFFFF"/><path d="M120 31v100" stroke-dasharray="1 6" stroke-width="2.4"/><path d="M117 36C103 64 97 100 97 136M123 36C137 64 143 100 143 136" stroke-width="2"/><path d="M120 122c0-8-6-11-10-9s-6 7-2 9 6 0 5-3M120 122c0-8 6-11 10-9s6 7 2 9-6 0-5-3M120 122v-12" stroke-width="2.4"/><path d="M54 138q4-10 18-10l44 4 4 12 4-12 44-4q14 0 18 10l-4 22q-56 9-124 0z" fill="#E6EEFD"/><path d="M84 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M84 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2M156 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M156 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2" stroke-width="2.2"/><path d="M120 29c6-9 15-10 19-4"/><path d="M137 23c8 3 10 13 4 20-4-6-6-12-4-20z" fill="#1D4ED8"/><path d="M40 60l8 8M48 60l-8 8M196 48l7 7M203 48l-7 7" stroke-width="2.2"/></svg><span class="cg-tag">Кыргызча</span></span>
+          <span class="cg-art"><svg class="ill game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#catalog-tabysh"/></svg><span class="cg-tag">Кыргызча</span></span>
           <b class="cg-price">36 сөз</b>
           <h3>Так табыш</h3>
           <span class="cg-desc">Кыргызские слова и&nbsp;буквы ң, ө, ү</span>
@@ -1025,9 +1112,9 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
     <section class="cg-sec" aria-labelledby="cgPicks">
       <div class="cg-sec-head"><h2 id="cgPicks">Подборки</h2><span>сразу к нужному уровню</span></div>
       <div class="cg-rounds">
-        <a href="#bee" data-preset="bee:0"><span class="cg-circle">1–2</span>Словарные слова, <span class="nw">1–2 класс</span></a>
-        <a href="#bee" data-preset="bee:1"><span class="cg-circle">3–4</span>Словарные слова, <span class="nw">3–4 класс</span></a>
-        <a href="#bee" data-preset="bee:2"><span class="cg-circle">Аа</span>Трудные слова</a>
+        <a href="#bee" data-preset="bee:0"><span class="cg-circle">Aa</span>Базовые слова</a>
+        <a href="#bee" data-preset="bee:1"><span class="cg-circle">Sh</span>Сочетания букв</a>
+        <a href="#bee" data-preset="bee:2"><span class="cg-circle">Rh</span>Трудные слова</a>
         <a href="#tabysh" data-preset="tabysh:1"><span class="cg-circle">ӨҮ</span>Буквы ө, ү и&nbsp;ң</a>
         <a href="#memory" data-preset="memory:mulOnly"><span class="cg-circle op">×</span>Только умножение</a>
         <a href="#memory" data-preset="memory:divOnly"><span class="cg-circle op">÷</span>Только деление</a>
@@ -1058,8 +1145,8 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
     <section class="pro-hero">
       <div>
         <p class="pro-eyebrow">Тренировка памяти и внимания</p>
-        <h1>Десять минут в&nbsp;день. Слова и&nbsp;числа.</h1>
-        <p class="pro-lead">Три упражнения: правописание русских и кыргызских слов на слух и счёт цепочкой в уме. Без регистрации — результаты остаются в этом браузере.</p>
+        <h1>Слова и&nbsp;числа</h1>
+        <p class="pro-lead">Три упражнения: правописание английских и кыргызских слов на слух и счёт цепочкой в уме. Без регистрации — результаты остаются в этом браузере.</p>
         <div class="pro-cta"><a class="btn" href="#memory">Начать с Memory mee</a><a class="pro-link" href="#bee">Spelling Bee</a></div>
       </div>
       <div class="pro-recbox" id="recordsPro" data-records>
@@ -1075,9 +1162,9 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
     <section aria-labelledby="proGames">
       <header class="pro-sec-head"><h2 id="proGames">Упражнения</h2><span>3</span></header>
       <ol class="pro-list">
-        <li><a href="#memory"><span class="pro-num">01</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></span><span class="pro-main"><b>Memory mee</b><span>Числа появляются по одному — посчитайте цепочку в уме</span></span><span class="pro-meta">7 режимов</span><span class="pro-go">Начать</span></a></li>
-        <li><a href="#bee"><span class="pro-num">02</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></span><span class="pro-main"><b>Spelling Bee</b><span>Слово звучит один раз — запишите его по буквам</span></span><span class="pro-meta">90 слов · 3 уровня</span><span class="pro-go">Начать</span></a></li>
-        <li><a href="#tabysh"><span class="pro-num">03</span><span class="pro-ico"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></span><span class="pro-main"><b>Так табыш</b><span>То же на кыргызском: буквы ң, ө, ү и перевод</span></span><span class="pro-meta">36 сөз · 3 уровня</span><span class="pro-go">Начать</span></a></li>
+        <li><a href="#memory"><span class="pro-num">01</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-memory"/></svg></span><span class="pro-main"><b>Memory mee</b><span>Числа появляются по одному — посчитайте цепочку в уме</span></span><span class="pro-meta">7 режимов</span><span class="pro-go">Начать</span></a></li>
+        <li><a href="#bee"><span class="pro-num">02</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-bee"/></svg></span><span class="pro-main"><b>Spelling Bee</b><span>Английское слово на слух</span></span><span class="pro-meta">90 слов · 3 уровня</span><span class="pro-go">Начать</span></a></li>
+        <li><a href="#tabysh"><span class="pro-num">03</span><span class="pro-ico"><svg class="ico game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use href="#aqua-tabysh"/></svg></span><span class="pro-main"><b>Так табыш</b><span>Кыргызское слово на слух</span></span><span class="pro-meta">36 сөз · 3 уровня</span><span class="pro-go">Начать</span></a></li>
       </ol>
     </section>
 
@@ -1113,8 +1200,6 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
         <div class="cfg-pop" id="wCfg" role="dialog" aria-label="Звук" hidden>
           <h3>Звук</h3>
           <div class="opts">
-        <label class="opt" for="oVoice"><input type="checkbox" id="oVoice"> Голос ведущего</label>
-        <label class="opt" for="oLetters"><input type="checkbox" id="oLetters"> Называть буквы при наборе</label>
         <label class="opt" for="oFx"><input type="checkbox" id="oFx"> Звонок и сигналы</label>
       
           </div>
@@ -1124,10 +1209,10 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
 
     <section class="panel">
       <div class="panel-head">
-        <div class="gart lk-alt" aria-hidden="true"><span class="ga-cg ga-bee"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128c16-14 30-8 40 0s24 9 34-2" stroke-dasharray="1 9"/><path d="M118 76c-16-24-4-44 12-37 13 6 8 24-12 37z" fill="#E6EEFD"/><path d="M138 74c0-26 19-37 30-26 9 10-4 24-30 26z" fill="#E6EEFD"/><path d="M84 112l-14 5 14 6"/><ellipse cx="128" cy="106" rx="47" ry="33" transform="rotate(-10 128 106)" fill="#FFFFFF"/><path d="M106 78c-7 15-6 37 5 56M130 74c-6 17-5 41 5 59M152 78c-4 13-3 31 4 45"/><circle cx="180" cy="92" r="21" fill="#FFFFFF"/><circle cx="187" cy="88" r="4" fill="#1D4ED8" stroke="none"/><path d="M174 72c-3-13 2-21 10-25M187 73c4-11 12-17 21-16"/><circle cx="184" cy="47" r="3" fill="#1D4ED8"/><circle cx="208" cy="57" r="3" fill="#1D4ED8"/><path d="M212 82l9-3M214 96l9 2M206 108l7 6" stroke-width="2.4"/></svg></span><span class="ga-cg ga-tab"><svg class="ill" viewBox="0 0 240 180" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M74 136C72 100 86 60 112 33Q120 25 128 33C154 60 168 100 166 136" fill="#FFFFFF"/><path d="M120 31v100" stroke-dasharray="1 6" stroke-width="2.4"/><path d="M117 36C103 64 97 100 97 136M123 36C137 64 143 100 143 136" stroke-width="2"/><path d="M120 122c0-8-6-11-10-9s-6 7-2 9 6 0 5-3M120 122c0-8 6-11 10-9s6 7 2 9-6 0-5-3M120 122v-12" stroke-width="2.4"/><path d="M54 138q4-10 18-10l44 4 4 12 4-12 44-4q14 0 18 10l-4 22q-56 9-124 0z" fill="#E6EEFD"/><path d="M84 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M84 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2M156 152c0-5-4-7-7-6s-4 4-2 6 4 0 3-2M156 152c0-5 4-7 7-6s4 4 2 6-4 0-3-2" stroke-width="2.2"/><path d="M120 29c6-9 15-10 19-4"/><path d="M137 23c8 3 10 13 4 20-4-6-6-12-4-20z" fill="#1D4ED8"/><path d="M40 60l8 8M48 60l-8 8M196 48l7 7M203 48l-7 7" stroke-width="2.2"/></svg></span><span class="ga-pro ga-bee"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="12" ry="9"/><path d="M18 19.6v16.8M25 19.4v17.2"/><path d="M19 20c-5-7-1-12 4-9.5M27 20c3-8 9-8 9-3"/><circle cx="36" cy="27" r="4"/><path d="M10 28H6"/></svg></span><span class="ga-pro ga-tab"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 33c0-10 4-19 10-25 6 6 10 15 10 25"/><path d="M24 8v22"/><path d="M9 33h13l2 3 2-3h13v6H9z"/></svg></span></div>
+        <div class="game-art" aria-hidden="true"><svg class="bee game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg><svg class="tabysh game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-tabysh"/><use class="art-cg" href="#catalog-tabysh"/><use class="art-pro" href="#aqua-tabysh"/></svg></div>
         <div><h1 id="wTitle">Spelling Bee</h1><span class="count" id="wCount"></span></div>
         <div class="head-actions">
-          <div class="seg" id="wRounds" role="group" aria-label="Уровень"></div>
+          <div class="seg" id="wRounds" role="group" aria-label="Level"></div>
           <button type="button" class="btn ghost sm" id="wListBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
             Список слов
@@ -1147,7 +1232,6 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
           </button>
           <b class="listen-label" id="wHearLabel">Послушать слово</b>
         </div>
-        <p class="reply" id="wCard" aria-live="polite" hidden><span class="q"></span><span class="a"></span></p>
 
         <form class="wform" id="wForm" autocomplete="off">
           <div class="answer-row" id="wAnswerRow">
@@ -1164,28 +1248,17 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
           </div>
         </form>
 
-        <details class="hintbox" id="wHintBox">
-          <summary>Подсказки</summary>
-          <div class="asks" id="wAsks"></div>
-        </details>
       </div>
       <div class="finish" id="wFinish" hidden></div>
       </div>
     </section>
-
-    <p class="kbd"><kbd>Пробел</kbd> услышать слово · <kbd>Enter</kbd> проверить · <kbd>F</kbd> на весь экран</p>
-    <div class="stats">
-      <span class="stat">верно <b id="pOk">0</b></span>
-      <span class="stat">серия <b id="pStreak">0</b></span>
-      <span class="stat">рекорд <b id="pBest">0</b></span>
-    </div>
 
   </div>
 </main>
 
 <dialog class="dlg" id="wList" aria-labelledby="wListTitle">
   <div class="dlg-head">
-    <div><h2 id="wListTitle">Список слов</h2><p class="dlg-sub" id="wListSub"></p></div>
+    <div><h2 id="wListTitle">Список слов</h2></div>
     <button type="button" class="icon-btn" id="wListClose" aria-label="Закрыть">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -1215,7 +1288,7 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
 
     <section class="panel">
       <div class="panel-head">
-        <div class="gart lk-alt" aria-hidden="true"><span class="ga-cg ga-mem"><svg class="ill" viewBox="0 0 240 180" font-family="Manrope, Golos Text, sans-serif" font-weight="800" stroke-linejoin="round" aria-hidden="true"><text x="52" y="150" font-size="150" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3.2">7</text><text x="130" y="88" font-size="72" fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3">12</text><text x="148" y="160" font-size="58" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3">5</text><path d="M40 34l9 9M49 34l-9 9M206 112l7 7M213 112l-7 7" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="214" cy="40" r="4" fill="none" stroke="#1D4ED8" stroke-width="2.4"/></svg></span><span class="ga-pro ga-mem"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h10M15 9v10M28 14h10M11 29l8 8M19 29l-8 8M28 33h10"/><circle cx="33" cy="29" r=".9" fill="currentColor"/><circle cx="33" cy="37" r=".9" fill="currentColor"/></svg></span></div>
+        <div class="game-art" aria-hidden="true"><svg class="memory game-sprite" viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-memory"/><use class="art-cg" href="#catalog-memory"/><use class="art-pro" href="#aqua-memory"/></svg></div>
         <div><h1>Memory mee</h1><span class="count" id="mDesc"></span></div>
       </div>
       <div class="mselects">
@@ -1249,10 +1322,10 @@ html[data-look="cg"] .gart { background:var(--field); border-radius:.6rem; }
         </div>
         <form class="mrow" id="mForm" autocomplete="off">
           <button class="btn" type="button" id="mStart">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-mark" d="M7 4.5v15l12.5-7.5z"/><rect class="stop-mark" x="5" y="5" width="14" height="14" rx="2"/></svg>
             <span id="mStartLabel">Старт</span>
           </button>
-          <input id="mInput" inputmode="numeric" pattern="[0-9]*" placeholder="Ответ" disabled maxlength="6" aria-label="Ваш ответ">
+          <input id="mInput" required inputmode="numeric" pattern="[0-9]*" placeholder="Ответ" disabled maxlength="6" aria-label="Ваш ответ">
           <button class="btn ghost" type="submit" id="mCheck" disabled>Проверить</button>
         </form>
         <div id="mVerdict" class="verdict" aria-live="polite" hidden></div>
@@ -1315,21 +1388,16 @@ const Sound = (() => {
       return a ? new Promise((res, rej) => a.decodeAudioData(bytes.buffer, res, rej)) : null;
     }).catch(() => null);
   }
-  function textFor(key) {
-    const [g, t, w] = key.split(":");
-    const row = rounds => { for (const r of rounds) for (const x of r.words) if (x[0] === w) return x; return [w]; };
-    if (g === "bee") { const x = row(D.bee.rounds); return { w, d: x[3], s: x[4], p: D.pos[x[1]], o: x[2] }[t]; }
-    if (g === "tab") { const x = row(D.tabysh.rounds); return { w, s: x[2], t: x[1] }[t]; }
-    if (t === "p") return D.phrases[g][w];
-    if (t === "l") return (g === "ru" ? D.ruLetters : D.kyLetters)[w] || w;
-    return w;
-  }
   function browser(key) {
     return new Promise(res => {
       const s = window.speechSynthesis; if (!s) return res();
-      const u = new SpeechSynthesisUtterance(textFor(key) || "");
-      const v = s.getVoices().find(v => /^ru/i.test(v.lang)); if (v) u.voice = v;
-      u.lang = "ru-RU"; u.rate = 0.95; u.onend = u.onerror = () => res();
+      const [game, , word] = key.split(":");
+      const lang = game === "bee" ? "en-US" : "ky-KG";
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = lang;
+      const native = s.getVoices().find(v => v.lang.split("-")[0] === lang.split("-")[0]);
+      if (native) u.voice = native;
+      u.rate = 0.95; u.onend = u.onerror = () => res();
       active = { stop() { s.cancel(); res(); } };
       s.speak(u);
     });
@@ -1401,7 +1469,7 @@ const TITLES = { bee: "Spelling Bee", tabysh: "Так табыш", memory: "Memo
 function renderRecords() {
   const pr = new Intl.PluralRules("ru");
   const form = (n, one, few, many) => { const r = pr.select(n); return r === "one" ? one : r === "few" ? few : many; };
-  const best = { bee: store.get("bee-best", 0), tabysh: store.get("tabysh-best", 0), memory: store.get("m-best", 0) };
+  const best = { bee: store.get("bee-en-best", 0), tabysh: store.get("tabysh-best", 0), memory: store.get("m-best", 0) };
   const unit = (g, n) => g === "memory" ? form(n, "верный ответ подряд", "верных ответа подряд", "верных ответов подряд") : form(n, "слово подряд", "слова подряд", "слов подряд");
   document.querySelectorAll("[data-rec]").forEach(el => { const n = best[el.dataset.rec]; el.textContent = n || el.dataset.empty || ""; el.classList.toggle("empty", !n); });
   document.querySelectorAll("[data-rec-u]").forEach(el => { const n = best[el.dataset.recU]; el.textContent = n ? unit(el.dataset.recU, n) : "ещё не играли"; });
@@ -1473,7 +1541,7 @@ document.addEventListener("keydown", e => {
   document.addEventListener("keydown", e => { if (e.code === "Escape") closeAll(); });
   window.addEventListener("hashchange", () => closeAll());
 })();
-// site look: main / «Читай-город» / «Строгий» (remembered; applied early in <head> to avoid a flash)
+// site look: main / «Читай-город» / «Аква» (remembered; applied early in <head> to avoid a flash)
 (function looks() {
   const cur = store.get("look", "main");
   const set = v => { if (v === "main") delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; store.set("look", v); };
@@ -1490,10 +1558,9 @@ document.addEventListener("click", e => {
   if (g === "memory") { $("mOp").value = v; $("mOp").dispatchEvent(new Event("change")); }
   else store.set(g + "-round", +v);
 });
-let firstRoute = true, navTok = 0;
+let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
-  navTok++;
   Sound.stop(); Memory.stop();
   document.body.dataset.game = game;
   for (const id of ["vMenu", "vWord", "vMemory"]) {
@@ -1513,85 +1580,70 @@ function route() {
 window.addEventListener("hashchange", route);
 
 /* ================= WORD GAME (Spelling Bee + Так табыш) ================= */
-const opts = Object.assign({ voice: true, letters: true, fx: true }, store.get("opts", {}));
-const fx = (n, ...a) => { if (opts.fx) Sound.fx(n, ...a); };
-const voice = (keys, btn) => { if (opts.voice) Sound.say(keys, btn); };
-[["oVoice", "voice"], ["oLetters", "letters"], ["oFx", "fx"]].forEach(([id, k]) => {
-  $(id).checked = opts[k];
-  $(id).onchange = e => { opts[k] = e.target.checked; store.set("opts", opts); if (k === "voice" && !opts.voice) Sound.stop(); };
-});
+const opts = Object.assign({ fx: true }, store.get("opts", {}));
+const fx = (name, ...args) => { if (opts.fx) Sound.fx(name, ...args); };
+$("oFx").checked = opts.fx;
+$("oFx").onchange = e => { opts.fx = e.target.checked; store.set("opts", opts); };
 
 const Word = (() => {
   const LIVES = 3;
-  const mask = (sent, w) => {
-    const stem = w.toLowerCase().slice(0, Math.max(3, w.length - 3)), punct = /[«»!.,?]/g;
-    return sent.split(/(\s+)/).map(tok => tok.toLowerCase().replace(punct, "").startsWith(stem) ? tok.replace(/[^\s«»!.,?]+/, "…") : tok).join("");
-  };
   const CFG = {
     bee: {
-      title: "Spelling Bee", rounds: D.bee.rounds, sprites: ["ru_bee", "ru_abc"],
-      roundLabel: i => "Уровень " + (i + 1), count: (i, n) => `Слово ${i} из ${n}`,
-      intro: "", heard: "", noVoice: "Голос выключен — включите его внизу, в «Звук».",
-      hint: "Вместо «ё» можно писать «е».",
-      check: "Проверить", skip: "Пропустить", next: "Следующее слово", results: "Итоги",
-      ok: "Верно!", wrong: "Неверно", skipped: "Пропущено",
-      asks: [["w", "Повторить слово"], ["d", "Что значит"], ["s", "В предложении"], ["p", "Часть речи"], ["o", "Откуда слово"]],
-      answer: (t, [w, pos, origin, d, s]) => ({ w: ["", ""], d: ["Значение:", d], s: ["Пример:", mask(s, w)], p: ["Часть речи:", D.pos[pos].replace(".", "")], o: ["", origin] }[t]),
-      same: (a, b) => a.toLowerCase().replace(/ё/g, "е") === b.toLowerCase().replace(/ё/g, "е"),
-      key: (t, w) => `bee:${t}:${w}`, letter: ch => "ru:l:" + ch, phrase: k => "ru:p:" + k,
-      allowed: /[а-яё\-]/i, keys: [], meaningKey: "d", correctFx: () => fx("chime")
+      title: "Spelling Bee", lang: "en", rounds: D.bee.rounds, sprite: "en_bee", prefix: "bee",
+      level: "Level", listen: "Listen", again: "Listen again", input: "Type the word",
+      check: "Check", skip: "Skip", next: "Next", results: "Results",
+      ok: "Correct", wrong: "Incorrect", skipped: "Skipped", misses: "Misses",
+      list: "Words", review: "Retry missed words", restart: "Play again",
+      allowed: /^[a-z]$/i, keys: []
     },
     tabysh: {
-      title: "Так табыш", rounds: D.tabysh.rounds, sprites: ["ky_main", "ru_tr"],
-      roundLabel: i => "Уровень " + (i + 1), count: (i, n) => `Слово ${i} из ${n}`,
-      intro: "", heard: "", noVoice: "Голос выключен — включите его внизу, в «Звук».",
-      hint: "Буквы ң, ө, ү — кнопками рядом с полем. Слова на кыргызском, подсказки на русском.",
-      check: "Проверить", skip: "Пропустить", next: "Следующее слово", results: "Итоги",
-      ok: "Верно!", wrong: "Неверно", skipped: "Пропущено",
-      asks: [["w", "Повторить слово"], ["t", "Перевод"], ["s", "Пример на кыргызском"]],
-      answer: (t, [w, tr, s]) => ({ w: ["", ""], t: ["Перевод:", tr], s: ["Пример:", mask(s, w)] }[t]),
-      same: (a, b) => a.toLowerCase() === b.toLowerCase(),
-      key: (t, w) => `tab:${t}:${w}`, letter: ch => "ky:l:" + ch, phrase: k => "ky:p:" + k,
-      allowed: /[а-яёңөү\-]/i, keys: ["ң", "ө", "ү"], meaningKey: "t", correctFx: () => { fx("pluck", 392); fx("pluck", 523.25, .14); }
+      title: "Так табыш", lang: "ky", rounds: D.tabysh.rounds, sprite: "ky_main", prefix: "tab",
+      level: "Деңгээл", listen: "Угуу", again: "Кайра угуу", input: "Сөздү жазыңыз",
+      check: "Текшерүү", skip: "Өткөрүү", next: "Кийинки сөз", results: "Жыйынтык",
+      ok: "Туура", wrong: "Туура эмес", skipped: "Өткөрүлдү", misses: "Ката",
+      list: "Сөздөр", review: "Каталарды кайталоо", restart: "Кайра ойноо",
+      allowed: /^[а-яёңөү-]$/i, keys: ["ң", "ө", "ү"]
     }
   };
-  const S = { game: "bee", c: CFG.bee, round: 0, queue: [], i: 0, ok: 0, streak: 0, miss: 0, log: [], answered: false, typed: 0 };
-  const cur = () => S.queue[S.i];
-  const word = () => cur()[0];
+  const S = { game: "bee", c: CFG.bee, round: 0, queue: [], i: 0, ok: 0, streak: 0, miss: 0, log: [], answered: false };
+  const word = () => S.queue[S.i];
+  const key = w => S.c.prefix + ":w:" + w;
   const isLast = () => S.miss >= LIVES || S.i === S.queue.length - 1;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const plural = (n, one, few, many) => { const r = new Intl.PluralRules("ru").select(n); return n + " " + (r === "one" ? one : r === "few" ? few : many); };
-  const bellSvg = cls => `<svg viewBox="0 0 24 24" class="${cls}" fill="currentColor" aria-hidden="true"><path d="M12 3a1.5 1.5 0 0 1 1.5 1.5v.6A6 6 0 0 1 18 11v4l2 2v1H4v-1l2-2v-4a6 6 0 0 1 4.5-5.9v-.6A1.5 1.5 0 0 1 12 3zm-2 16h4a2 2 0 0 1-4 0z"/></svg>`;
-
   function open(game) {
     S.game = game; const c = S.c = CFG[game];
     $("wTitle").textContent = c.title;
     $("wSkip").textContent = c.skip;
-    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.roundLabel(i)}<small>${esc(r.name.split(". ").slice(1).join(". "))}</small></button>`).join("");
-    $("wAsks").innerHTML = c.asks.map(([t, a]) => `<button type="button" class="ask" data-t="${t}">${a}</button>`).join("");
+    $("wStage").lang = c.lang;
+    $("wInput").lang = c.lang;
+    $("wInput").placeholder = c.input;
+    $("wInput").setAttribute("aria-label", c.input);
+    $("wRounds").setAttribute("aria-label", c.level);
+    $("wListBtn").textContent = c.list;
+    $("wListGo").textContent = c.restart;
+    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.level} ${i + 1}</button>`).join("");
     $("wKeys").hidden = !c.keys.length;
-    $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="Буква ${k}">${k}</button>`).join("");
-    Sound.preload(c.sprites);
+    $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="${k}">${k}</button>`).join("");
+    Sound.preload([c.sprite]);
     start(Math.min(store.get(game + "-round", 0), c.rounds.length - 1));
   }
   function start(r, words) {
     S.round = r; store.set(S.game + "-round", r);
-    Object.assign(S, { queue: shuffle(words || S.c.rounds[r].words), i: 0, ok: 0, streak: 0, miss: 0, log: [], record: false, bestAtStart: store.get(S.game + "-best", 0) });
+    Object.assign(S, { queue: shuffle(words || S.c.rounds[r].words), i: 0, ok: 0, streak: 0, miss: 0, log: [] });
     document.querySelectorAll("#wRounds button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === r));
     $("wPlay").hidden = false; $("wFinish").hidden = true;
-    Sound.stop(); load();
+    load();
   }
   function load() {
-    S.answered = false; S.typed = 0;
+    S.answered = false;
+    Sound.stop();
     const inp = $("wInput"); inp.value = ""; inp.disabled = false;
     $("wAnswerRow").hidden = false; $("wResult").hidden = true; $("wTiles").className = "tiles"; $("wTiles").innerHTML = "";
-    document.querySelectorAll(".ask").forEach(b => b.setAttribute("aria-pressed", "false"));
-    $("wCard").hidden = true;
-    $("wHearLabel").textContent = "Послушать слово"; $("wHintBox").open = false;
+    $("wHearLabel").textContent = S.c.listen;
+    $("wHear").setAttribute("aria-label", S.c.listen);
     $("wSubmit").textContent = S.c.check; $("wSkip").hidden = false;
     side();
   }
-  function reply(q, a) { const el = $("wCard"); el.hidden = !(q || a); el.querySelector(".q").textContent = q; el.querySelector(".a").textContent = a; replay(el, "flash-in"); }
   function tiles(text, { animateLast = false, marks = null } = {}) {
     const chars = [...text];
     const html = chars.map((ch, i) => `<span class="tile${animateLast && i === chars.length - 1 ? " new" : ""}${marks && marks[i] ? " " + marks[i] : ""}" style="--i:${i}">${ch === " " ? "&nbsp;" : esc(ch.toUpperCase())}</span>`).join("");
@@ -1599,68 +1651,46 @@ const Word = (() => {
   }
   function side(rangBell = false) {
     $("wProg").style.width = ((S.i + (S.answered ? 1 : 0)) / S.queue.length * 100) + "%";
-    $("wCount").textContent = S.c.count(S.i + 1, S.queue.length);
-    $("pOk").textContent = S.ok; $("pStreak").textContent = S.streak; $("pBest").textContent = store.get(S.game + "-best", 0);
+    $("wCount").textContent = `${S.i + 1} / ${S.queue.length}`;
     const lv = $("pBells");
-    lv.innerHTML = `Ошибки <b>${S.miss}</b> из ${LIVES}`; lv.classList.toggle("warn", S.miss >= LIVES - 1);
-    lv.title = "После трёх ошибок раунд заканчивается";
+    lv.textContent = `${S.c.misses} ${S.miss} / ${LIVES}`;
+    lv.classList.toggle("warn", S.miss >= LIVES - 1);
     if (rangBell) replay(lv, "bump");
   }
   function hear() {
-    if (!opts.voice) { reply("", S.c.noVoice); return; }
-    Sound.say([S.c.phrase("your"), S.c.key("w", word())], $("wHear"));
-    $("wHearLabel").textContent = "Послушать ещё раз";
-    $("wInput").focus({ preventScroll: true });
-  }
-  function ask(t, btn) {
-    const [q, a] = S.c.answer(t, cur());
-    btn.setAttribute("aria-pressed", "true");
-    if (t === "w") { if (!opts.voice) reply("", S.c.noVoice); }
-    else reply(q, a);
-    voice([S.c.key(t, word())], t === "w" ? $("wHear") : null);
+    Sound.say([key(word())], $("wHear"));
+    $("wHearLabel").textContent = S.c.again;
     $("wInput").focus({ preventScroll: true });
   }
   function typed(el) {
     const clean = [...el.value].filter(ch => S.c.allowed.test(ch)).join("");
     if (clean !== el.value) el.value = clean;
-    const grew = clean.length > S.typed;
-    if (grew) {
-      const ch = clean[clean.length - 1].toLowerCase();
-      if (opts.voice && opts.letters && /[^\s-]/.test(ch)) Sound.say([S.c.letter(ch)]);
-      else fx("tick");
-    }
-    S.typed = clean.length;
   }
   function judge(answer) {
-    const c = S.c, w = word(), ok = !!answer && c.same(answer, w);
+    const c = S.c, w = word(), ok = !!answer && answer.toLowerCase() === w.toLowerCase();
     S.answered = true; $("wInput").disabled = true; $("wSkip").hidden = true;
     S.log.push({ w, typed: answer, ok });
     const v = $("wVerdict"); v.hidden = false; $("wAnswerRow").hidden = true; $("wResult").hidden = false;
-    // after any answer, show what the word means: that is what makes it stick
-    const [mq, ma] = c.answer(c.meaningKey, cur()); reply(mq, ma);
     if (ok) {
       tiles(w);
       S.ok++; S.streak++;
-      if (S.streak > store.get(S.game + "-best", 0)) { store.set(S.game + "-best", S.streak); if (S.streak > S.bestAtStart) S.record = true; }
+      const recordKey = S.game === "bee" ? "bee-en-best" : "tabysh-best";
+      if (S.streak > store.get(recordKey, 0)) store.set(recordKey, S.streak);
       $("wTiles").className = "tiles ok";
-      const yo = answer.toLowerCase() !== w.toLowerCase() ? ` Пишется через «ё».` : "";
-      v.className = "verdict"; v.innerHTML = `<strong>${c.ok}</strong>${yo}`;
-      c.correctFx(); buzz(25);
-      const nav = navTok; setTimeout(() => { if (nav === navTok) voice([c.phrase("correct")]); }, 250);
+      v.className = "verdict"; v.textContent = c.ok;
+      fx("chime"); buzz(25);
     } else {
       S.miss++; S.streak = 0;
       // show the right spelling; only the letters that differ from the answer are red
-      const typedChars = [...(answer || "").toLowerCase().replace(/ё/g, S.game === "bee" ? "е" : "ё")];
-      const marks = [...w.toLowerCase()].map((ch, i) => (S.game === "bee" ? ch.replace("ё", "е") : ch) === typedChars[i] ? "" : "bad");
+      const typedChars = (answer || "").toLowerCase();
+      const marks = [...w].map((ch, i) => ch === typedChars[i] ? "" : "bad");
       tiles(w, { marks });
       replay($("wTiles"), "miss"); $("wTiles").className = "tiles miss";
       v.className = "verdict miss";
-      v.innerHTML = `<strong>${answer ? c.wrong : c.skipped}</strong><span class="sr-only">${esc(w)}.</span>${answer ? `Вы написали: <b class="typed">${esc(answer)}</b>. Красным — буквы, где ошибка.` : "Запомните, как пишется это слово."}`;
+      v.innerHTML = `<strong>${answer ? c.wrong : c.skipped}</strong><span class="sr-only">${esc(w)}</span>`;
       fx("bell"); buzz([60, 40, 60]);
-      const letters = [...w].filter(ch => /[^\s-]/.test(ch)).map(c.letter);
-      const lead = S.game === "bee" && !answer ? "skip" : "wrong";
-      const nav = navTok; setTimeout(() => { if (nav === navTok) voice([c.phrase(lead), ...letters, c.key("w", w)]); }, 700);
     }
+    Sound.stop();
     $("wSubmit").textContent = isLast() ? c.results : c.next;
     side(!ok); $("wSubmit").focus();
   }
@@ -1671,19 +1701,14 @@ const Word = (() => {
   function finish() {
     const c = S.c, out = S.miss >= LIVES, missed = S.log.filter(r => !r.ok).map(r => r.w), total = S.log.length;
     $("wPlay").hidden = true; const f = $("wFinish"); f.hidden = false;
-    const showRecord = S.record && store.get(S.game + "-best", 0) >= 3;
-    f.innerHTML = `${showRecord ? `<span class="label lime">Новый рекорд: ${plural(store.get(S.game + "-best", 0), "слово", "слова", "слов")} подряд</span>` : ""}
-      <div class="score"><b>${S.ok}</b><span>из ${total}</span></div>
-      <h2>${out ? "Три ошибки — раунд окончен" : S.ok === total ? "Без единой ошибки" : "Раунд пройден"}</h2>
-      <p>${missed.length ? "Повторите слова с ошибками — так они запомнятся быстрее." : "Все слова записаны верно. Попробуйте следующий уровень."}</p>
+    f.innerHTML = `<h2>${c.results}</h2><div class="score"><b>${S.ok}</b><span>/ ${total}</span></div>
       <ul class="wordlist">${S.log.map(r => `<li class="${r.ok ? "" : "x"}">${esc(r.w)}</li>`).join("")}</ul>
       <div class="row">
-        ${missed.length ? `<button class="btn" type="button" id="wReview">Повторить ошибки</button>` : ""}
-        <button class="btn ${missed.length ? "ghost" : ""}" type="button" id="wAgain">Сыграть снова</button>
+        ${missed.length ? `<button class="btn" type="button" id="wReview">${c.review}</button>` : ""}
+        <button class="btn ghost" type="button" id="wAgain">${c.restart}</button>
       </div>`;
-    fx(out ? "bell" : "fanfare", out ? 3 : undefined);
-    voice([c.phrase(out ? "out" : "done")]);
-    const words = c.rounds[S.round].words.filter(x => missed.includes(x[0]));
+    fx(out ? "bell" : "fanfare");
+    const words = c.rounds[S.round].words.filter(w => missed.includes(w));
     const rv = $("wReview");
     if (rv) rv.onclick = () => start(S.round, words);
     $("wAgain").onclick = () => start(S.round);
@@ -1694,11 +1719,11 @@ const Word = (() => {
   $("wHear").onclick = hear;
   // word list: read and listen to the whole level before testing yourself
   function openList() {
-    const c = S.c, r = c.rounds[S.round], meaning = x => S.game === "bee" ? x[3] : x[1];
-    $("wListTitle").textContent = "Список слов · " + c.roundLabel(S.round);
-    $("wListSub").textContent = `${r.words.length} ${plural(r.words.length, "слово", "слова", "слов").split(" ")[1]}. Прочитайте и прослушайте, потом проверьте себя.`;
-    $("wListItems").innerHTML = r.words.map(x => `<li><button type="button" class="wplay" data-w="${esc(x[0])}" aria-label="Послушать «${esc(x[0])}»"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button><div><b>${esc(x[0])}</b><span>${esc(meaning(x))}</span></div></li>`).join("");
-    Sound.preload(c.sprites);
+    const c = S.c, r = c.rounds[S.round];
+    $("wList").lang = c.lang;
+    $("wListTitle").textContent = c.list + " · " + c.level + " " + (S.round + 1);
+    $("wListItems").innerHTML = r.words.map(w => `<li><button type="button" class="wplay" data-w="${esc(w)}" aria-label="${c.listen} · ${esc(w)}">▶</button><b>${esc(w)}</b></li>`).join("");
+    Sound.preload([c.sprite]);
     const d = $("wList"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
   function closeList() { const d = $("wList"); Sound.stop(); if (d.close) d.close(); else d.removeAttribute("open"); }
@@ -1707,7 +1732,7 @@ const Word = (() => {
   $("wListGo").onclick = () => { closeList(); start(S.round); $("wHear").focus(); };
   $("wList").addEventListener("click", e => {
     const b = (e.target instanceof Element ? e.target : document.body).closest(".wplay");
-    if (b) { Sound.unlock(); Sound.say([S.c.key("w", b.dataset.w)]); return; }
+    if (b) { Sound.unlock(); Sound.say([key(b.dataset.w)]); return; }
     if (e.target === $("wList")) closeList();   // click on the backdrop
   });
   function hotkey(e) {
@@ -1715,7 +1740,6 @@ const Word = (() => {
     if ((e.target instanceof Element ? e.target : document.body).closest("input, textarea, select, summary, button, a, [role=tab]")) return false;
     e.preventDefault(); hear(); return true;
   }
-  $("wAsks").onclick = e => { const b = (e.target instanceof Element ? e.target : document.body).closest(".ask"); if (b) ask(b.dataset.t, b); };
   $("wKeys").onclick = e => {
     const b = (e.target instanceof Element ? e.target : document.body).closest("button"); if (!b || S.answered) return;
     const inp = $("wInput"); inp.setRangeText(b.dataset.k, inp.selectionStart, inp.selectionEnd, "end"); inp.focus(); typed(inp);

@@ -14,7 +14,7 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Слово и счёт — упражнения для памяти и внимания: Spelling Bee на русском и кыргызском и ментальная арифметика.">
+<meta name="description" content="Слово и счёт — упражнения для памяти и внимания: Spelling Bee на английском, Так табыш на кыргызском и ментальная арифметика.">
 <meta name="theme-color" content="#F2F2F2">
 </head>
 <body>

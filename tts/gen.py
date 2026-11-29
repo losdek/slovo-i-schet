@@ -1,9 +1,4 @@
-"""Pre-record every phrase the site speaks, on the local GPU.
-
-Russian: Silero TTS (v5_ru, falls back to v4_ru).  Kyrgyz: Meta MMS-TTS with OpenVoice V2 tone conversion.
-Output: audio/<sprite>.mp3 + audio/manifest.js  (window.AUDIO = {key: [sprite, start, dur]}).
-Run:  tts/.venv/bin/python tts/gen.py   (from the project root)
-"""
+"""Generate English (Eugene) and Kyrgyz (Aidar) word recordings for the spelling games."""
 import json, os, subprocess, sys, wave
 from pathlib import Path
 
@@ -23,53 +18,11 @@ VOICE_ASSETS = Path(os.environ.get("TTS_VOICE_ASSETS", Path.home() / ".local/sha
 
 data = json.loads((ROOT / "data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
 
-# ---------- Russian numbers 0..99 in words ----------
-ONES = "ноль один два три четыре пять шесть семь восемь девять".split()
-TEENS = "десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split()
-TENS = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"]
-def ru_num(n):
-    if n < 10: return ONES[n]
-    if n < 20: return TEENS[n - 10]
-    t, o = divmod(n, 10)
-    return TENS[t] + ("" if o == 0 else " " + ONES[o])
-
-# ---------- what to say: (sprite, key, lang, text) ----------
-items = []
-P = data["phrases"]
-for r in data["bee"]["rounds"]:
-    for w, pos, origin, d, s in r["words"]:
-        items += [("ru_bee", f"bee:w:{w}", "ru", w + "."),
-                  ("ru_bee", f"bee:d:{w}", "ru", d),
-                  ("ru_bee", f"bee:s:{w}", "ru", s),
-                  ("ru_bee", f"bee:p:{w}", "ru", data["pos"][pos]),
-                  ("ru_bee", f"bee:o:{w}", "ru", origin)]
-for k, t in P["ru"].items():
-    items.append(("ru_bee", f"ru:p:{k}", "ru", t))
-for ch, name in data["ruLetters"].items():
-    items.append(("ru_abc", f"ru:l:{ch}", "ru", name + "."))
-for n in range(0, 100):
-    items.append(("ru_abc", f"ru:n:{n}", "ru", ru_num(n) + "."))
-for r in data["tabysh"]["rounds"]:
-    for w, tr, s in r["words"]:
-        items += [("ky_main", f"tab:w:{w}", "ky", w),
-                  ("ky_main", f"tab:s:{w}", "ky", s),
-                  ("ru_tr", f"tab:t:{w}", "ru", tr + ".")]
-for k, t in P["ky"].items():
-    items.append(("ky_main", f"ky:p:{k}", "ky", t))
-for ch, name in data["kyLetters"].items():
-    items.append(("ky_main", f"ky:l:{ch}", "ky", name))
-
-# ---------- engines ----------
-def load_silero():
-    for sp in ("v5_ru", "v4_ru"):
-        try:
-            m, _ = torch.hub.load("snakers4/silero-models", "silero_tts", language="ru", speaker=sp, trust_repo=True)
-            m.to(torch.device(DEV))
-            print("Silero model:", sp, "on", DEV, "speakers:", getattr(m, "speakers", "?"))
-            return m
-        except Exception as e:
-            print("Silero", sp, "failed:", e)
-    sys.exit("No Silero model could be loaded")
+def local_model(filename):
+    path = VOICE_ASSETS / filename
+    model = torch.package.PackageImporter(str(path)).load_pickle("tts_models", "model")
+    model.to(torch.device(DEV))
+    return model
 
 def load_mms():
     from transformers import VitsModel, AutoTokenizer
@@ -88,12 +41,13 @@ def norm(x):
     p = np.max(np.abs(x)) or 1.0
     return (x / p * 0.89).astype(np.float32)
 
-silero = load_silero()
+ru = local_model("v5_6_ru.pt")
+en = local_model("v3_en.pt")
 mms_tok, mms = load_mms()
 
-def say_ru(text):
-    a = silero.apply_tts(text=text, speaker=RU_SPEAKER, sample_rate=48000, put_accent=True, put_yo=True)
-    return AF.resample(a.detach().float().cpu(), 48000, SR).numpy()
+def say_en_base(text):
+    audio = en.apply_tts(text=text, speaker="en_0", sample_rate=SR)
+    return audio.detach().float().cpu().numpy()
 
 def say_ky_base(text):
     torch.manual_seed(7)
@@ -108,17 +62,30 @@ voice = VoiceTransfer(VOICE_ASSETS, DEV)
 kyrgyz_reference = "Кыргыз тилиндеги сөздү кунт коюп уккула. Кааласаңар, аны кайталап айтып берем."
 russian_reference = "Следующее слово — достопримечательность. Вы можете попросить повторить слово."
 source_voice = voice.embedding(say_ky_base(kyrgyz_reference), SR)
-target_voice = voice.embedding(say_ru(russian_reference), SR)
+def speaker_embedding(speaker):
+    audio = ru.apply_tts(text=russian_reference, speaker=speaker, sample_rate=48000)
+    return voice.embedding(audio.detach(), 48000)
 
-def say_ky(text):
-    return voice.convert(say_ky_base(text), SR, source_voice, target_voice)
+en_source = voice.embedding(say_en_base("Listen to the word, then write it down."), SR)
+en_target = speaker_embedding("eugene")
+ky_target = speaker_embedding(RU_SPEAKER)
+
+def say_word(word, lang):
+    if lang == "bee":
+        return voice.convert(say_en_base(word + "."), SR, en_source, en_target)
+    return voice.convert(say_ky_base(word), SR, source_voice, ky_target)
+
+items = [(sprite, f"{lang}:w:{word}", lang, word)
+         for lang, sprite in (("bee", "en_bee"), ("tab", "ky_main"))
+         for level in data["bee" if lang == "bee" else "tabysh"]["rounds"]
+         for word in level["words"]]
 
 # ---------- synthesize + pack sprites ----------
 OUT.mkdir(exist_ok=True)
 sprites, manifest, failed = {}, {}, []
 for sprite, key, lang, text in items:
     try:
-        x = norm(trim(say_ru(text) if lang == "ru" else say_ky(text)))
+        x = norm(trim(say_word(text, lang)))
     except Exception as e:
         failed.append((key, text, str(e))); continue
     buf = sprites.setdefault(sprite, [])
