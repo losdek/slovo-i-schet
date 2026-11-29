@@ -1678,9 +1678,40 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
   html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: auto; height: min(100%, 11rem); min-height: 8rem; aspect-ratio: 1; padding: 1.2rem; }
   html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) { grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
-  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) > svg { width: 100%; height: 100%; max-height: none; min-height: 0; padding: 0; transform: scale(1.3); transform-origin: 50% 55%; }
+  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) > svg { width: 100%; height: 100%; max-height: none; min-height: 0; padding: .6rem; transform: none; }
   html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) .launch-info { position: relative; padding: 0 .9rem 1.1rem; }
 }
+
+/* ===== main: wider Так табыш, more room under the header ===== */
+@media (min-width: 701px) { html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); } }
+html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
+/* ===== Таблица лидеров ===== */
+.lb { display: grid; gap: 1rem; }
+.lb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.lb-head h2 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.lb-where { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--muted); }
+.lb-where select, .acc-field select { min-height: 2.8rem; padding: 0 2.4rem 0 1rem; border: 0; border-radius: .9rem; background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center / 1rem; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font: 600 max(16px, .98rem) var(--font); -webkit-appearance: none; appearance: none; cursor: pointer; }
+.acc-field select { background-color: var(--field); }
+.lb-games { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lb-games button { min-height: 2.6rem; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-weight: 600; }
+.lb-games button[aria-pressed="true"] { background: var(--accent); box-shadow: none; color: #FFFFFF; }
+.lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; transition: opacity .2s ease; }
+.lb-list.busy { opacity: .5; }
+.lb-list li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; min-height: 3.1rem; padding: .4rem 1rem; border-radius: 1rem; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+.lb-list .pos { font-size: 1.15rem; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-list .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.lb-list .who em { font-style: normal; font-weight: 600; font-size: .8rem; color: var(--accent-ink); margin-left: .3rem; }
+.lb-list b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.lb-list li.me { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.lb-list li.gap { display: block; min-height: 0; padding: 0; background: none; box-shadow: none; text-align: center; color: var(--muted); letter-spacing: .3em; }
+.lb-list .lb-empty { display: block; background: none; box-shadow: none; color: var(--muted); padding: .5rem 0; }
+.lb-note { margin: 0; color: var(--muted); }
+.lb-local summary { cursor: pointer; color: var(--muted); font-weight: 600; padding: .3rem 0; }
+.lb-local .rec-list { margin-top: .5rem; }
+/* appears smoothly when it scrolls into view */
+.lb.lb-wait { opacity: 0; transform: translateY(2.5rem) scale(.98); }
+.lb.lb-in { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .lb.lb-wait { opacity: 1; transform: none; } }
 </style>
 
 <header class="top">
@@ -1876,11 +1907,17 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
         <a href="#memory" data-preset="memory:divOnly"><span class="cg-circle op">÷</span>Только деление</a>
       </div>
 </details>
-<section class="launch-records" data-records><h2>Ваши рекорды</h2>          <ul class="rec-list">
-            <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
-            <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
-            <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
-          </ul></section>
+<section class="launch-records lb" id="lb" data-records aria-labelledby="lbT">
+  <div class="lb-head"><h2 id="lbT">Таблица лидеров</h2><label class="lb-where"><span>Где</span><select id="lbWhere"><option value="world">Весь мир</option><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label></div>
+  <div class="lb-games" role="group" aria-label="Игра"><button type="button" data-lb="bee" aria-pressed="true">Spelling Bee</button><button type="button" data-lb="tabysh" aria-pressed="false">Так табыш</button><button type="button" data-lb="memory" aria-pressed="false">Memory mee</button></div>
+  <ol class="lb-list" id="lbList"><li class="lb-empty">Загружаем таблицу…</li></ol>
+  <p class="lb-note" id="lbNote" hidden></p>
+  <details class="lb-local"><summary>Ваши лучшие серии на этом устройстве</summary><ul class="rec-list">
+    <li><span>Spelling Bee</span><span><span class="v" data-rec="bee"></span> <span class="u" data-rec-u="bee">ещё не играли</span></span></li>
+    <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
+    <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
+  </ul></details>
+</section>
 
 
 <section class="m-more lk-main" aria-labelledby="mHowT">
@@ -1992,6 +2029,7 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
       <form id="accForm" class="acc-form" autocomplete="on" novalidate>
         <div class="acc-mode" role="group" aria-label="Вход или регистрация"><button type="button" data-mode="in" aria-pressed="true">Вход</button><button type="button" data-mode="up" aria-pressed="false">Регистрация</button></div>
         <label class="acc-field" id="accNameRow" hidden><span>Имя в таблице рекордов</span><input id="accName" name="name" maxlength="24" autocomplete="nickname" placeholder="Например, Айбек"></label>
+        <label class="acc-field" id="accRegionRow" hidden><span>Откуда вы — для таблицы лидеров</span><select id="accRegion"><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label>
         <label class="acc-field"><span>Email</span><input id="accEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
         <label class="acc-field"><span>Пароль</span><input id="accPass" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Не меньше 6 символов" required></label>
         <p class="acc-msg" id="accMsg" role="status" hidden></p>
@@ -2002,6 +2040,7 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
         <p class="acc-hello">Вы вошли как <b id="accUserName"></b><span id="accUserMail"></span></p>
         <p class="acc-msg" id="accVerify" hidden>Подтвердите email: мы отправили письмо со ссылкой. <button class="linkbtn" type="button" id="accResend">Отправить ещё раз</button></p>
         <p class="acc-note">Ваши лучшие серии: Spelling Bee — <b data-rec="bee" data-empty="0">0</b>, Так табыш — <b data-rec="tabysh" data-empty="0">0</b>, Memory mee — <b data-rec="memory" data-empty="0">0</b>.</p>
+        <label class="acc-field"><span>Ваш регион в таблице</span><select id="accRegion2"><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label>
         <button class="btn ghost" type="button" id="accOut">Выйти</button>
       </div>
     </section>
@@ -2345,14 +2384,15 @@ document.addEventListener("click", e => {
 
 // main look: the floating header hides while scrolling down and comes back when scrolling up
 (function hideHeader() {
-  const top = document.querySelector("header.top"); let last = scrollY, ticking = false;
+  const top = document.querySelector("header.top"); let last = scrollY, acc = 0, ticking = false;
   addEventListener("scroll", () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
-      const y = scrollY, open = document.querySelector(".cfg-pop:not([hidden])");
-      top.classList.toggle("top-hidden", !open && y > 90 && y > last + 2);
-      if (y < last - 2 || y < 90) top.classList.remove("top-hidden");
-      last = y; ticking = false;
+      const y = scrollY, d = y - last; last = y; ticking = false;
+      if (document.querySelector(".cfg-pop:not([hidden])") || y < 80) { acc = 0; top.classList.remove("top-hidden"); return; }
+      acc = (d > 0) === (acc > 0) ? acc + d : d;            // count only movement in one direction
+      if (acc > 24) top.classList.add("top-hidden");
+      else if (acc < -12) top.classList.remove("top-hidden");
     });
   }, { passive: true });
 })();
@@ -2379,19 +2419,19 @@ const Online = (() => {
     const a = app.initializeApp(FB_CONFIG);
     fb = { auth: auth.getAuth(a), db: fs.getFirestore(a), A: auth, F: fs };
     fb.auth.languageCode = "ru";
-    auth.onAuthStateChanged(fb.auth, u => { user = u; render(); if (u) { (store._set || store.set)("acc-seen", true); sync(); } });
+    auth.onAuthStateChanged(fb.auth, u => { user = u; render(); if (u) { (store._set || store.set)("acc-seen", true); sync().then(() => window.Board && Board.refresh()); } else if (window.Board) Board.refresh(); });
     return fb;
   }
   function render() {
     $("actAccLabel").textContent = user ? (user.displayName || "Аккаунт").split(" ")[0].slice(0, 12) : "Войти";
     $("accForm").hidden = !!user; $("accUser").hidden = !user;
-    if (user) { $("accUserName").textContent = user.displayName || "без имени"; $("accUserMail").textContent = " · " + user.email; $("accVerify").hidden = user.emailVerified; }
+    if (user) { $("accRegion2").value = store.get("region", "bishkek"); $("accUserName").textContent = user.displayName || "без имени"; $("accUserMail").textContent = " · " + user.email; $("accVerify").hidden = user.emailVerified; }
     renderRecords();
   }
   function setMode(m) {
     mode = m; msg("");
     document.querySelectorAll(".acc-mode [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
-    $("accNameRow").hidden = m !== "up"; $("accSubmit").textContent = m === "up" ? "Зарегистрироваться" : "Войти";
+    $("accNameRow").hidden = m !== "up"; $("accRegionRow").hidden = m !== "up"; $("accSubmit").textContent = m === "up" ? "Зарегистрироваться" : "Войти";
     $("accPass").autocomplete = m === "up" ? "new-password" : "current-password"; $("accForgot").hidden = m === "up";
   }
   // the cloud row always keeps the best of what is here and what is there
@@ -2400,7 +2440,8 @@ const Online = (() => {
     const { F, db } = fb, ref = F.doc(db, "scores", user.uid);
     try {
       const snap = await F.getDoc(ref), cloud = snap.exists() ? snap.data() : {};
-      const row = { name: (user.displayName || "Игрок").slice(0, 24), updated: F.serverTimestamp() };
+      const row = { name: (user.displayName || "Игрок").slice(0, 24), region: (cloud.region || store.get("region", "bishkek")).slice(0, 20), updated: F.serverTimestamp() };
+      store._set ? store._set("region", row.region) : store.set("region", row.region);
       for (const [k, g] of Object.entries(KEYS)) {
         const best = Math.max(store.get(k, 0) | 0, cloud[g] | 0);
         if (best > 0) row[g] = Math.min(best, 1000);
@@ -2451,6 +2492,7 @@ const Online = (() => {
         if (mode === "up") {
           const cred = await A.createUserWithEmailAndPassword(auth, email, pass);
           await A.updateProfile(cred.user, { displayName: name.slice(0, 24) });
+          store.set("region", $("accRegion").value);
           await A.sendEmailVerification(cred.user);
           user = cred.user; render(); sync();
         } else await A.signInWithEmailAndPassword(auth, email, pass);
@@ -2466,15 +2508,77 @@ const Online = (() => {
     };
     $("accResend").onclick = async () => { try { await fb.A.sendEmailVerification(user); $("accVerify").textContent = "Письмо отправлено ещё раз."; } catch (err) { $("accVerify").textContent = say(err); } };
     $("accOut").onclick = async () => { try { await fb.A.signOut(fb.auth); } catch (e) {} };
+    $("accRegion2").onchange = async e => {
+      store.set("region", e.target.value);
+      if (user) { try { await fb.F.setDoc(fb.F.doc(fb.db, "scores", user.uid), { region: e.target.value, updated: fb.F.serverTimestamp() }, { merge: true }); } catch (err) {} }
+      if (window.Board) Board.refresh();
+    };
     // a new personal best goes to the cloud as soon as it happens
     const set0 = store._set = store.set;
     store.set = (k, v) => { set0(k, v); if (KEYS[k] && user) sync(); };
     if (store.get("acc-seen", false)) load().catch(() => {});  // returning players: restore the session quietly
     setMode("in");
   }
-  return { init, open };
+  // the table: top 10 for a game, in the whole world or one region, plus your own place in it
+  async function board(g, where) {
+    const { F, db } = await load();
+    const col = F.collection(db, "scores"), base = where === "world" ? [] : [F.where("region", "==", where)];
+    const top = (await F.getDocs(F.query(col, ...base, F.orderBy(g, "desc"), F.limit(10)))).docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r[g] > 0);
+    let me = null;
+    if (user) {
+      const mine = await F.getDoc(F.doc(db, "scores", user.uid)), score = mine.exists() ? (mine.data()[g] | 0) : 0;
+      const inRegion = where === "world" || (mine.exists() && mine.data().region === where);
+      if (score > 0 && inRegion) {
+        const above = await F.getCountFromServer(F.query(col, ...base, F.where(g, ">", score)));
+        me = { rank: above.data().count + 1, score, name: user.displayName || "Вы", id: user.uid };
+      }
+    }
+    return { top, me, signedIn: !!user };
+  }
+  return { init, open, board, ready: () => !!(FB_CONFIG && ONLINE_READY) };
 })();
 Online.init();
+
+// Таблица лидеров on the home page: shows up smoothly when you scroll to it; choose the game and where
+const Board = window.Board = (() => {
+  const sec = $("lb"); if (!sec) return { refresh() {} };
+  let game = "bee", loaded = false;
+  const medal = i => ["🥇", "🥈", "🥉"][i] || String(i + 1);
+  const row = (r, i, me) => `<li class="${me ? "me" : ""}"><span class="pos">${medal(i)}</span><span class="who">${esc(r.name || "Игрок")}${me ? " <em>это вы</em>" : ""}</span><b>${r.score ?? r[game]}</b></li>`;
+  async function refresh() {
+    if (!loaded) return;
+    const list = $("lbList"), note = $("lbNote");
+    if (!Online.ready()) { list.innerHTML = '<li class="lb-empty">Онлайн-таблица работает на сайте losdek.github.io.</li>'; return; }
+    list.classList.add("busy");
+    try {
+      const { top, me, signedIn } = await Online.board(game, $("lbWhere").value);
+      const meIn = me && top.some(r => r.id === me.id);
+      let html = top.map((r, i) => row(r, i, me && r.id === me.id)).join("");
+      if (me && !meIn) html += `<li class="gap" aria-hidden="true">···</li>` + `<li class="me"><span class="pos">${me.rank}</span><span class="who">${esc(me.name)} <em>это вы</em></span><b>${me.score}</b></li>`;
+      list.innerHTML = html || '<li class="lb-empty">Здесь пока никого. Войдите и сыграйте — вы будете первым.</li>';
+      note.hidden = signedIn && !!me; note.innerHTML = signedIn ? "Сыграйте в эту игру, чтобы попасть в таблицу." : 'Войдите, чтобы ваш рекорд был в таблице. <button type="button" class="linkbtn" id="lbLogin">Войти</button>';
+      const lb = $("lbLogin"); if (lb) lb.onclick = () => Online.open("me");
+    } catch (e) { list.innerHTML = '<li class="lb-empty">Таблица не загрузилась. Проверьте интернет.</li>'; }
+    list.classList.remove("busy");
+  }
+  sec.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { game = b.dataset.lb; sec.querySelectorAll("[data-lb]").forEach(x => x.setAttribute("aria-pressed", x === b)); refresh(); });
+  $("lbWhere").value = store.get("lb-where", "world");
+  $("lbWhere").onchange = e => { store.set("lb-where", e.target.value); refresh(); };
+  // load and reveal only when it comes into view
+  const show = () => { if (loaded) return; loaded = true; sec.classList.add("lb-in"); refresh(); };
+  if ("IntersectionObserver" in window) { sec.classList.add("lb-wait"); new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.15 }).observe(sec); }
+  else show();
+  return { refresh };
+})();
+// main look: the first screen is the hero and the cards; the table starts just below the fold
+(function firstScreen() {
+  const grid = document.querySelector(".launch-grid"), sec = $("lb"); if (!grid || !sec) return;
+  const fit = () => {
+    const main = !document.documentElement.dataset.look && innerWidth > 700;
+    sec.style.marginTop = main ? Math.max(64, innerHeight - grid.getBoundingClientRect().bottom - scrollY + 40) + "px" : "";
+  };
+  addEventListener("resize", fit); if ("ResizeObserver" in window) new ResizeObserver(fit).observe(grid); fit();
+})();
 
 // «Аква»: pressing a glass control squashes it; letting go makes it wobble back like jelly
 (function jelly() {
