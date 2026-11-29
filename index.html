@@ -1822,7 +1822,7 @@ const Sound = (() => {
     return new Promise((res, rej) => {
       if (window.AUDIO_DATA && window.AUDIO_DATA[name]) return res();
       const s = document.createElement("script");
-      s.src = "audio/" + name + ".js"; s.onload = res; s.onerror = rej;
+      s.src = "audio/" + name + ".js" + (window.AUDIO_VER ? "?v=" + window.AUDIO_VER : ""); s.onload = res; s.onerror = rej;
       document.head.appendChild(s);
     });
   }

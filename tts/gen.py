@@ -10,7 +10,8 @@ import torchaudio.functional as AF
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(os.environ.get("TTS_OUTPUT_DIR", ROOT / "audio")).resolve()
 SR = 24000
-GAP = 0.25  # seconds of silence between clips in a sprite
+GAP = 0.4   # seconds of silence between clips in a sprite
+PAD = 0.12  # each clip window starts/ends this much inside the silence, so MP3 decoder delay never clips a word
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 VOICE_ASSETS = Path(os.environ.get("TTS_VOICE_ASSETS", Path.home() / ".local/share/spelling-bee-voices"))
 
@@ -44,8 +45,7 @@ mms_tok, mms = load_mms()
 # Clarity first: each language keeps its own native voice (no voice conversion, which smeared the sounds),
 # words are spoken a little slower, Kyrgyz with less sampling noise so every letter is articulated.
 EN_SPEAKER = os.environ.get("EN_SPEAKER", "en_0")
-mms.speaking_rate = mms.config.speaking_rate = float(os.environ.get("KY_RATE", "0.75"))   # < 1 is slower
-mms.noise_scale = 0.45; mms.config.noise_scale = 0.45
+mms.speaking_rate = mms.config.speaking_rate = float(os.environ.get("KY_RATE", "0.85"))   # < 1 is slower; model default noise
 
 def say_en(word):
     ssml = f'<speak><prosody rate="slow">{word}.</prosody></speak>'
@@ -78,8 +78,9 @@ for sprite, key, lang, text in items:
     except Exception as e:
         failed.append((key, text, str(e))); continue
     buf = sprites.setdefault(sprite, [])
+    if not buf: buf.append(np.zeros(int(GAP * SR), np.float32))   # lead-in silence before the first clip too
     start = sum(len(c) for c in buf) / SR
-    manifest[key] = [sprite, round(start, 3), round(len(x) / SR, 3)]
+    manifest[key] = [sprite, round(start - PAD, 3), round(len(x) / SR + 2 * PAD, 3)]
     buf += [x, np.zeros(int(GAP * SR), np.float32)]
 
 if failed:
@@ -97,7 +98,9 @@ for name, chunks in sprites.items():
     wav.unlink()
     print(f"{name}.mp3  {len(pcm)/SR:.0f} s")
 
-(OUT / "manifest.js").write_text("window.AUDIO = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
+import hashlib
+ver = hashlib.sha1(json.dumps(manifest, sort_keys=True).encode()).hexdigest()[:10]
+(OUT / "manifest.js").write_text(f'window.AUDIO_VER = "{ver}";\nwindow.AUDIO = ' + json.dumps(manifest, ensure_ascii=False) + ";\n")
 print(f"{len(manifest)} clips, {len(failed)} failed")
 
 # wrap sprites as <script>-loadable files for the page
