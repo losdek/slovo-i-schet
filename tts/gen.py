@@ -1,4 +1,4 @@
-"""Generate English (Eugene) and Kyrgyz (Aidar) word recordings for the spelling games."""
+"""Generate clear English (Silero v3_en) and Kyrgyz (Meta MMS) word recordings for the spelling games."""
 import json, os, subprocess, sys, wave
 from pathlib import Path
 
@@ -6,14 +6,12 @@ import numpy as np
 import torch
 import torchaudio.functional as AF
 
-from voice_transfer import VoiceTransfer
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(os.environ.get("TTS_OUTPUT_DIR", ROOT / "audio")).resolve()
 SR = 24000
 GAP = 0.25  # seconds of silence between clips in a sprite
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
-RU_SPEAKER = os.environ.get("RU_SPEAKER", "aidar")
 VOICE_ASSETS = Path(os.environ.get("TTS_VOICE_ASSETS", Path.home() / ".local/share/spelling-bee-voices"))
 
 data = json.loads((ROOT / "data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
@@ -41,15 +39,20 @@ def norm(x):
     p = np.max(np.abs(x)) or 1.0
     return (x / p * 0.89).astype(np.float32)
 
-ru = local_model("v5_6_ru.pt")
 en = local_model("v3_en.pt")
 mms_tok, mms = load_mms()
+# Clarity first: each language keeps its own native voice (no voice conversion, which smeared the sounds),
+# words are spoken a little slower, Kyrgyz with less sampling noise so every letter is articulated.
+EN_SPEAKER = os.environ.get("EN_SPEAKER", "en_0")
+mms.speaking_rate = mms.config.speaking_rate = float(os.environ.get("KY_RATE", "0.75"))   # < 1 is slower
+mms.noise_scale = 0.45; mms.config.noise_scale = 0.45
 
-def say_en_base(text):
-    audio = en.apply_tts(text=text, speaker="en_0", sample_rate=SR)
-    return audio.detach().float().cpu().numpy()
+def say_en(word):
+    ssml = f'<speak><prosody rate="slow">{word}.</prosody></speak>'
+    audio = en.apply_tts(ssml_text=ssml, speaker=EN_SPEAKER, sample_rate=48000)
+    return AF.resample(audio.detach().float().cpu(), 48000, SR).numpy()
 
-def say_ky_base(text):
+def say_ky(text):
     torch.manual_seed(7)
     inp = mms_tok(text, return_tensors="pt").to(DEV)
     if inp["input_ids"].shape[-1] == 0:
@@ -58,22 +61,8 @@ def say_ky_base(text):
         w = mms(**inp).waveform[0].float().cpu()
     return AF.resample(w, mms.config.sampling_rate, SR).numpy()
 
-voice = VoiceTransfer(VOICE_ASSETS, DEV)
-kyrgyz_reference = "Кыргыз тилиндеги сөздү кунт коюп уккула. Кааласаңар, аны кайталап айтып берем."
-russian_reference = "Следующее слово — достопримечательность. Вы можете попросить повторить слово."
-source_voice = voice.embedding(say_ky_base(kyrgyz_reference), SR)
-def speaker_embedding(speaker):
-    audio = ru.apply_tts(text=russian_reference, speaker=speaker, sample_rate=48000)
-    return voice.embedding(audio.detach(), 48000)
-
-en_source = voice.embedding(say_en_base("Listen to the word, then write it down."), SR)
-en_target = speaker_embedding("eugene")
-ky_target = speaker_embedding(RU_SPEAKER)
-
 def say_word(word, lang):
-    if lang == "bee":
-        return voice.convert(say_en_base(word + "."), SR, en_source, en_target)
-    return voice.convert(say_ky_base(word), SR, source_voice, ky_target)
+    return say_en(word) if lang == "bee" else say_ky(word)
 
 items = [(sprite, f"{lang}:w:{word}", lang, word)
          for lang, sprite in (("bee", "en_bee"), ("tab", "ky_main"))
@@ -104,7 +93,7 @@ for name, chunks in sprites.items():
     with wave.open(str(wav), "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", str(SR),
-                    "-c:a", "libmp3lame", "-b:a", "48k", str(OUT / f"{name}.mp3")], check=True)
+                    "-c:a", "libmp3lame", "-b:a", "80k", str(OUT / f"{name}.mp3")], check=True)
     wav.unlink()
     print(f"{name}.mp3  {len(pcm)/SR:.0f} s")
 

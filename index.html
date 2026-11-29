@@ -3,12 +3,6 @@
 <script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
-@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -950,13 +944,13 @@ html[data-look="pro"] #wStage, html[data-look="pro"] #mStage .flash { background
 /* ================= MAIN LOOK in the «за минуту» style =================
    White page, thin #E3E8F0 hairlines, 8–14px corners, Unbounded headings + Onest text, blue gradient buttons,
    a word set in a gradient box, drawings on grid paper. Scoped to the main look only. */
-:root { --display: "Unbounded", "Onest", "Golos Text", sans-serif; --grad: linear-gradient(135deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%); --paper: #F7F9FC; --grid: #E1E7F0; }
+:root { --display: "Golos Text", "Segoe UI", system-ui, sans-serif; --grad: linear-gradient(135deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%); --paper: #F7F9FC; --grid: #E1E7F0; }
 html:not([data-look]) {
   --page: #FFFFFF; --sheet: #FFFFFF; --field: #F5F7FB; --field-2: #EDF1F8;
   --ink: #0B1220; --muted: #52637A; --line: #E3E8F0; --line-2: #CBD5E1;
   --accent: #2563EB; --accent-hover: #1D4ED8; --accent-ink: #1D4ED8; --accent-soft: #EFF6FF;
   --chip: #EFF6FF; --chip-hover: #DBEAFE; --chip-ink: #1D4ED8;
-  --font: "Onest", "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --font: "Golos Text", "Segoe UI", system-ui, sans-serif;
   --r-sheet: .85rem; --r: .55rem;
 }
 html:not([data-look]) body { background: #FFFFFF; }
@@ -1062,6 +1056,52 @@ html:not([data-look]) .launch-records { border: 0; border-radius: 1.6rem; backgr
   html:not([data-look]) .launch-info { padding: 0; }
   html:not([data-look]) .launch-info small { font-size: .74rem; }
 }
+
+/* main look: its own identity — no copied signature details (gradient word box, wordmark dot, caps caption, grid paper) */
+html:not([data-look]) .launcher h1 .hl { display: inline; padding: 0; border-radius: 0; background: none; color: inherit; line-height: inherit; }
+html:not([data-look]) .logo-text::after { content: none; }
+html:not([data-look]) .m-eyebrow { font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+html:not([data-look]) :is(h1, h2, h3, .launch-info strong) { font-weight: 700; letter-spacing: -0.03em; }
+html:not([data-look]) .launcher h1 { font-weight: 750; letter-spacing: -0.045em; }
+html:not([data-look]) .logo-text { font-size: 1.12rem; letter-spacing: -0.02em; }
+html:not([data-look]) :is(.flash, #wStage, .game-art) { background-image: none; background-color: var(--field); }
+html:not([data-look]) .flash .n:is(.num, .res) { font-weight: 800; }
+html:not([data-look]) .launch-game > svg { background: radial-gradient(70% 80% at 50% 45%, #FFFFFF 0%, #F2F5F9 100%); }
+
+/* ===== touch first: phones and tablets get big targets, press feedback and no double-tap zoom ===== */
+@media (pointer: coarse) {
+  :is(button, a, select, input, summary, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  :is(.btn, .seg button, .msel select, .hintbox .ask, #wListBtn) { min-height: 3rem; }
+  .keys button, .answer-row .keys button { min-width: 3.4rem; min-height: 3.4rem; }
+  :is(.icon-btn, .fs-btn) { min-width: 2.9rem; min-height: 2.9rem; }
+  .icon-back { min-height: 2.9rem; }
+  .msel select { font-size: max(16px, 1.02rem); }
+  #mInput { font-size: max(16px, 1.35rem); }
+  :is(.btn, .seg button, .keys button, .hintbox .ask, .icon-btn, .icon-back, .launch-game, .cg-rounds a, #wHear):active:not(:disabled) { transform: scale(.96); transition: transform .08s ease; }
+  .linkbtn { min-height: 3rem; padding-inline: .75rem; }
+}
+/* ===== desktop with a mouse: calm — no decorative motion, hover only changes colour ===== */
+@media (hover: hover) and (pointer: fine) {
+  .view.enter, .launcher > *, .home-cg :is(.cg-banner, .cg-pills, .cg-card), .home-main * { animation: none !important; }
+  .launch-game:hover, .launch-game:hover > svg, .cg-card:hover .cg-art .ill, .cg-rounds a:hover .cg-circle { transform: none !important; }
+  html:not([data-look]) .btn:hover { filter: none; box-shadow: none; background: var(--accent-hover); }
+}
+/* ===== phones: the whole game fits on one screen; no duplicate menu above «← Игры» ===== */
+@media (max-width: 700px) {
+  body:not([data-game=""]) .top nav { display: none; }
+  #vMemory .panel-head .game-art, #mDesc { display: none; }
+  #vMemory .panel-head h1 { font-size: 1.35rem; }
+  .mselects { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; margin-top: .75rem; }
+  .msel { flex: none; }
+  .msel select { padding-left: .8rem; padding-right: 2.2rem; }
+  #mStage .flash { min-height: min(30svh, 15rem); margin-top: .9rem; }
+  #mForm.mrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; margin-top: .9rem; }
+  #mForm :is(#mStart, #mInput, #mCheck) { grid-column: 1 / -1; }
+  #mForm #mInput:disabled { display: none; }
+  #mForm #mInput:disabled ~ #mCheck { display: none; }
+}
+
+html:not([data-look]) :is(.answer, .mrow input):focus-visible { outline: none; }
 </style>
 
 <header class="top">
