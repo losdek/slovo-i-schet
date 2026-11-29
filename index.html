@@ -1461,22 +1461,33 @@ html[data-look="pro"] body::before { background: none; }
   <radialGradient id="ap-red" cx="35%" cy="30%" r="80%"><stop stop-color="#FF8A7A"/><stop offset="1" stop-color="#D92D20"/></radialGradient>
   <linearGradient id="ap-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6CB4FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#1C4FD6"/></linearGradient>
   <linearGradient id="ap-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC56B"/><stop offset=".5" stop-color="#FF9F0A"/><stop offset="1" stop-color="#E86A00"/></linearGradient>
+  <clipPath id="bee-top-body"><path d="M80 46 C99 46 109 62 106 78 C103 91 91 99 80 105 C69 99 57 91 54 78 C51 62 61 46 80 46Z"/></clipPath>
   <clipPath id="flat-bee-body"><rect x="28" y="42" width="90" height="48" rx="24"/></clipPath>
   <clipPath id="ap-bee-ball"><circle cx="80" cy="64" r="36"/></clipPath>
   <clipPath id="ap-bee-body"><ellipse cx="66" cy="66" rx="36" ry="27"/></clipPath>
 
   <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
   <symbol id="sprite-bee" viewBox="0 0 160 112">
-    <ellipse cx="64" cy="34" rx="13" ry="21" transform="rotate(-22 64 34)" fill="#CFE0F7"/>
-    <ellipse cx="86" cy="31" rx="13" ry="22" transform="rotate(16 86 31)" fill="#E3EEFC"/>
-    <path d="M31 60.5 L17 66 L31 71.5Z" fill="#1C1C1E"/>
-    <rect x="28" y="42" width="90" height="48" rx="24" fill="#FFC531"/>
-    <g clip-path="url(#flat-bee-body)" fill="#1C1C1E"><rect x="47" y="40" width="11" height="54"/><rect x="67" y="40" width="11" height="54"/><rect x="87" y="40" width="11" height="54"/></g>
-    <circle cx="116" cy="60" r="21" fill="#1C1C1E"/>
-    <circle cx="123" cy="55" r="5.4" fill="#FFFFFF"/><circle cx="124.6" cy="55.6" r="2.5" fill="#1C1C1E"/>
-    <path d="M110 40 Q106 28 112 21 M121 41 Q126 30 135 28" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="112" cy="21" r="3.4" fill="#1C1C1E"/><circle cx="135" cy="28" r="3.4" fill="#1C1C1E"/>
-</symbol>
+    <ellipse cx="57" cy="62" rx="22" ry="9.5" transform="rotate(16 57 62)" fill="#E4EEFA" stroke="#BED3EE" stroke-width="1.2"/>
+    <ellipse cx="103" cy="62" rx="22" ry="9.5" transform="rotate(-16 103 62)" fill="#E4EEFA" stroke="#BED3EE" stroke-width="1.2"/>
+    <ellipse cx="50" cy="45" rx="30" ry="14" transform="rotate(-14 50 45)" fill="#D2E3F8" stroke="#B3CBEA" stroke-width="1.2"/>
+    <ellipse cx="110" cy="45" rx="30" ry="14" transform="rotate(14 110 45)" fill="#D2E3F8" stroke="#B3CBEA" stroke-width="1.2"/>
+    <path d="M24 50 Q48 58 74 47" fill="none" stroke="#C7D7EC" stroke-width="2" stroke-linecap="round"/>
+    <path d="M136 50 Q112 58 86 47" fill="none" stroke="#C7D7EC" stroke-width="2" stroke-linecap="round"/>
+    <path d="M77 103 L80 110 L83 103Z" fill="#26262E"/>
+    <path d="M80 46 C99 46 109 62 106 78 C103 91 91 99 80 105 C69 99 57 91 54 78 C51 62 61 46 80 46Z" fill="#FFC531"/>
+    <g clip-path="url(#bee-top-body)">
+      <rect x="40" y="62" width="80" height="9" fill="#26262E"/><rect x="40" y="79" width="80" height="9" fill="#26262E"/><rect x="40" y="95" width="80" height="12" fill="#26262E"/>
+      <path d="M92 40 C112 56 112 92 84 110 L130 110 L130 40Z" fill="#B87700" fill-opacity=".3"/>
+    </g>
+    <circle cx="80" cy="45" r="12.5" fill="#33333C"/>
+    <path d="M86 35 A12.5 12.5 0 0 1 86 55 A16 16 0 0 0 86 35Z" fill="#1E1E24"/>
+    <circle cx="80" cy="27" r="11" fill="#26262E"/>
+    <circle cx="75.5" cy="25.5" r="3" fill="#FFFFFF"/><circle cx="84.5" cy="25.5" r="3" fill="#FFFFFF"/>
+    <circle cx="76" cy="26.2" r="1.5" fill="#111114"/><circle cx="85" cy="26.2" r="1.5" fill="#111114"/>
+    <path d="M75 18 Q70 8 62 7 M85 18 Q90 8 98 7" fill="none" stroke="#26262E" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="62" cy="7" r="3.2" fill="#26262E"/><circle cx="98" cy="7" r="3.2" fill="#26262E"/>
+  </symbol>
   <symbol id="sprite-tabysh" viewBox="0 0 160 112">
     <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="#FFFFFF"/>
     <path d="M80 11 Q83 12 86 14 C106 30 119 58 116 82 L88 82 C92 56 89 32 80 11Z" fill="#E6EAF0"/>
