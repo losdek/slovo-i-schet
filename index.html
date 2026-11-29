@@ -1885,7 +1885,7 @@ html[data-look="ru"] { --yellow: #2563EB; --accent-soft: #E6EEFD; --chip: #E6EEF
 html[data-look="ru"] .top { background: #FFFFFF; border-bottom: 1px solid var(--ink); }
 /* hero: blue with white type */
 .ru-hero { color: #FFFFFF; }
-html[data-look="ru"] .ru-kicker { color: rgba(255, 255, 255, .78); }
+html[data-look="ru"] .ru-hero .ru-kicker { color: rgba(255, 255, 255, .78); }
 html[data-look="ru"] .ru-btn { background: #FFFFFF; color: var(--ink); }
 html[data-look="ru"] .ru-btn:hover { background: #E6EEFD; }
 html[data-look="ru"] .ru-hero .ru-dash { text-decoration-color: rgba(255, 255, 255, .55); }
@@ -1907,6 +1907,22 @@ html[data-look="ru"] #mStart { color: #FFFFFF; }
 html[data-look="ru"] .seg button[aria-pressed="true"], html[data-look="ru"] .lb-games button[aria-pressed="true"], html[data-look="ru"] .lb-list li.me { color: #FFFFFF; }
 html[data-look="ru"] .seg button[aria-pressed="true"] .lvn, html[data-look="ru"] .lb-list li.me :is(.pos, em) { color: rgba(255, 255, 255, .8); }
 .ru-try button { color: #FFFFFF; }
+
+/* performance: no live blur behind the glass inside a game (it repainted on every number); solid frosted panels instead */
+html[data-look="pro"] body:not([data-game=""]) :is(.panel, .top-sheet, .cfg-pop, .dlg, .launch-records, .stat, .icon-back, .icon-btn) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(246, 251, 255, .93); }
+html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] body:not([data-game=""])::after { will-change: auto; }
+.flash .n { will-change: transform; contain: layout paint; }
+.flash { contain: layout paint; }
+
+/* «Тест»: taller cards with bigger drawings; the leaderboard sits after «Слово дня» */
+.ru-card { min-height: clamp(18rem, 24vw, 23rem); grid-template-rows: auto auto 1fr auto; padding: 1.75rem 1.75rem 1.5rem; }
+.ru-card-art { top: 1.2rem; right: 1.2rem; width: 8.5rem; height: 6rem; }
+.ru-card .ru-card-demo { padding-right: 9rem; min-height: 6.4rem; display: block; }
+.ru-card .ru-chain i { margin-left: .18em; }
+.ru-card-name { font-size: 1.6rem; margin-top: .6rem; }
+.ru-card-desc { font-size: 1.05rem; }
+.ru-lb-low { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .ru-card { min-height: 15rem; } .ru-card-art { width: 5.5rem; height: 4rem; } .ru-card .ru-card-demo { padding-right: 6rem; min-height: 4.4rem; } }
 </style>
 
 <header class="top">
@@ -2033,8 +2049,6 @@ html[data-look="ru"] .seg button[aria-pressed="true"] .lvn, html[data-look="ru"]
     </div>
   </section>
 
-  <section class="ru-sec ru-lbslot" id="ruLbSlot" aria-label="Таблица лидеров"><div class="ru-wrap" id="ruLbIn"></div></section>
-
   <section class="ru-sec ru-day ru-rv" id="ruDay" aria-labelledby="ruDayT">
     <div class="ru-wrap ru-day-in">
       <p class="ru-kicker" id="ruDayT">Слово дня · <span id="ruDayDate"></span></p>
@@ -2045,6 +2059,8 @@ html[data-look="ru"] .seg button[aria-pressed="true"] .lvn, html[data-look="ru"]
       <p class="ru-day-note">Каждый день&nbsp;— новое слово из&nbsp;Spelling Bee. Попробуйте записать его, не&nbsp;подглядывая.</p>
     </div>
   </section>
+
+  <section class="ru-sec ru-lbslot ru-lb-low" id="ruLbSlot" aria-label="Таблица лидеров"><div class="ru-wrap" id="ruLbIn"></div></section>
 
   <footer class="ru-foot"><div class="ru-wrap">Слово и&nbsp;счёт. Упражнения для памяти и&nbsp;внимания. Рекорды хранятся только в&nbsp;этом браузере.</div></footer>
 </div>
