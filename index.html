@@ -1604,6 +1604,17 @@ html:not([data-look]) .m-hero2 { margin-bottom: clamp(3.5rem, 8vw, 6.5rem); }
 .acc-top li.me { background: var(--accent-soft); }
 .acc-top .pos { color: var(--muted); font-variant-numeric: tabular-nums; } .acc-top .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acc-top b { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
 .acc-top .acc-empty { display: block; background: none; color: var(--muted); }
+
+/* main: tighter gap under the hero; Так табыш narrower and its drawing smaller */
+html:not([data-look]) .m-hero2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+@media (min-width: 701px) {
+  html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  html:not([data-look]) .launch-game:nth-child(2) > svg { width: 62%; max-height: 13rem; min-height: 0; padding: 1rem; }
+}
+@media (min-width: 701px) {
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: 13rem minmax(0, 1fr); }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: 13rem; height: 11rem; aspect-ratio: auto; padding: 1.5rem; }
+}
 </style>
 
 <header class="top">
