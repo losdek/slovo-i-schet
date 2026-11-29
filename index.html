@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg") document.documentElement.dataset.variant = "cg"; else if (look === "pro" || look === "ru") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -1615,6 +1615,61 @@ html:not([data-look]) .m-hero2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
   html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: 13rem minmax(0, 1fr); }
   html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: 13rem; height: 11rem; aspect-ratio: auto; padding: 1.5rem; }
 }
+
+/* ===== main: Rubik for headings and controls, Nunito for running text ===== */
+html:not([data-look]) { --font: "Nunito", "Golos Text", "Segoe UI", system-ui, sans-serif; --display: "Rubik", "Golos Text", sans-serif; }
+html:not([data-look]) :is(h1, h2, h3, .launch-info strong, .logo-text, .btn, .top nav a, .act, .seg button, .launch-info small, .m-eyebrow, .flash .n, .answer, .tile, .stat b) { font-family: var(--display); }
+html:not([data-look]) .launcher h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; }
+html:not([data-look]) :is(h1, h2, h3, .launch-info strong) { font-weight: 600; letter-spacing: -0.025em; }
+html:not([data-look]) body { font-weight: 500; }
+/* ===== main: header — bigger logo, more room after it and before the right edge ===== */
+html:not([data-look]) .logo-mark { width: 2.75rem; height: 2.75rem; }
+html:not([data-look]) .top-sheet { gap: 1rem 2.75rem; padding-left: 1.4rem; padding-right: 1.2rem; }
+html:not([data-look]) .acts { gap: .5rem; margin-left: auto; }
+/* ===== main: cards 2 + 1 as tall as the hero; Так табыш half as wide; more air before the records ===== */
+@media (min-width: 701px) {
+  html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap: 1.25rem; }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: 9rem minmax(0, 1fr); }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: 9rem; height: 7.5rem; padding: 1rem; }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) .launch-info { padding: 1.1rem 1.5rem 1.1rem 0; }
+  html:not([data-look]) .launch-game:nth-child(2) { grid-template-rows: minmax(0, 1fr) auto; }
+  html:not([data-look]) .launch-game:nth-child(2) > svg { width: 86%; max-height: 8rem; min-height: 0; padding: .5rem; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info { padding: .5rem 1rem 1.2rem; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info > span { display: none; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info strong { font-size: 1.15rem; }
+}
+html:not([data-look]) .launch-records { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* ===== «Читай-город»: the main look with sharp corners and three cards in a row ===== */
+html[data-variant="cg"] .m-hero2 { border-radius: .6rem; }
+html[data-variant="cg"] .top-sheet { border-radius: .5rem; }
+html[data-variant="cg"] :is(.launch-game, .launch-records, .m-steps3 li, .m-faq details, .panel, #wStage, .flash, .cfg-pop, .dlg) { border-radius: .55rem; }
+html[data-variant="cg"] :is(.btn, .answer, .mrow input, .msel select, .seg, .seg button, .icon-btn, .icon-back, .stat, .lives) { border-radius: .4rem; }
+@media (min-width: 701px) {
+  html[data-variant="cg"] .launch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: none; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) { grid-area: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) > svg { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 10; padding: 1.5rem; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info { padding: .4rem 1.5rem 1.5rem; }
+  html[data-variant="cg"] .launch-game:nth-child(2) .launch-info > span { display: block; }
+}
+@media (max-width: 700px) {
+  html[data-variant="cg"] .launch-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) { order: 0; grid-column: auto; grid-template-columns: 6rem minmax(0, 1fr) !important; grid-template-rows: auto; align-items: center; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) > svg { aspect-ratio: 1; padding: .5rem; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info { padding: 1rem 1rem 1rem 0; }
+  html[data-variant="cg"] .launch-game:is(:nth-child(1), :nth-child(2), :nth-child(3)) .launch-info > span { display: block; }
+}
+
+/* ===== «Аква»: real jelly — squashes on press, wobbles back on release ===== */
+@keyframes jelly { 0% { transform: scale(1.08, .88); } 30% { transform: scale(.94, 1.07); } 50% { transform: scale(1.04, .97); } 70% { transform: scale(.98, 1.02); } 85% { transform: scale(1.01, .99); } 100% { transform: none; } }
+html[data-look="pro"] .squish { transform: scale(1.08, .88) !important; transition: transform .12s ease-out !important; }
+html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) both; }
+@media (prefers-reduced-motion: reduce) { html[data-look="pro"] :is(.squish, .jelly) { transform: none !important; animation: none !important; } }
+@media (min-width: 701px) {
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: 11rem minmax(0, 1fr); }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: 11rem; height: 9rem; padding: 1.1rem; }
+  html:not([data-look]) .launch-game:nth-child(2) > svg { max-height: 10rem; }
+}
 </style>
 
 <header class="top">
@@ -1639,7 +1694,7 @@ html:not([data-look]) .m-hero2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
             <h3>Оформление</h3>
             <div class="look-list">
               <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Плитки и крупные иллюстрации</span></label>
-              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Витрина: баннеры, полки, поиск по словам</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но с острыми углами и тремя карточками в ряд</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
@@ -1690,8 +1745,8 @@ html:not([data-look]) .m-hero2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
     </g>
 </symbol>
   <symbol id="sprite-memory" viewBox="0 0 160 112">
-    <text x="60" y="94" font-size="100" fill="#0B1220" transform="rotate(-9 60 60)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
-    <text x="108" y="98" font-size="82" fill="#2563EB" style="stroke: var(--art-bg, #F5F5F7)" stroke-width="7" stroke-linejoin="round" paint-order="stroke" transform="rotate(11 108 70)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
+    <text x="66" y="98" font-size="108" fill="#0B1220" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
+    <text x="124" y="56" font-size="50" fill="#2563EB" transform="rotate(12 124 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
 </symbol>
 
   <symbol id="catalog-memory" viewBox="0 0 160 112"><use href="#sprite-memory"/></symbol>
@@ -2221,7 +2276,7 @@ document.addEventListener("keydown", e => {
 // site look: main / «Читай-город» / «Аква» (remembered; applied early in <head> to avoid a flash)
 (function looks() {
   const cur = store.get("look", "pro");
-  const set = v => { if (v === "main") delete document.documentElement.dataset.look; else document.documentElement.dataset.look = v; store.set("look", v); };
+  const set = v => { const r = document.documentElement; delete r.dataset.look; delete r.dataset.variant; if (v === "cg") r.dataset.variant = "cg"; else if (v !== "main") r.dataset.look = v; store.set("look", v); };
   document.querySelectorAll('input[name="look"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { set(r.value); const button = document.querySelector('[data-cfg="lookCfg"]'); button.click(); button.focus(); }); });
 })();
 let playOnEntry = "";
@@ -2293,7 +2348,8 @@ document.addEventListener("click", e => {
 
 /* ================= ONLINE: accounts (email) and the shared records table, on Firebase =================
    Loaded only when someone opens it. Works on the published site; the Claude preview blocks outside servers. */
-const FB_CONFIG = null;   // filled in once the Firebase project exists
+const FB_CONFIG = {"apiKey": "AIzaSyCX7lB6w2nLPrueibVNJtFMNNaKniQ5bak", "authDomain": "slovo-i-schet-kg.firebaseapp.com", "projectId": "slovo-i-schet-kg", "storageBucket": "slovo-i-schet-kg.firebasestorage.app", "messagingSenderId": "313469566072", "appId": "1:313469566072:web:c9c5b9d3c0e26eb1ff418d"};   // Firebase project slovo-i-schet-kg (web config is public by design)
+const ONLINE_READY = false;   // true once Email/Password sign-in is enabled in the Firebase console
 const Online = (() => {
   const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const KEYS = { "bee-en-best": "bee", "tabysh-best": "tabysh", "m-best": "memory" };
@@ -2302,7 +2358,9 @@ const Online = (() => {
   const RU = { "auth/email-already-in-use": "Этот email уже зарегистрирован — войдите.", "auth/invalid-email": "Проверьте email: похоже, в нём опечатка.",
     "auth/weak-password": "Пароль слишком короткий — нужно не меньше 6 символов.", "auth/invalid-credential": "Неверный email или пароль.",
     "auth/user-not-found": "Такого аккаунта нет — зарегистрируйтесь.", "auth/wrong-password": "Неверный пароль.",
-    "auth/too-many-requests": "Слишком много попыток. Подождите минуту и попробуйте снова.", "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет." };
+    "auth/too-many-requests": "Слишком много попыток. Подождите минуту и попробуйте снова.", "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет.",
+    "auth/operation-not-allowed": "Вход по email ещё не включён. Попробуйте чуть позже.", "auth/configuration-not-found": "Вход по email ещё не включён. Попробуйте чуть позже.",
+    "auth/unauthorized-domain": "Этот адрес сайта ещё не разрешён для входа." };
   const say = e => RU[e && e.code] || "Не получилось. Попробуйте ещё раз.";
   async function load() {
     if (fb) return fb;
@@ -2363,7 +2421,7 @@ const Online = (() => {
     try { await load(); } catch (e) { msg("Онлайн-рекорды работают на сайте losdek.github.io — здесь нет связи с сервером."); }
   }
   function init() {
-    if (!FB_CONFIG) return;                                  // nothing online until the project is set up
+    if (!FB_CONFIG || !ONLINE_READY) return;                 // nothing online until email sign-in is switched on
     $("actAcc").hidden = false;
     $("actAcc").onclick = () => open("me");
     $("accClose").onclick = () => $("accDlg").close();
@@ -2406,6 +2464,23 @@ const Online = (() => {
   return { init, open };
 })();
 Online.init();
+
+// «Аква»: pressing a glass control squashes it; letting go makes it wobble back like jelly
+(function jelly() {
+  const SEL = ".launch-game, .btn, .seg button, .keys button, #wHear, .icon-back, .icon-btn, .act";
+  let held = null;
+  addEventListener("pointerdown", e => {
+    if (document.documentElement.dataset.look !== "pro") return;
+    const el = (e.target instanceof Element ? e.target : document.body).closest(SEL); if (!el || el.disabled) return;
+    held = el; el.classList.remove("jelly"); el.classList.add("squish");
+  }, { passive: true });
+  const release = () => {
+    if (!held) return; const el = held; held = null;
+    el.classList.remove("squish"); void el.offsetWidth; el.classList.add("jelly");
+    el.addEventListener("animationend", () => el.classList.remove("jelly"), { once: true });
+  };
+  addEventListener("pointerup", release, { passive: true }); addEventListener("pointercancel", release, { passive: true });
+})();
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
