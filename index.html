@@ -1670,6 +1670,17 @@ html[data-look="pro"] .jelly { animation: jelly .7s cubic-bezier(.3, .6, .4, 1) 
   html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: 11rem; height: 9rem; padding: 1.1rem; }
   html:not([data-look]) .launch-game:nth-child(2) > svg { max-height: 10rem; }
 }
+
+/* ===== main: the 2 + 1 block is exactly as tall as the blue hero (height measured by a script);
+   Так табыш is a thin column with a bigger kalpak ===== */
+@media (min-width: 701px) {
+  html:not([data-look]):not([data-variant]) .launch-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; min-height: var(--hero-h, 19rem); }
+  html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  html:not([data-look]):not([data-variant]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { width: auto; height: min(100%, 11rem); min-height: 8rem; aspect-ratio: 1; padding: 1.2rem; }
+  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) { grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) > svg { width: 100%; height: 100%; max-height: none; min-height: 0; padding: 0; transform: scale(1.3); transform-origin: 50% 55%; }
+  html:not([data-look]):not([data-variant]) .launch-game:nth-child(2) .launch-info { position: relative; padding: 0 .9rem 1.1rem; }
+}
 </style>
 
 <header class="top">
@@ -2480,6 +2491,14 @@ Online.init();
     el.addEventListener("animationend", () => el.classList.remove("jelly"), { once: true });
   };
   addEventListener("pointerup", release, { passive: true }); addEventListener("pointercancel", release, { passive: true });
+})();
+
+// main look: keep the 2 + 1 cards exactly as tall as the blue hero above them
+(function heroHeight() {
+  const hero = document.querySelector(".m-hero2"), grid = document.querySelector(".launch-grid");
+  if (!hero || !grid || !("ResizeObserver" in window)) return;
+  const sync = () => grid.style.setProperty("--hero-h", hero.offsetHeight + "px");
+  new ResizeObserver(sync).observe(hero); sync();
 })();
 let firstRoute = true;
 function route() {
