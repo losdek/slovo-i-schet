@@ -1494,6 +1494,116 @@ html[data-look="pro"] .launch-game:active > svg { transform: scale(.92, 1.08); t
 
 /* ===== «Тест»: cube mark ===== */
 html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; background: none; order: -1; }
+
+/* ===== main on phones: «Плитка 2 + 1» — two square tiles side by side, Memory mee wide below ===== */
+@media (max-width: 700px) {
+  html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; }
+  html:not([data-look]) .launch-game { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto; align-items: start; gap: 0; padding: 0; border-radius: 1.25rem; }
+  html:not([data-look]) .launch-game > svg { width: 100%; height: auto; aspect-ratio: 1; padding: 1rem; border-radius: 0; background: none; }
+  html:not([data-look]) .launch-info { padding: 0 .9rem 1rem; gap: .15rem; }
+  html:not([data-look]) .launch-info strong { font-size: 1.15rem; }
+  html:not([data-look]) .launch-game:not(:last-child) .launch-info > span { display: none; }
+  html:not([data-look]) .launch-game:last-child { grid-column: 1 / -1; grid-template-columns: 40% minmax(0, 1fr) !important; grid-template-rows: auto; align-items: center; }
+  html:not([data-look]) .launch-game:last-child .launch-info { padding: 1rem 1rem 1rem 0; }
+}
+
+/* ===== main: header — no duplicate wordmark, floating rounded bar that hides on scroll down ===== */
+html:not([data-look]) .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not([data-look]) .top { top: .6rem; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+html:not([data-look]) .top .wrap { max-width: var(--wide); padding: 0 max(.75rem, env(safe-area-inset-right, 0px)) 0 max(.75rem, env(safe-area-inset-left, 0px)); }
+html:not([data-look]) .top-sheet { min-height: 3.6rem; padding: .35rem .6rem .35rem 1rem; border-radius: 1.4rem; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 0 0 1px rgba(15, 23, 42, .07), 0 .6rem 1.8rem -1rem rgba(15, 23, 42, .25); }
+html:not([data-look]) .top.top-hidden { transform: translateY(calc(-100% - 1.2rem)); }
+html:not([data-look]) .top nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+html:not([data-look]) .launcher { padding-top: 1.75rem; }
+/* ===== main: darker darks, rounder corners ===== */
+html:not([data-look]) { --ink: #05070C; --muted: #3B4656; }
+html:not([data-look]) :is(.launch-info > span, .m-steps3 span, .m-what p, .m-faq p) { color: #45454C; }
+html:not([data-look]) .launch-game { border-radius: 2rem; }
+html:not([data-look]) :is(.launch-records, .m-steps3 li) { border-radius: 1.8rem; }
+html:not([data-look]) .m-faq details { border-radius: 1.3rem; }
+html:not([data-look]) .panel { border-radius: 1.6rem; }
+/* ===== main: first hero on a blue panel ===== */
+.m-hero2 { display: contents; }
+html:not([data-look]) .m-hero2 { display: block; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(1.75rem, 5vw, 3.75rem); border-radius: 2.2rem; background: #2563EB; color: #FFFFFF; }
+html:not([data-look]) .m-hero2 .m-eyebrow { color: #C9DBFF; }
+html:not([data-look]) .m-hero2 h1 { margin-bottom: 1rem; color: #FFFFFF; }
+html:not([data-look]) .m-hero2 .m-sub { margin: 0; max-width: 40rem; color: #E1EBFF; }
+@media (max-width: 700px) { html:not([data-look]) .m-hero2 { border-radius: 1.6rem; } }
+
+/* ===== settings panels: clean sheet, switches instead of checkboxes, neat sliders (all looks) ===== */
+.cfg-pop { width: min(22rem, calc(100vw - 1.5rem)); padding: 1.1rem 1.2rem 1.2rem; border-radius: 1.4rem; gap: .35rem; }
+.cfg-pop h3 { margin-bottom: .35rem; font-size: 1.05rem; }
+.cfg-pop .opts { gap: .15rem; }
+.cfg-pop .opt { min-height: 3rem; padding: 0 .1rem; border-top: 1px solid var(--line); font-weight: 500; }
+.cfg-pop .opt:first-child { border-top: 0; }
+.cfg-pop .opt input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; width: 2.9rem; height: 1.75rem; margin: 0 0 0 auto; border-radius: 1rem; background: var(--line-2); position: relative; cursor: pointer; transition: background-color .2s ease; }
+.cfg-pop .opt input[type="checkbox"]::after { content: ""; position: absolute; top: .19rem; left: .19rem; width: 1.37rem; height: 1.37rem; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s cubic-bezier(.3, 1.4, .6, 1); }
+.cfg-pop .opt input[type="checkbox"]:checked { background: var(--accent); }
+.cfg-pop .opt input[type="checkbox"]:checked::after { transform: translateX(1.15rem); }
+.cfg-pop .opt input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cfg-pop .opt input[type="range"] { -webkit-appearance: none; appearance: none; height: .4rem; border-radius: 1rem; background: var(--line-2); }
+.cfg-pop .opt input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 2px var(--accent), 0 1px 3px rgba(0, 0, 0, .2); cursor: pointer; }
+.cfg-pop .opt input[type="range"]::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 2px var(--accent), 0 1px 3px rgba(0, 0, 0, .2); cursor: pointer; }
+.cfg-pop .opt output { min-width: 3.2rem; text-align: right; font-weight: 600; color: var(--ink); }
+.look-opt { border-radius: 1rem; }
+
+/* phones: the six levels sit in one row that scrolls sideways instead of wrapping */
+@media (max-width: 700px) {
+  #wRounds.seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  #wRounds.seg::-webkit-scrollbar { display: none; }
+  #wRounds.seg button { flex: none; white-space: nowrap; }
+  .panel-head .head-actions { flex-wrap: nowrap; max-width: 100%; min-width: 0; }
+  .panel-head .head-actions > #wRounds { min-width: 0; flex: 1 1 auto; }
+}
+
+/* ===== main: cards 2 + 1 — Spelling Bee and Memory mee on the left, Так табыш tall on the right ===== */
+@media (min-width: 701px) {
+  html:not([data-look]) .launch-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "bee tab" "mem tab"; gap: 1.5rem; }
+  html:not([data-look]) .launch-game:nth-child(1) { grid-area: bee; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto; align-items: center; }
+  html:not([data-look]) .launch-game:nth-child(3) { grid-area: mem; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto; align-items: center; }
+  html:not([data-look]) .launch-game:nth-child(2) { grid-area: tab; grid-template-rows: 1fr auto; }
+  html:not([data-look]) .launch-game:nth-child(2) > svg { aspect-ratio: auto; width: 74%; height: auto; max-height: 20rem; min-height: 14rem; justify-self: center; align-self: center; padding: 1.5rem; }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) > svg { aspect-ratio: 1; padding: 1.5rem; }
+  html:not([data-look]) .launch-game:is(:nth-child(1), :nth-child(3)) .launch-info { padding: 1.5rem 1.75rem 1.5rem 0; }
+}
+/* phones: Spelling Bee and Memory mee as two squares, Так табыш wide below */
+@media (max-width: 700px) {
+  html:not([data-look]) .launch-game:nth-child(3) { grid-column: auto; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto; align-items: start; }
+  html:not([data-look]) .launch-game:nth-child(3) .launch-info { padding: 0 .9rem 1rem; }
+  html:not([data-look]) .launch-game:nth-child(3) .launch-info > span { display: none; }
+  html:not([data-look]) .launch-game:nth-child(2) { order: 3; grid-column: 1 / -1; grid-template-columns: 40% minmax(0, 1fr) !important; grid-template-rows: auto; align-items: center; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info { padding: 1rem 1rem 1rem 0; }
+  html:not([data-look]) .launch-game:nth-child(2) .launch-info > span { display: block; }
+}
+/* more air between the blue hero and the cards */
+html:not([data-look]) .m-hero2 { margin-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+
+/* ===== account and online records ===== */
+.acc-dlg { width: min(30rem, calc(100vw - 1.5rem)); }
+.acc-tabs { display: flex; gap: .3rem; padding: .7rem 1.5rem 0; }
+.acc-tabs button, .acc-mode button, .acc-top-tabs button { border: 0; border-radius: .7rem; background: none; padding: .55rem .9rem; min-height: 2.6rem; color: var(--muted); font-weight: 600; }
+.acc-tabs button[aria-selected="true"], .acc-mode button[aria-pressed="true"], .acc-top-tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.acc-body { padding: 1rem 1.5rem 1.5rem; overflow-y: auto; }
+.acc-form { display: grid; gap: .85rem; }
+.acc-mode { display: flex; gap: .3rem; padding: .25rem; border-radius: .9rem; background: var(--field); }
+.acc-mode button { flex: 1; }
+.acc-mode button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .1); }
+.acc-field { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.acc-field input { min-height: 3rem; padding: 0 1rem; border: 0; border-radius: .9rem; background: var(--field); color: var(--ink); font: 500 max(16px, 1rem) var(--font); box-shadow: inset 0 0 0 1px var(--line); }
+.acc-field input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); background: var(--sheet); }
+.acc-msg { margin: 0; padding: .7rem .9rem; border-radius: .8rem; background: var(--accent-soft); color: var(--accent-ink); font-size: .92rem; }
+.acc-msg.bad { background: var(--miss-tint); color: #9E2326; }
+.acc-form .btn.wide { width: 100%; }
+.acc-form .linkbtn { justify-self: center; }
+.acc-user { display: grid; gap: .9rem; }
+.acc-hello { margin: 0; font-size: 1.05rem; } .acc-hello span { color: var(--muted); }
+.acc-note { margin: 0; color: var(--muted); }
+.acc-top-tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .75rem; }
+.acc-top { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.acc-top li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .6rem .8rem; border-radius: .8rem; background: var(--field); }
+.acc-top li.me { background: var(--accent-soft); }
+.acc-top .pos { color: var(--muted); font-variant-numeric: tabular-nums; } .acc-top .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acc-top b { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.acc-top .acc-empty { display: block; background: none; color: var(--muted); }
 </style>
 
 <header class="top">
@@ -1524,6 +1634,7 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
             </div>
           </div>
         </div>
+        <button type="button" class="act" id="actAcc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="actAccLabel">Войти</span></button>
         <button type="button" class="act" id="actRec">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M16 5.5h2.5a2 2 0 0 1-2 3.5H16M8 5.5H5.5a2 2 0 0 0 2 3.5H8M12 13v4M8.5 20h7M9.5 17h5"/></svg>
           Рекорды
@@ -1559,20 +1670,17 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
     <path d="M77 34 Q74 28 70 27 M83 34 Q86 28 90 27" fill="none" stroke="#1F1F24" stroke-width="2.2" stroke-linecap="round"/><path d="M78 85 L80 91 L82 85Z" fill="#1F1F24"/>
 </symbol>
   <symbol id="sprite-tabysh" viewBox="0 0 160 112">
-    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="#FFFFFF"/>
-    <path d="M80 11 Q83 12 86 14 C106 30 119 58 116 82 L88 82 C92 56 89 32 80 11Z" fill="#E6EAF0"/>
-    <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82" fill="none" stroke="#D3D9E2" stroke-width="1.6"/>
-    <path d="M77 15 C66 34 62 58 62 80 M83 15 C94 34 98 58 98 80" fill="none" stroke="#D3D9E2" stroke-width="1.3"/>
-    <path d="M80 70 c0-6-4.5-8-8-6.6s-4.5 5.3-2 6.6 4.5 0 4-2 M80 70 c0-6 4.5-8 8-6.6s4.5 5.3 2 6.6-4.5 0-4-2 M80 70 v-9" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M34 85 Q35 77 45 76 L77 79 L78 99 Q58 102 39 97 Q32 94 34 85Z" fill="#1C1C1E"/>
-    <path d="M126 85 Q125 77 115 76 L83 79 L82 99 Q102 102 121 97 Q128 94 126 85Z" fill="#1C1C1E"/>
-    <path d="M56 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M56 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9 M104 90 c0-4-3.4-5.3-6-4.6s-3.3 3.4-1.4 4.6 3.4 0 2.7-1.9 M104 90 c0-4 3.4-5.3 6-4.6s3.3 3.4 1.4 4.6-3.4 0-2.7-1.9" fill="none" stroke="#F0B23A" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M80 13 C84 7 90 6 93 10" fill="none" stroke="#1C1C1E" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M92 8 C98 10 100 17 96 23 C93 19 91 14 92 8Z" fill="#E5484D"/>
+    <g transform="translate(80 56) scale(1.02) translate(-80 -56)">
+    <path d="M42 84 C40 54 55 24 76 11 Q80 8.5 84 11 C105 24 120 54 118 84 Z" fill="#FFFFFF" stroke="#CDD3DC" stroke-width="1.8"/>
+    <path d="M80 9 Q83 10 84 11 C105 24 120 54 118 84 L92 84 C95 56 91 30 80 9Z" fill="#E3E7EE"/>
+    <path d="M32 86 Q33 78 42 77 L78 80 L78 101 Q55 104 36 99 Q30 96 32 86 Z" fill="#14141A"/>
+    <path d="M128 86 Q127 78 118 77 L82 80 L82 101 Q105 104 124 99 Q130 96 128 86 Z" fill="#14141A"/>
+    <path d="M56 92 c0-4.40-3.74-5.94-6.60-5.06s-3.63 3.74-1.54 5.06 3.74 0 2.97-2.09 M56 92 c0-4.40 3.74-5.94 6.60-5.06s3.63 3.74 1.54 5.06-3.74 0-2.97-2.09" fill="none" stroke="#F2B33D" stroke-width="2.4" stroke-linecap="round"/><path d="M104 92 c0-4.40-3.74-5.94-6.60-5.06s-3.63 3.74-1.54 5.06 3.74 0 2.97-2.09 M104 92 c0-4.40 3.74-5.94 6.60-5.06s3.63 3.74 1.54 5.06-3.74 0-2.97-2.09" fill="none" stroke="#F2B33D" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
 </symbol>
   <symbol id="sprite-memory" viewBox="0 0 160 112">
-    <text x="64" y="96" font-size="104" fill="#BFDBFE" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
-    <text x="104" y="98" font-size="84" fill="#2563EB" style="stroke: var(--art-bg, #F5F5F7)" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
+    <text x="60" y="94" font-size="100" fill="#0B1220" transform="rotate(-9 60 60)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
+    <text x="108" y="98" font-size="82" fill="#2563EB" style="stroke: var(--art-bg, #F5F5F7)" stroke-width="7" stroke-linejoin="round" paint-order="stroke" transform="rotate(11 108 70)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
 </symbol>
 
   <symbol id="catalog-memory" viewBox="0 0 160 112"><use href="#sprite-memory"/></symbol>
@@ -1592,7 +1700,7 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
       <div class="ru-hero-text">
         <p class="ru-kicker">Слово и&nbsp;счёт&nbsp;— тренировка памяти и&nbsp;внимания</p>
         <h1 class="ru-h1">Услышать слово. Удержать число.</h1>
-        <p class="ru-lead">Три упражнения по&nbsp;10&nbsp;минут. 90&nbsp;английских слов, 36&nbsp;кыргызских и&nbsp;счёт цепочкой в&nbsp;уме. Без регистрации: рекорды остаются в&nbsp;этом браузере.</p>
+        <p class="ru-lead">Три упражнения по&nbsp;10&nbsp;минут. 768&nbsp;английских слов, 36&nbsp;кыргызских и&nbsp;счёт цепочкой в&nbsp;уме. Без регистрации: рекорды остаются в&nbsp;этом браузере.</p>
         <p class="ru-actions"><a class="ru-btn" href="#memory">Начать с&nbsp;Memory mee</a><button type="button" class="ru-dash" data-scroll="ruDay">Слово дня</button></p>
       </div>
       <figure class="ru-demo" aria-label="Так выглядит Memory mee: числа появляются по одному">
@@ -1609,7 +1717,7 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
       <div class="ru-cards">
         <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>90&nbsp;слов, 3&nbsp;уровня</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
         <a class="ru-card" href="#tabysh"><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
       </div>
     </div>
@@ -1629,7 +1737,7 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
 <div class="cg-home lk-cg">
   <section class="cg-banners" aria-label="Главное">
     <a class="cg-ban cg-ban-main" href="#bee">
-      <span class="cg-ban-text"><small>Spelling Bee</small><b>90 английских слов на&nbsp;слух</b><span>Слово звучит — вы пишете его по буквам. Три уровня, от «apple» до «ancient».</span><span class="cg-ban-btn">Играть</span></span>
+      <span class="cg-ban-text"><small>Spelling Bee</small><b>768 английских слов на&nbsp;слух</b><span>Слово звучит — вы пишете его по буквам. Шесть уровней: от «sun» до «judicious».</span><span class="cg-ban-btn">Играть</span></span>
       <svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg>
     </a>
     <a class="cg-ban cg-ban-a" href="#tabysh"><span class="cg-ban-text"><small>Так табыш</small><b>36 кыргызских слов</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></a>
@@ -1639,7 +1747,7 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
   <section class="cg-shelf" aria-labelledby="cgShelfT">
     <div class="cg-shelf-head"><h2 id="cgShelfT">Упражнения</h2><span>3 игры</span></div>
     <div class="cg-prods cg-prods-3">
-      <a class="cg-prod" href="#bee"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">3 уровня</span></span><b class="cg-big">90 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский на слух</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#bee"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">6 уровней</span></span><b class="cg-big">768 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский на слух</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
       <a class="cg-prod" href="#tabysh"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg><span class="cg-badge">3 уровня</span></span><b class="cg-big">36 сөз</b><span class="cg-title">Так табыш</span><span class="cg-sub">Кыргызский, буквы ң, ө, ү</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="tabysh" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
       <a class="cg-prod" href="#memory"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">7 режимов</span></span><b class="cg-big">Счёт в уме</b><span class="cg-title">Memory mee</span><span class="cg-sub">От сложения до деления</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
     </div>
@@ -1662,10 +1770,9 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
   </footer>
 </div>
 <div class="wrap launcher">
-<p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
+<div class="m-hero2"><p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
 <h1>Во что <span class="hl">сыграем?</span></h1>
-<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме. Каждое занимает 5–10 минут и тренирует то, что нужно в школе каждый день: удерживать в голове услышанное и считать без бумаги.</p>
-<ul class="m-facts lk-main"><li><b>10 минут</b> в день</li><li><b>3</b> упражнения</li><li><b>126</b> слов с озвучкой</li><li><b>0</b> регистраций</li></ul>
+<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме. Каждое занимает 5–10 минут и тренирует то, что нужно в школе каждый день: удерживать в голове услышанное и считать без бумаги.</p></div>
 <div class="launch-grid">
   <a class="launch-game" href="#bee">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
@@ -1699,14 +1806,6 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
           </ul></section>
 
 
-<section class="m-band2 m-band2-blue lk-main" aria-labelledby="mB1">
-  <div class="m-band2-text"><small>Memory mee</small><h2 id="mB1">Числа мелькают. Сумма — в&nbsp;голове.</h2><p>Числа появляются по одному: 7, потом +5, потом −3. Ничего не записываете — держите результат в уме до конца цепочки. Семь режимов: от сложения до деления.</p><a class="btn" href="#memory">Открыть Memory mee</a></div>
-  <svg class="m-band2-art" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg>
-</section>
-<section class="m-band2 m-band2-sun lk-main" aria-labelledby="mB2">
-  <svg class="m-band2-art" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg>
-  <div class="m-band2-text"><small>Spelling Bee и Так табыш</small><h2 id="mB2">Слово звучит один раз.</h2><p>Услышали — пишете по буквам. Ошибочные буквы подсвечиваются красным, поэтому видно, где именно ошибка. 90 английских слов и 36 кыргызских с буквами ң, ө и ү.</p><span class="m-band2-links"><a class="btn" href="#bee">Spelling Bee</a><a class="btn ghost" href="#tabysh">Так табыш</a></span></div>
-</section>
 <section class="m-more lk-main" aria-labelledby="mHowT">
   <h2 id="mHowT">Как заниматься</h2>
   <ol class="m-steps3">
@@ -1804,6 +1903,37 @@ html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; ba
   </div>
 </main>
 
+
+<dialog class="dlg acc-dlg" id="accDlg" aria-labelledby="accTitle">
+  <div class="dlg-head">
+    <div><h2 id="accTitle">Аккаунт</h2><p class="dlg-sub">Рекорды сохраняются в облаке и видны в общей таблице.</p></div>
+    <button type="button" class="icon-btn" id="accClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="acc-tabs" role="tablist"><button type="button" role="tab" data-acc-tab="me" aria-selected="true">Аккаунт</button><button type="button" role="tab" data-acc-tab="top" aria-selected="false">Онлайн-рекорды</button></div>
+  <div class="acc-body">
+    <section id="accMe">
+      <form id="accForm" class="acc-form" autocomplete="on" novalidate>
+        <div class="acc-mode" role="group" aria-label="Вход или регистрация"><button type="button" data-mode="in" aria-pressed="true">Вход</button><button type="button" data-mode="up" aria-pressed="false">Регистрация</button></div>
+        <label class="acc-field" id="accNameRow" hidden><span>Имя в таблице рекордов</span><input id="accName" name="name" maxlength="24" autocomplete="nickname" placeholder="Например, Айбек"></label>
+        <label class="acc-field"><span>Email</span><input id="accEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+        <label class="acc-field"><span>Пароль</span><input id="accPass" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Не меньше 6 символов" required></label>
+        <p class="acc-msg" id="accMsg" role="status" hidden></p>
+        <button class="btn wide" type="submit" id="accSubmit">Войти</button>
+        <button class="linkbtn" type="button" id="accForgot">Забыли пароль?</button>
+      </form>
+      <div class="acc-user" id="accUser" hidden>
+        <p class="acc-hello">Вы вошли как <b id="accUserName"></b><span id="accUserMail"></span></p>
+        <p class="acc-msg" id="accVerify" hidden>Подтвердите email: мы отправили письмо со ссылкой. <button class="linkbtn" type="button" id="accResend">Отправить ещё раз</button></p>
+        <p class="acc-note">Ваши лучшие серии: Spelling Bee — <b data-rec="bee" data-empty="0">0</b>, Так табыш — <b data-rec="tabysh" data-empty="0">0</b>, Memory mee — <b data-rec="memory" data-empty="0">0</b>.</p>
+        <button class="btn ghost" type="button" id="accOut">Выйти</button>
+      </div>
+    </section>
+    <section id="accTop" hidden>
+      <div class="acc-top-tabs" role="group" aria-label="Игра"><button type="button" data-top="bee" aria-pressed="true">Spelling Bee</button><button type="button" data-top="tabysh" aria-pressed="false">Так табыш</button><button type="button" data-top="memory" aria-pressed="false">Memory mee</button></div>
+      <ol class="acc-top" id="accTopList"></ol>
+    </section>
+  </div>
+</dialog>
 <dialog class="dlg" id="wList" aria-labelledby="wListTitle">
   <div class="dlg-head">
     <div><h2 id="wListTitle">Список слов</h2></div>
@@ -2135,6 +2265,136 @@ document.addEventListener("click", e => {
   $("ruDayGo").dataset.preset = "bee:" + ri; $("ruDayGo").textContent = `Тренировать уровень ${ri + 1}`;
   $("ruDayListen").onclick = () => { Sound.unlock(); Sound.say(["bee:w:" + w], $("ruDayListen")); };
 })();
+
+// main look: the floating header hides while scrolling down and comes back when scrolling up
+(function hideHeader() {
+  const top = document.querySelector("header.top"); let last = scrollY, ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, open = document.querySelector(".cfg-pop:not([hidden])");
+      top.classList.toggle("top-hidden", !open && y > 90 && y > last + 2);
+      if (y < last - 2 || y < 90) top.classList.remove("top-hidden");
+      last = y; ticking = false;
+    });
+  }, { passive: true });
+})();
+
+/* ================= ONLINE: accounts (email) and the shared records table, on Firebase =================
+   Loaded only when someone opens it. Works on the published site; the Claude preview blocks outside servers. */
+const FB_CONFIG = null;   // filled in once the Firebase project exists
+const Online = (() => {
+  const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+  const KEYS = { "bee-en-best": "bee", "tabysh-best": "tabysh", "m-best": "memory" };
+  let fb = null, user = null, mode = "in", topGame = "bee";
+  const msg = (t, bad = true) => { const m = $("accMsg"); m.textContent = t || ""; m.hidden = !t; m.classList.toggle("bad", bad); };
+  const RU = { "auth/email-already-in-use": "Этот email уже зарегистрирован — войдите.", "auth/invalid-email": "Проверьте email: похоже, в нём опечатка.",
+    "auth/weak-password": "Пароль слишком короткий — нужно не меньше 6 символов.", "auth/invalid-credential": "Неверный email или пароль.",
+    "auth/user-not-found": "Такого аккаунта нет — зарегистрируйтесь.", "auth/wrong-password": "Неверный пароль.",
+    "auth/too-many-requests": "Слишком много попыток. Подождите минуту и попробуйте снова.", "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет." };
+  const say = e => RU[e && e.code] || "Не получилось. Попробуйте ещё раз.";
+  async function load() {
+    if (fb) return fb;
+    const [app, auth, fs] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")]);
+    const a = app.initializeApp(FB_CONFIG);
+    fb = { auth: auth.getAuth(a), db: fs.getFirestore(a), A: auth, F: fs };
+    fb.auth.languageCode = "ru";
+    auth.onAuthStateChanged(fb.auth, u => { user = u; render(); if (u) { (store._set || store.set)("acc-seen", true); sync(); } });
+    return fb;
+  }
+  function render() {
+    $("actAccLabel").textContent = user ? (user.displayName || "Аккаунт").split(" ")[0].slice(0, 12) : "Войти";
+    $("accForm").hidden = !!user; $("accUser").hidden = !user;
+    if (user) { $("accUserName").textContent = user.displayName || "без имени"; $("accUserMail").textContent = " · " + user.email; $("accVerify").hidden = user.emailVerified; }
+    renderRecords();
+  }
+  function setMode(m) {
+    mode = m; msg("");
+    document.querySelectorAll(".acc-mode [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+    $("accNameRow").hidden = m !== "up"; $("accSubmit").textContent = m === "up" ? "Зарегистрироваться" : "Войти";
+    $("accPass").autocomplete = m === "up" ? "new-password" : "current-password"; $("accForgot").hidden = m === "up";
+  }
+  // the cloud row always keeps the best of what is here and what is there
+  async function sync() {
+    if (!user) return;
+    const { F, db } = fb, ref = F.doc(db, "scores", user.uid);
+    try {
+      const snap = await F.getDoc(ref), cloud = snap.exists() ? snap.data() : {};
+      const row = { name: (user.displayName || "Игрок").slice(0, 24), updated: F.serverTimestamp() };
+      for (const [k, g] of Object.entries(KEYS)) {
+        const best = Math.max(store.get(k, 0) | 0, cloud[g] | 0);
+        if (best > 0) row[g] = Math.min(best, 1000);
+        if ((cloud[g] | 0) > store.get(k, 0)) (store._set || store.set)(k, cloud[g]);   // no re-upload loop
+      }
+      await F.setDoc(ref, row, { merge: true });
+      renderRecords();
+    } catch (e) { console.warn("records sync", e); }
+  }
+  async function loadTop(g) {
+    topGame = g;
+    document.querySelectorAll(".acc-top-tabs [data-top]").forEach(b => b.setAttribute("aria-pressed", b.dataset.top === g));
+    const list = $("accTopList"); list.innerHTML = '<li class="acc-empty">Загружаем…</li>';
+    try {
+      const { F, db } = await load();
+      const q = F.query(F.collection(db, "scores"), F.orderBy(g, "desc"), F.limit(10));
+      const rows = (await F.getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r[g] > 0);
+      list.innerHTML = rows.length ? rows.map((r, i) => `<li class="${user && r.id === user.uid ? "me" : ""}"><span class="pos">${i + 1}</span><span class="who">${esc(r.name || "Игрок")}</span><b>${r[g]}</b></li>`).join("")
+        : '<li class="acc-empty">Пока пусто. Войдите и сыграйте — ваш рекорд появится здесь первым.</li>';
+    } catch (e) { list.innerHTML = '<li class="acc-empty">Таблица не загрузилась. Проверьте интернет и откройте ещё раз.</li>'; }
+  }
+  function tab(t) {
+    document.querySelectorAll(".acc-tabs [data-acc-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.accTab === t));
+    $("accMe").hidden = t !== "me"; $("accTop").hidden = t !== "top";
+    if (t === "top") loadTop(topGame);
+  }
+  async function open(t = "me") {
+    const d = $("accDlg"); tab(t); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    try { await load(); } catch (e) { msg("Онлайн-рекорды работают на сайте losdek.github.io — здесь нет связи с сервером."); }
+  }
+  function init() {
+    if (!FB_CONFIG) return;                                  // nothing online until the project is set up
+    $("actAcc").hidden = false;
+    $("actAcc").onclick = () => open("me");
+    $("accClose").onclick = () => $("accDlg").close();
+    document.querySelectorAll(".acc-tabs [data-acc-tab]").forEach(b => b.onclick = () => tab(b.dataset.accTab));
+    document.querySelectorAll(".acc-mode [data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+    document.querySelectorAll(".acc-top-tabs [data-top]").forEach(b => b.onclick = () => loadTop(b.dataset.top));
+    $("accForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = $("accEmail").value.trim(), pass = $("accPass").value, name = $("accName").value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Проверьте email: похоже, в нём опечатка.");
+      if (pass.length < 6) return msg("Пароль слишком короткий — нужно не меньше 6 символов.");
+      if (mode === "up" && !name) return msg("Напишите имя — оно будет в таблице рекордов.");
+      $("accSubmit").disabled = true; msg("");
+      try {
+        const { A, auth } = await load();
+        if (mode === "up") {
+          const cred = await A.createUserWithEmailAndPassword(auth, email, pass);
+          await A.updateProfile(cred.user, { displayName: name.slice(0, 24) });
+          await A.sendEmailVerification(cred.user);
+          user = cred.user; render(); sync();
+        } else await A.signInWithEmailAndPassword(auth, email, pass);
+        $("accPass").value = "";
+      } catch (err) { msg(say(err)); }
+      $("accSubmit").disabled = false;
+    });
+    $("accForgot").onclick = async () => {
+      const email = $("accEmail").value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) return msg("Напишите email — пришлём ссылку для нового пароля.");
+      try { const { A, auth } = await load(); await A.sendPasswordResetEmail(auth, email); msg("Готово: проверьте почту, там ссылка для нового пароля.", false); }
+      catch (err) { msg(say(err)); }
+    };
+    $("accResend").onclick = async () => { try { await fb.A.sendEmailVerification(user); $("accVerify").textContent = "Письмо отправлено ещё раз."; } catch (err) { $("accVerify").textContent = say(err); } };
+    $("accOut").onclick = async () => { try { await fb.A.signOut(fb.auth); } catch (e) {} };
+    // a new personal best goes to the cloud as soon as it happens
+    const set0 = store._set = store.set;
+    store.set = (k, v) => { set0(k, v); if (KEYS[k] && user) sync(); };
+    if (store.get("acc-seen", false)) load().catch(() => {});  // returning players: restore the session quietly
+    setMode("in");
+  }
+  return { init, open };
+})();
+Online.init();
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
@@ -2172,7 +2432,7 @@ const Word = (() => {
       check: "Check", skip: "Skip", next: "Next", results: "Results",
       ok: "Correct", wrong: "Incorrect", skipped: "Skipped", misses: "Misses",
       list: "Words", review: "Retry missed words", restart: "Play again",
-      alphabetHint: "Use English letters.", allowed: /^[a-z]+$/i, keys: []
+      alphabetHint: "Use English letters.", allowed: /^[a-z][a-z '-]*$/i, keys: []
     },
     tabysh: {
       title: "Так табыш", lang: "ky", rounds: D.tabysh.rounds, sprite: "ky_main", prefix: "tab",
@@ -2186,6 +2446,8 @@ const Word = (() => {
   const S = { game: "bee", c: CFG.bee, round: 0, queue: [], i: 0, ok: 0, streak: 0, miss: 0, log: [], answered: false };
   const word = () => S.queue[S.i];
   const key = w => S.c.prefix + ":w:" + w;
+  // sounds are split into one file per level; load only the files the current level needs
+  const roundSprites = () => [...new Set(S.c.rounds[S.round].words.map(w => ((window.AUDIO || {})[key(w)] || [])[0]).filter(Boolean))];
   const isLast = () => S.miss >= LIVES || S.i === S.queue.length - 1;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function open(game, play) {
@@ -2199,15 +2461,15 @@ const Word = (() => {
     $("wRounds").setAttribute("aria-label", c.level);
     $("wListBtn").textContent = c.list;
     $("wListGo").textContent = c.restart;
-    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${c.level} ${i + 1}</button>`).join("");
+    $("wRounds").innerHTML = c.rounds.map((r, i) => `<button type="button" data-r="${i}" aria-pressed="false" title="${esc(r.name)}">${esc(r.short || c.level + " " + (i + 1))}</button>`).join("");
     $("wKeys").hidden = !c.keys.length;
     $("wKeys").innerHTML = c.keys.map(k => `<button type="button" data-k="${k}" aria-label="${k}">${k}</button>`).join("");
-    Sound.preload([c.sprite]);
     start(Math.min(store.get(game + "-round", 0), c.rounds.length - 1));
     if (play) hear();
   }
   function start(r, words) {
     S.round = r; store.set(S.game + "-round", r);
+    Sound.preload(roundSprites());
     Object.assign(S, { queue: shuffle(words || S.c.rounds[r].words), i: 0, ok: 0, streak: 0, miss: 0, log: [] });
     document.querySelectorAll("#wRounds button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === r));
     $("wPlay").hidden = false; $("wFinish").hidden = true;
@@ -2307,9 +2569,9 @@ const Word = (() => {
   function openList() {
     const c = S.c, r = c.rounds[S.round];
     $("wList").lang = c.lang;
-    $("wListTitle").textContent = c.list + " · " + c.level + " " + (S.round + 1);
-    $("wListItems").innerHTML = r.words.map(w => `<li><button type="button" class="wplay" data-w="${esc(w)}" aria-label="${c.listen} · ${esc(w)}">▶</button><b>${esc(w)}</b></li>`).join("");
-    Sound.preload([c.sprite]);
+    $("wListTitle").textContent = c.list + " · " + (r.short ? r.name : c.level + " " + (S.round + 1));
+    $("wListItems").innerHTML = r.words.map(w => `<li><button type="button" class="wplay" data-w="${esc(w)}" aria-label="${c.listen} · ${esc(w)}">▶</button><div><b>${esc(w)}</b>${r.tr && r.tr[w] ? `<span>${esc(r.tr[w])}</span>` : ""}</div></li>`).join("");
+    Sound.preload(roundSprites());
     const d = $("wList"); if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
   function closeList() { const d = $("wList"); Sound.stop(); if (d.close) d.close(); else d.removeAttribute("open"); }
