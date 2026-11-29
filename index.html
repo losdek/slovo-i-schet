@@ -3,6 +3,12 @@
 <script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/rubik-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/rubik-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/rubik-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1157,16 +1163,165 @@ html[data-look="cg"] .pbar i { background: linear-gradient(90deg, #3B82F6, #1D4E
 html[data-look="cg"] :is(.stat, .lives, .icon-back, .icon-btn) { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
 
 html:not([data-look]) #vMenu { background: none; }
+
+/* =================== «Читай-город»: a storefront — strip, catalogue + search header, banners, shelves, round
+   collections, records, dark footer; product-page game screens. No outlines: blocks are separated by light fills. */
+html[data-look="cg"] {
+  --page: #FFFFFF; --sheet: #FFFFFF; --field: #F3F5F8; --field-2: #E9EDF2;
+  --ink: #0B1220; --muted: #5B6576; --line: #E6EAF0; --line-2: #D5DBE3;
+  --accent: #2563EB; --accent-hover: #1D4ED8; --accent-ink: #1D4ED8; --accent-soft: #EAF2FF;
+  --chip: #EAF2FF; --chip-hover: #DBEAFE; --chip-ink: #1D4ED8;
+  --font: "Onest", "Golos Text", "Segoe UI", system-ui, sans-serif; --art-bg: #F3F5F8;
+  --r-sheet: 1.25rem; --r: .7rem;
+}
+html[data-look="cg"] body { background: #FFFFFF; }
+html[data-look="cg"] :is(h1, h2, h3, .launch-info strong, .logo-text, .flash .n) { font-family: var(--font); letter-spacing: -0.025em; }
+html[data-look="cg"] :is(h1, h2, h3) { font-weight: 700; }
+html[data-look="cg"] .launcher { display: none; }
+html[data-look="cg"] .btn { border: 0; border-radius: .7rem; background: var(--accent); color: #FFFFFF; }
+html[data-look="cg"] .btn:hover { background: var(--accent-hover); }
+html[data-look="cg"] .btn.ghost { background: var(--field); color: var(--ink); }
+html[data-look="cg"] .btn:disabled, html[data-look="cg"] #wSubmit:disabled { background: var(--field); color: #9AA4B2; }
+
+/* header */
+.cg-strip { background: var(--field); color: var(--muted); font-size: .8rem; }
+.cg-strip .wrap { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; }
+html[data-look="cg"] .top { padding-top: 0; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+html[data-look="cg"] .top-sheet { flex-wrap: wrap; gap: .75rem 1rem; min-height: 0; padding: .85rem 0 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-look="cg"] .logo-text { font-weight: 700; font-size: 1.15rem; }
+.cg-catalog { display: inline-flex; align-items: center; gap: .5rem; height: 2.9rem; padding: 0 1.15rem; border-radius: .7rem; background: var(--accent); color: #FFFFFF; font-weight: 600; text-decoration: none; }
+.cg-catalog:hover { background: var(--accent-hover); }
+.cg-catalog svg { width: 1.2rem; height: 1.2rem; }
+.cg-search { position: relative; flex: 1; min-width: 12rem; display: flex; margin: 0; }
+.cg-search input { flex: 1; min-width: 0; height: 2.9rem; padding: 0 3.2rem 0 1rem; border: 2px solid var(--accent); border-radius: .7rem; background: #FFFFFF; color: var(--ink); font: inherit; font-size: max(16px, .98rem); -webkit-appearance: none; appearance: none; }
+.cg-search input::placeholder { color: #8A94A3; }
+.cg-search input:focus { outline: none; box-shadow: 0 0 0 3px #DBEAFE; }
+.cg-search button { position: absolute; top: .3rem; right: .3rem; width: 2.3rem; height: 2.3rem; border: 0; border-radius: .5rem; background: var(--accent); color: #FFFFFF; display: grid; place-items: center; }
+.cg-search button svg { width: 1.15rem; height: 1.15rem; }
+.cg-search-msg { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; z-index: 50; margin: 0; padding: .7rem .9rem; border-radius: .7rem; background: #FFFFFF; color: var(--ink); font-size: .92rem; box-shadow: 0 0 0 1px var(--line), 0 .75rem 2rem -.75rem rgba(11, 18, 32, .3); }
+html[data-look="cg"] .acts { margin-left: 0; }
+html[data-look="cg"] .act { color: var(--ink); }
+html[data-look="cg"] .top nav { order: 5; flex-basis: 100%; display: flex; gap: .2rem; margin: 0; padding: .15rem 0 .55rem; overflow-x: auto; scrollbar-width: none; }
+html[data-look="cg"] .top nav::-webkit-scrollbar { display: none; }
+html[data-look="cg"] .top nav a { margin: 0; padding: .5rem .85rem; border-radius: .6rem; background: none; box-shadow: none; color: var(--ink); font-weight: 500; font-size: .95rem; }
+html[data-look="cg"] .top nav a:hover { background: var(--field); }
+html[data-look="cg"] .top nav a[aria-current="page"] { background: var(--ink); color: #FFFFFF; }
+html[data-look="cg"] .cg-navx { color: var(--muted) !important; }
+
+/* home */
+.cg-home > * { min-width: 0; }
+.cg-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3rem); width: 100%; max-width: var(--wide); margin: 0 auto; padding: 1.25rem max(.75rem, env(safe-area-inset-right, 0px)) 0 max(.75rem, env(safe-area-inset-left, 0px)); }
+.cg-banners { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 1rem; }
+.cg-ban { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 10.5rem; padding: 1.4rem 1.25rem 1.4rem 1.6rem; border-radius: 1.25rem; overflow: hidden; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.cg-ban > svg { flex: none; width: 46%; max-width: 11rem; height: auto; }
+.cg-ban-main { grid-row: span 2; min-height: 22rem; padding: clamp(1.5rem, 3.5vw, 3rem); background: #0B1220; color: #FFFFFF; --art-bg: #0B1220; }
+.cg-ban-main > svg { width: 42%; max-width: 21rem; }
+.cg-ban-a { background: #EAF2FF; --art-bg: #EAF2FF; } .cg-ban-b { background: #FFF3D6; --art-bg: #FFF3D6; }
+.cg-ban-text { display: grid; align-content: center; gap: .5rem; }
+.cg-ban small { font-size: .85rem; font-weight: 600; opacity: .72; }
+.cg-ban b { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.cg-ban-main b { max-width: 13ch; font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.06; letter-spacing: -0.035em; }
+.cg-ban-main .cg-ban-text > span:not(.cg-ban-btn) { max-width: 34ch; color: #A7B4C9; font-size: 1.05rem; }
+.cg-ban-btn { justify-self: start; margin-top: .9rem; padding: .85rem 1.35rem; border-radius: .7rem; background: #FFFFFF; color: #0B1220; font-weight: 600; }
+.cg-shelf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin-bottom: 1.1rem; }
+.cg-shelf-head h2 { font-size: clamp(1.45rem, 2.3vw, 2rem); }
+.cg-shelf-head span { color: var(--muted); font-size: .92rem; }
+.cg-prods { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.cg-prod { display: flex; flex-direction: column; gap: .25rem; min-width: 0; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.cg-cover { position: relative; display: grid; place-items: center; aspect-ratio: 1; margin-bottom: .55rem; border-radius: 1rem; background: var(--field); }
+.cg-cover svg { width: 86%; height: auto; }
+.cg-badge { position: absolute; top: .6rem; left: .6rem; padding: .2rem .5rem; border-radius: .4rem; background: #0B1220; color: #FFFFFF; font-size: .72rem; font-weight: 600; }
+.cg-big { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.cg-title { font-weight: 500; } .cg-sub { color: var(--muted); font-size: .88rem; line-height: 1.35; }
+.cg-rate { display: flex; align-items: center; gap: .3rem; margin-top: .15rem; color: var(--muted); font-size: .85rem; }
+.cg-rate svg { width: .95rem; height: .95rem; color: #F5A524; }
+.cg-buy { margin-top: auto; padding: .75rem; border-radius: .7rem; background: var(--accent); color: #FFFFFF; font-weight: 600; text-align: center; }
+.cg-rate + .cg-buy { margin-top: .75rem; }
+.cg-circles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.cg-circles a { display: grid; justify-items: center; align-content: start; gap: .65rem; color: var(--ink); text-align: center; text-decoration: none; font-size: .93rem; font-weight: 500; -webkit-tap-highlight-color: transparent; }
+.cg-circles span { display: grid; place-items: center; width: 100%; max-width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--field); color: var(--accent-ink); font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; }
+.cg-circles a:nth-child(3n+2) span { background: #EAF2FF; } .cg-circles a:nth-child(3n) span { background: #FFF3D6; color: #8A5A00; }
+.cg-rec-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cg-rec-row a { display: grid; gap: .15rem; padding: 1.25rem 1.4rem; border-radius: 1rem; background: var(--field); color: var(--ink); text-decoration: none; }
+.cg-rec-row b { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cg-rec-row b.empty { color: #B7C0CC; }
+.cg-rec-row span { font-weight: 600; } .cg-rec-row small { color: var(--muted); font-size: .85rem; }
+.cg-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0 calc(-1 * max(.75rem, env(safe-area-inset-left, 0px))); padding: 2.25rem 1.6rem 2.75rem; border-radius: 1.25rem 1.25rem 0 0; background: #0B1220; color: #A7B4C9; font-size: .93rem; }
+.cg-foot b { display: block; margin-bottom: .6rem; color: #FFFFFF; }
+.cg-foot a { display: block; padding: .3rem 0; color: #E2E8F0; text-decoration: none; }
+.cg-foot a:hover { text-decoration: underline; }
+@media (hover: hover) { .cg-prod:hover .cg-buy, .cg-ban:hover .cg-ban-btn { background: var(--accent-hover); color: #FFFFFF; } .cg-circles a:hover span { box-shadow: inset 0 0 0 2px var(--accent); } }
+@media (max-width: 1100px) { .cg-prods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* game pages: breadcrumbs, product-page layout, fills instead of outlines */
+.cg-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .6rem .25rem .15rem; color: var(--muted); font-size: .88rem; }
+.cg-crumbs a { color: var(--muted); text-decoration: none; } .cg-crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.cg-crumbs b { color: var(--ink); font-weight: 500; }
+html[data-look="cg"] .panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
+html[data-look="cg"] .game-art { width: 100%; aspect-ratio: 4 / 3; height: auto; padding: 1rem; border-radius: 1.25rem; background: var(--field); box-shadow: none; }
+html[data-look="cg"] .game-art svg { width: 100%; height: 100%; }
+html[data-look="cg"] :is(#wStage, #mStage .flash, .flash) { border: 0; border-radius: 1.25rem; background: var(--field); box-shadow: none; }
+html[data-look="cg"] .seg { gap: .35rem; padding: 0; background: none; box-shadow: none; }
+html[data-look="cg"] .seg button { border-radius: .6rem; background: var(--field); color: var(--ink); }
+html[data-look="cg"] .seg button[aria-pressed="true"] { background: #0B1220; color: #FFFFFF; }
+html[data-look="cg"] :is(.answer, .mrow input, .msel select) { border: 2px solid var(--line-2); border-radius: .7rem; background-color: #FFFFFF; box-shadow: none; }
+html[data-look="cg"] :is(.answer, .mrow input, .msel select):focus { border-color: var(--accent); box-shadow: none; outline: none; }
+html[data-look="cg"] :is(.stat, .lives, .icon-back, .icon-btn, .fs-btn, #wListBtn) { border: 0; background: var(--field); box-shadow: none; }
+html[data-look="cg"] .pbar { background: var(--field-2); } html[data-look="cg"] .pbar i { background: var(--accent); }
+html[data-look="cg"] .keys button { background: #EAF2FF; box-shadow: none; }
+html[data-look="cg"] .hintbox .ask { background: var(--field); box-shadow: none; }
+
+@media (max-width: 700px) {
+  .cg-strip .wrap span + span { display: none; }
+  html[data-look="cg"] .top-sheet { padding-top: .6rem; gap: .55rem .6rem; }
+  html[data-look="cg"] .acts { margin-left: auto; }
+  .cg-catalog { order: 3; width: 2.9rem; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .cg-search { order: 4; flex: 1 1 0; }
+  html[data-look="cg"] body[data-game=""] .top nav { display: flex; }
+  .cg-home { gap: 1.75rem; padding-top: .9rem; }
+  .cg-banners { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cg-ban-main { grid-column: 1 / -1; grid-row: auto; min-height: 0; flex-direction: column-reverse; align-items: flex-start; }
+  .cg-ban-main > svg { width: 52%; align-self: center; }
+  .cg-ban { flex-direction: column-reverse; align-items: flex-start; min-height: 0; padding: 1rem; }
+  .cg-ban:not(.cg-ban-main) > svg { width: 70%; align-self: center; }
+  .cg-ban:not(.cg-ban-main) b { font-size: 1.05rem; }
+  .cg-prods { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 0 0 .25rem; }
+  .cg-prods::-webkit-scrollbar { display: none; }
+  .cg-prod { scroll-snap-align: start; }
+  .cg-circles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 6.4rem; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0; }
+  .cg-rec-row { gap: .5rem; } .cg-rec-row a { padding: .9rem .8rem; } .cg-rec-row small { display: none; }
+  .cg-foot { grid-template-columns: minmax(0, 1fr); }
+  html[data-look="cg"] .game-art { display: none; }
+}
+
+/* ===== «Аква»: new water — mint shallows to clear sky, soft light; rounded Nunito ===== */
+html[data-look="pro"] { --font: "Nunito", "Golos Text", system-ui, sans-serif; }
+html[data-look="pro"] body { background: linear-gradient(180deg, #EFFCF8 0%, #CDF3E8 28%, #A8E1EE 60%, #84C3EE 100%) fixed; }
+html[data-look="pro"] body::before { background: radial-gradient(60% 45% at 18% 8%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%), radial-gradient(50% 40% at 88% 30%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%), radial-gradient(70% 50% at 50% 110%, rgba(56, 160, 214, .35), rgba(56, 160, 214, 0) 70%); }
+html[data-look="pro"] body::after { background: none; }
+html[data-look="pro"] :is(h1, h2, h3, .launch-info strong, .logo-text) { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="pro"] .launcher h1 { color: #0B3B5C; }
+html[data-look="pro"] .launch-info small { color: #0E7C86; }
+html[data-look="pro"] .launch-info > span { color: #2C5568; }
+html[data-look="pro"] .flash .n:is(.num, .res) { font-family: var(--font); font-weight: 900; }
+html[data-look="pro"] { --art-bg: #E6F7F6; }
 </style>
 
 <header class="top">
+  <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
       <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span></a>
+      <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
+      <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
         <a href="#bee" data-nav="bee">Spelling Bee</a>
         <a href="#tabysh" data-nav="tabysh">Так табыш</a>
         <a href="#memory" data-nav="memory">Memory mee</a>
+        <a class="lk-cg cg-navx" href="#bee" data-preset="bee:2">Трудные слова</a>
+        <a class="lk-cg cg-navx" href="#tabysh" data-preset="tabysh:1">Буквы ң, ө, ү</a>
+        <a class="lk-cg cg-navx" href="#memory" data-preset="memory:mulOnly">Таблица умножения</a>
+        <a class="lk-cg cg-navx" href="#memory" data-preset="memory:divOnly">Деление</a>
       </nav>
       <div class="acts">
         <div class="cfg">
@@ -1178,7 +1333,7 @@ html:not([data-look]) #vMenu { background: none; }
             <h3>Оформление</h3>
             <div class="look-list">
               <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Плитки и крупные иллюстрации</span></label>
-              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Синий каталог упражнений</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Витрина: баннеры, полки, поиск по словам</span></label>
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
           </div>
@@ -1204,20 +1359,23 @@ html:not([data-look]) #vMenu { background: none; }
   <radialGradient id="ap-red" cx="35%" cy="30%" r="80%"><stop stop-color="#FF8A7A"/><stop offset="1" stop-color="#D92D20"/></radialGradient>
   <linearGradient id="ap-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6CB4FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#1C4FD6"/></linearGradient>
   <linearGradient id="ap-orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFC56B"/><stop offset=".5" stop-color="#FF9F0A"/><stop offset="1" stop-color="#E86A00"/></linearGradient>
+  <clipPath id="ap-bee-ball"><circle cx="80" cy="64" r="36"/></clipPath>
   <clipPath id="ap-bee-body"><ellipse cx="66" cy="66" rx="36" ry="27"/></clipPath>
 
   <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
   <symbol id="sprite-bee" viewBox="0 0 160 112">
-    <ellipse cx="64" cy="32" rx="14" ry="22" transform="rotate(-22 64 32)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
-    <ellipse cx="86" cy="28" rx="14" ry="23" transform="rotate(16 86 28)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
-    <path d="M31 63 L19 66.5 L31 71Z" fill="#1C1C1E"/>
-    <ellipse cx="66" cy="66" rx="36" ry="27" fill="url(#ap-honey)"/>
-    <ellipse cx="58" cy="51" rx="17" ry="5.5" fill="#FFFFFF" fill-opacity=".35"/>
-    <g clip-path="url(#ap-bee-body)" fill="#1C1C1E"><path d="M50 36 Q46 66 50 96 L61 96 Q57 66 61 36Z"/><path d="M71 36 Q67 66 71 96 L82 96 Q78 66 82 36Z"/></g>
-    <circle cx="104" cy="62" r="20" fill="url(#ap-head)"/>
-    <circle cx="110" cy="57" r="6.5" fill="#FFFFFF"/><circle cx="111.6" cy="58" r="3.4" fill="#111113"/><circle cx="112.8" cy="56.6" r="1.2" fill="#FFFFFF"/>
-    <path d="M97 45 Q93 33 100 26 M108 43 Q113 32 123 30" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="100" cy="26" r="3.6" fill="#1C1C1E"/><circle cx="123" cy="30" r="3.6" fill="#1C1C1E"/>
+    <ellipse cx="54" cy="34" rx="15" ry="22" transform="rotate(-38 54 34)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
+    <ellipse cx="106" cy="34" rx="15" ry="22" transform="rotate(38 106 34)" fill="url(#ap-wing)" stroke="#B9D3F2" stroke-width="1.2"/>
+    <path d="M70 32 Q65 18 57 15 M90 32 Q95 18 103 15" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="57" cy="15" r="4" fill="#1C1C1E"/><circle cx="103" cy="15" r="4" fill="#1C1C1E"/>
+    <path d="M76 98 L80 107 L84 98Z" fill="#1C1C1E"/>
+    <circle cx="80" cy="64" r="36" fill="url(#ap-honey)"/>
+    <g clip-path="url(#ap-bee-ball)" fill="#1C1C1E"><path d="M40 72 Q80 84 120 72 L120 81 Q80 93 40 81Z"/><path d="M40 88 Q80 100 120 88 L120 96 Q80 108 40 96Z"/></g>
+    <ellipse cx="64" cy="42" rx="12" ry="6" transform="rotate(-24 64 42)" fill="#FFFFFF" fill-opacity=".5"/>
+    <ellipse cx="69" cy="57" rx="4.6" ry="6.2" fill="#1C1C1E"/><ellipse cx="91" cy="57" rx="4.6" ry="6.2" fill="#1C1C1E"/>
+    <circle cx="70.6" cy="54.6" r="1.6" fill="#FFFFFF"/><circle cx="92.6" cy="54.6" r="1.6" fill="#FFFFFF"/>
+    <ellipse cx="61" cy="67" rx="5.5" ry="3.2" fill="#FF8FA3" fill-opacity=".55"/><ellipse cx="99" cy="67" rx="5.5" ry="3.2" fill="#FF8FA3" fill-opacity=".55"/>
+    <path d="M75 66 Q80 70.5 85 66" fill="none" stroke="#1C1C1E" stroke-width="2.2" stroke-linecap="round"/>
 </symbol>
   <symbol id="sprite-tabysh" viewBox="0 0 160 112">
     <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="url(#ap-felt)"/>
@@ -1233,37 +1391,13 @@ html:not([data-look]) #vMenu { background: none; }
     <path d="M92 8 C98 10 100 17 96 23 C93 19 91 14 92 8Z" fill="url(#ap-red)"/>
 </symbol>
   <symbol id="sprite-memory" viewBox="0 0 160 112">
-    <text x="47" y="92" font-size="86" fill="#2563EB" font-family="Golos Text, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" text-anchor="middle">8</text>
-    <text x="113" y="92" font-size="86" fill="#0B1220" font-family="Golos Text, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" text-anchor="middle">5</text>
+    <text x="64" y="96" font-size="104" fill="#BFDBFE" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
+    <text x="104" y="98" font-size="84" fill="#2563EB" style="stroke: var(--art-bg, #F5F5F7)" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
 </symbol>
 
-  <symbol id="catalog-memory" viewBox="0 0 160 112">
-    <text x="47" y="92" font-size="86" fill="#1E8C78" stroke="#0B1220" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Golos Text, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" text-anchor="middle">8</text>
-    <text x="113" y="92" font-size="86" fill="#F0B23A" stroke="#0B1220" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Golos Text, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" text-anchor="middle">5</text>
-</symbol>
-  <symbol id="catalog-bee" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="20 22 210 172">
-<ellipse fill="none" cx="122" cy="184" rx="62" ry="7"/>
-<ellipse fill="#DBEAFE" fill-opacity=".95" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="100" cy="64" rx="21" ry="33" transform="rotate(-26 100 64)"/>
-<g transform="rotate(-10 112 118)"><path fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M48 112 L28 119 L48 127Z"/><ellipse fill="#F0B23A" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="112" cy="118" rx="60" ry="43"/><path fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M86.0 79.2 L87.6 78.7 L89.2 78.2 L90.8 77.8 L92.4 77.4 L94.0 77.0 L95.6 76.6 L97.2 76.3 L98.8 76.1 L100.4 75.8 L102.0 75.6 L102.0 160.4 L100.4 160.2 L98.8 159.9 L97.2 159.7 L95.6 159.4 L94.0 159.0 L92.4 158.6 L90.8 158.2 L89.2 157.8 L87.6 157.3 L86.0 156.8Z"/><path fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M118.0 75.2 L119.6 75.3 L121.2 75.5 L122.8 75.7 L124.4 75.9 L126.0 76.2 L127.6 76.5 L129.2 76.8 L130.8 77.2 L132.4 77.6 L134.0 78.0 L134.0 158.0 L132.4 158.4 L130.8 158.8 L129.2 159.2 L127.6 159.5 L126.0 159.8 L124.4 160.1 L122.8 160.3 L121.2 160.5 L119.6 160.7 L118.0 160.8Z"/><path fill="none" d="M78 96 Q100 80 132 84"/></g>
-<circle fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="176" cy="102" r="31"/>
-<circle fill="#FFFFFF" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="187" cy="96" r="10.5"/><circle fill="#0B1220" cx="190" cy="97" r="5.2"/>
-<path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" d="M172 120 Q182 127 194 120"/>
-<path fill="none" stroke="#0B1220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M163 74 C158 56 163 42 174 36 M186 73 C193 58 203 51 214 52"/><circle fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="174" cy="35" r="6"/><circle fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="214" cy="52" r="6"/>
-<ellipse fill="#FFFFFF" fill-opacity=".9" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" cx="132" cy="56" rx="20" ry="32" transform="rotate(16 132 56)"/>
-</svg></symbol>
-  <symbol id="catalog-tabysh" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="36 8 168 186">
-<ellipse fill="none" cx="120" cy="186" rx="74" ry="7"/>
-<path fill="#FFFFFF" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M66 150 C62 110 80 62 110 30 Q120 20 130 30 C160 62 178 110 174 150Z"/>
-<path fill="#E1E7F0" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M120 23 Q125 25 130 30 C160 62 178 110 174 150 L132 150 C136 108 132 66 120 23Z"/>
-<path fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M120 30 C118 72 118 112 120 148"/>
-<path fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M116 34 C100 66 92 106 92 148 M124 34 C140 66 148 106 148 148"/>
-<path fill="none" stroke="#0B1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M120 132 c0-9-7-12-12-10s-7 8-3 10 7 0 6-3 M120 132 c0-9 7-12 12-10s7 8 3 10-7 0-6-3 M120 132 v-14"/>
-<path fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M52 152 Q54 140 68 139 L116 144 L118 180 Q88 184 58 177 Q48 173 52 152Z"/>
-<path fill="#0B1220" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M188 152 Q186 140 172 139 L124 144 L122 180 Q152 184 182 177 Q192 173 188 152Z"/>
-<path fill="none" stroke="#F0B23A" stroke-width="2.4" stroke-linecap="round" d="M86 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M86 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3 M154 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M154 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3"/>
-<path fill="none" stroke="#0B1220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M120 24 C126 15 136 14 141 20"/>
-<path fill="#E1513A" stroke="#0B1220" stroke-width="2.6" stroke-linejoin="round" d="M139 18 C148 21 151 32 145 41 C140 35 137 27 139 18Z"/>
-</svg></symbol>
+  <symbol id="catalog-memory" viewBox="0 0 160 112"><use href="#sprite-memory"/></symbol>
+  <symbol id="catalog-bee" viewBox="0 0 160 112"><use href="#sprite-bee"/></symbol>
+  <symbol id="catalog-tabysh" viewBox="0 0 160 112"><use href="#sprite-tabysh"/></symbol>
   <radialGradient id="lens" cx="32%" cy="22%" r="88%"><stop stop-color="white"/><stop offset=".5" stop-color="#c1e7ff"/><stop offset=".82" stop-color="#80b9fc"/><stop offset="1" stop-color="#ecf9ff"/></radialGradient>
   <g id="glass-lens"><path d="M25 65C18 30 54 9 94 12s55 24 48 52-30 37-72 34Q30 96 25 65Z" fill="url(#lens)" stroke="white" stroke-width="2"/><path d="M36 43q7-16 33-21" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
   <symbol id="aqua-bee" viewBox="0 0 160 112"><use href="#sprite-bee"/></symbol>
@@ -1272,6 +1406,55 @@ html:not([data-look]) #vMenu { background: none; }
 </defs></svg>
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
+<div class="cg-home lk-cg">
+  <section class="cg-banners" aria-label="Главное">
+    <a class="cg-ban cg-ban-main" href="#bee" data-preset="bee:0">
+      <span class="cg-ban-text"><small>Spelling Bee</small><b>90 английских слов на&nbsp;слух</b><span>Слово звучит — вы пишете его по буквам. Три уровня, от «apple» до «ancient».</span><span class="cg-ban-btn">Начать с уровня 1</span></span>
+      <svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg>
+    </a>
+    <a class="cg-ban cg-ban-a" href="#tabysh" data-preset="tabysh:1"><span class="cg-ban-text"><small>Так табыш</small><b>Буквы ң, ө, ү</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></a>
+    <a class="cg-ban cg-ban-b" href="#memory" data-preset="memory:divOnly"><span class="cg-ban-text"><small>Memory mee</small><b>Только деление</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg></a>
+  </section>
+
+  <section class="cg-shelf" aria-labelledby="cgShelfT">
+    <div class="cg-shelf-head"><h2 id="cgShelfT">Упражнения</h2><span>6 подборок · 3 игры</span></div>
+    <div class="cg-prods">
+      <a class="cg-prod" href="#bee" data-preset="bee:0"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 1</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · простые слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#bee" data-preset="bee:1"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 2</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · сочетания букв</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#bee" data-preset="bee:2"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 3</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · трудные слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#tabysh" data-preset="tabysh:0"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg><span class="cg-badge">Деңгээл 1</span></span><b class="cg-big">12 сөз</b><span class="cg-title">Так табыш</span><span class="cg-sub">Кыргызский · простые слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="tabysh" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#memory" data-preset="memory:pm"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">Однозначные</span></span><b class="cg-big">5 чисел</b><span class="cg-title">Memory mee</span><span class="cg-sub">Плюс и минус в уме</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#memory" data-preset="memory:divOnly"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">Сложно</span></span><b class="cg-big">÷ нацело</b><span class="cg-title">Memory mee</span><span class="cg-sub">Только деление</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+    </div>
+  </section>
+
+  <section class="cg-shelf" aria-labelledby="cgRoundsT">
+    <div class="cg-shelf-head"><h2 id="cgRoundsT">Подборки</h2></div>
+    <div class="cg-circles">
+      <a href="#bee" data-preset="bee:0"><span>Aa</span>Простые слова</a>
+      <a href="#bee" data-preset="bee:1"><span>sh</span>Сочетания букв</a>
+      <a href="#bee" data-preset="bee:2"><span>rh</span>Трудные слова</a>
+      <a href="#tabysh" data-preset="tabysh:1"><span>ӨҮ</span>Буквы ң, ө, ү</a>
+      <a href="#memory" data-preset="memory:mulOnly"><span>×</span>Умножение</a>
+      <a href="#memory" data-preset="memory:divOnly"><span>÷</span>Деление</a>
+    </div>
+  </section>
+
+  <section class="cg-shelf cg-recs" id="recordsCg" data-records aria-labelledby="cgRecT">
+    <div class="cg-shelf-head"><h2 id="cgRecT">Мои рекорды</h2><span>самая длинная серия верных ответов</span></div>
+    <div class="cg-rec-row">
+      <a href="#bee"><b data-rec="bee" data-empty="—">—</b><span>Spelling Bee</span><small data-rec-u="bee">ещё не играли</small></a>
+      <a href="#tabysh"><b data-rec="tabysh" data-empty="—">—</b><span>Так табыш</span><small data-rec-u="tabysh">ещё не играли</small></a>
+      <a href="#memory"><b data-rec="memory" data-empty="—">—</b><span>Memory mee</span><small data-rec-u="memory">ещё не играли</small></a>
+    </div>
+  </section>
+
+  <footer class="cg-foot">
+    <div><b>Игры</b><a href="#bee">Spelling Bee</a><a href="#tabysh">Так табыш</a><a href="#memory">Memory mee</a></div>
+    <div><b>Подборки</b><a href="#bee" data-preset="bee:2">Трудные слова</a><a href="#tabysh" data-preset="tabysh:1">Буквы ң, ө, ү</a><a href="#memory" data-preset="memory:divOnly">Деление</a></div>
+    <div><b>Как заниматься</b><span>10 минут в день. Одно упражнение за раз. Цель — побить свой рекорд.</span></div>
+  </footer>
+</div>
 <div class="wrap launcher">
 <p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
 <h1>Во что <span class="hl">сыграем?</span></h1>
@@ -1313,6 +1496,7 @@ html:not([data-look]) #vMenu { background: none; }
 <!-- ============ WORD GAME (bee + tabysh) ============ -->
 <main id="vWord" class="view" hidden>
   <div class="gwrap">
+    <nav class="cg-crumbs lk-cg" aria-label="Путь"><a href="#">Главная</a><span>›</span><a href="#">Игры</a><span>›</span><b id="cgCrumbW">Spelling Bee</b></nav>
     <div class="gtop">
       <a class="icon-back" href="#" aria-label="Все игры">← Игры</a>
       <div class="pbar" aria-hidden="true"><i id="wProg"></i></div>
@@ -1393,6 +1577,7 @@ html:not([data-look]) #vMenu { background: none; }
 <!-- ============ MEMORY MEE ============ -->
 <main id="vMemory" class="view" hidden>
   <div class="gwrap">
+    <nav class="cg-crumbs lk-cg" aria-label="Путь"><a href="#">Главная</a><span>›</span><a href="#">Игры</a><span>›</span><b>Memory mee</b></nav>
     <div class="gtop">
       <a class="icon-back" href="#" aria-label="Все игры">← Игры</a>
       <div class="pbar" aria-hidden="true"><i id="mProg"></i></div>
@@ -1672,6 +1857,26 @@ document.addEventListener("click", e => {
   if (g === "memory") { $("mOp").value = v; $("mOp").dispatchEvent(new Event("change")); }
   else store.set(g + "-round", +v);
 });
+
+// «Читай-город» search: a game name, or any word from the lists — opens that game at the right level
+(function cgSearch() {
+  const form = $("cgSearch"); if (!form) return;
+  const msg = $("cgMsg");
+  const games = [["bee", /spell|bee|англ|english/], ["tabysh", /табыш|кыргыз|kyrgyz/], ["memory", /memory|мем|счёт|счет|числ|цифр|арифм/]];
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = $("cgQ").value.trim().toLowerCase(); msg.hidden = true;
+    if (!q) return;
+    for (const [g, re] of games) if (re.test(q)) { location.hash = "#" + g; return; }
+    for (const g of ["bee", "tabysh"]) {
+      const r = D[g].rounds.findIndex(round => round.words.some(w => String(w).toLowerCase() === q));
+      if (r >= 0) { store.set(g + "-round", r); location.hash = "#" + g; $("cgQ").value = ""; return; }
+    }
+    msg.textContent = `Слова «${q}» нет в списках. Попробуйте другое или откройте игру.`; msg.hidden = false;
+  });
+  $("cgQ").addEventListener("input", () => { msg.hidden = true; });
+  window.addEventListener("hashchange", () => { const g = location.hash.slice(1); if ($("cgCrumbW") && (g === "bee" || g === "tabysh")) $("cgCrumbW").textContent = g === "bee" ? "Spelling Bee" : "Так табыш"; });
+})();
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
