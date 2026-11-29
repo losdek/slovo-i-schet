@@ -3,6 +3,12 @@
 <script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg" || look === "pro") document.documentElement.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -940,6 +946,103 @@ html[data-look="pro"] #wStage, html[data-look="pro"] #mStage .flash { background
   .top .logo { gap: .3rem; font-size: 1rem; }
   .top .act { min-width: 3rem; }
 }
+
+/* ================= MAIN LOOK in the «за минуту» style =================
+   White page, thin #E3E8F0 hairlines, 8–14px corners, Unbounded headings + Onest text, blue gradient buttons,
+   a word set in a gradient box, drawings on grid paper. Scoped to the main look only. */
+:root { --display: "Unbounded", "Onest", "Golos Text", sans-serif; --grad: linear-gradient(135deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%); --paper: #F7F9FC; --grid: #E1E7F0; }
+html:not([data-look]) {
+  --page: #FFFFFF; --sheet: #FFFFFF; --field: #F5F7FB; --field-2: #EDF1F8;
+  --ink: #0B1220; --muted: #52637A; --line: #E3E8F0; --line-2: #CBD5E1;
+  --accent: #2563EB; --accent-hover: #1D4ED8; --accent-ink: #1D4ED8; --accent-soft: #EFF6FF;
+  --chip: #EFF6FF; --chip-hover: #DBEAFE; --chip-ink: #1D4ED8;
+  --font: "Onest", "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --r-sheet: .85rem; --r: .55rem;
+}
+html:not([data-look]) body { background: #FFFFFF; }
+html:not([data-look]) :is(h1, h2, h3, .launch-info strong) { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; }
+html:not([data-look]) .btn { border: 1px solid var(--accent); background: var(--grad); color: #FFFFFF; }
+html:not([data-look]) .btn:hover { background: var(--grad); filter: brightness(1.07); box-shadow: 0 .6rem 1.4rem -.7rem rgba(37, 99, 235, .6); }
+html:not([data-look]) .btn.ghost { border-color: var(--line-2); background: #FFFFFF; color: var(--ink); }
+html:not([data-look]) .btn.ghost:hover { background: var(--field); filter: none; box-shadow: none; }
+html:not([data-look]) .btn:disabled, html:not([data-look]) #wSubmit:disabled { border-color: var(--line); background: var(--field); color: #94A3B8; filter: none; box-shadow: none; }
+
+/* header: thin sticky bar, wordmark in Unbounded with a blue dot, active link underlined */
+html:not([data-look]) .top { position: sticky; top: 0; z-index: 40; padding-top: 0; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+html:not([data-look]) .top-sheet { min-height: 3.9rem; padding-left: 0; padding-right: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html:not([data-look]) .logo-text { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -0.025em; }
+html:not([data-look]) .logo-text::after { content: "."; color: var(--accent); }
+html:not([data-look]) .top nav a { margin: 0 .55rem; padding: .55rem .1rem; border-radius: 0; background: none; color: var(--muted); font-weight: 500; }
+html:not([data-look]) .top nav a:hover { background: none; color: var(--ink); }
+html:not([data-look]) .top nav a[aria-current="page"] { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+html:not([data-look]) .act { color: var(--muted); }
+html:not([data-look]) .act:hover { background: var(--field); color: var(--ink); }
+
+/* launcher */
+.m-eyebrow, .m-sub { display: none; }
+html:not([data-look]) #vMenu { background: radial-gradient(42rem 34rem at 96% 6%, rgba(37, 99, 235, .13), rgba(37, 99, 235, 0) 70%); }
+html:not([data-look]) .launcher { max-width: 72rem; padding-block: clamp(2.5rem, 8vh, 5.5rem) 4rem; }
+html:not([data-look]) .m-eyebrow { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+html:not([data-look]) .launcher h1 { margin: .85rem 0 1rem; font: 700 clamp(2.2rem, 5.2vw, 4.4rem)/1.06 var(--display); letter-spacing: -0.04em; color: var(--ink); }
+html:not([data-look]) .launcher h1 .hl { display: inline-block; padding: .08em .2em .18em .16em; border-radius: .6rem; background: var(--grad); color: #FFFFFF; line-height: .95; }
+html:not([data-look]) .m-sub { display: block; max-width: 36rem; margin: 0 0 2.5rem; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
+html:not([data-look]) .launch-grid { gap: 1.25rem; }
+html:not([data-look]) .launch-game { grid-template-rows: auto 1fr; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: .9rem; background: #FFFFFF; overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .2s ease; }
+html:not([data-look]) .launch-game > svg { height: auto; aspect-ratio: 16 / 10; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; background-position: -1px -1px; overflow: visible; transition: transform .35s var(--ease); }
+html:not([data-look]) .launch-info { gap: .5rem; padding: 1.25rem 1.4rem 1.4rem; }
+html:not([data-look]) .launch-info small { justify-self: start; padding: .22rem .65rem; border-radius: 999px; background: #EFF6FF; color: var(--accent-ink); font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+html:not([data-look]) .launch-info strong { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.15; }
+html:not([data-look]) .launch-info > span { color: var(--muted); }
+html:not([data-look]) .launch-arrow { top: .9rem; right: .9rem; width: 2.4rem; height: 2.4rem; background: #FFFFFF; color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; transition: background .2s ease, color .2s ease, transform .2s var(--ease); }
+@media (hover: hover) {
+  html:not([data-look]) .launch-game:hover { transform: translateY(-4px); border-color: #BFDBFE; box-shadow: 0 1.5rem 2.75rem -1.75rem rgba(37, 99, 235, .5); }
+  html:not([data-look]) .launch-game:hover .launch-arrow { background: var(--grad); color: #FFFFFF; box-shadow: none; transform: translateX(2px); }
+}
+html:not([data-look]) .launch-game:active { transform: scale(.985); }
+html:not([data-look]) .launch-records { margin-top: 1.5rem; padding: 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: .9rem; background: #FFFFFF; }
+html:not([data-look]) .launch-records h2 { font-size: 1.1rem; }
+html:not([data-look]) .launch-records .rec-list .v { font-family: var(--display); }
+html:not([data-look]) .launcher > * { animation: rise .55s var(--ease) backwards; }
+html:not([data-look]) .launcher > h1 { animation-delay: .04s; } html:not([data-look]) .launcher > .m-sub { animation-delay: .08s; }
+html:not([data-look]) .launcher > .launch-grid { animation-delay: .12s; } html:not([data-look]) .launcher > .launch-records { animation-delay: .18s; }
+@media (max-width: 700px) {
+  html:not([data-look]) .launcher { padding-top: 1.75rem; }
+  html:not([data-look]) .m-sub { margin-bottom: 1.5rem; }
+  html:not([data-look]) .launch-grid { gap: .7rem; }
+  html:not([data-look]) .launch-game { grid-template: auto / 5.4rem minmax(0, 1fr) 2rem; align-items: center; gap: .9rem; padding: .7rem .9rem .7rem .7rem; }
+  html:not([data-look]) .launch-game > svg { height: 4.4rem; aspect-ratio: auto; padding: .15rem; border: 1px solid var(--line); border-radius: .6rem; }
+  html:not([data-look]) .launch-info { padding: 0; gap: .3rem; }
+  html:not([data-look]) .launch-info small { padding: .12rem .5rem; font-size: .66rem; }
+  html:not([data-look]) .launch-arrow { position: static; width: 2rem; height: 2rem; }
+}
+
+/* game screens */
+html:not([data-look]) .gwrap { max-width: 54rem; }
+html:not([data-look]) .panel { border: 1px solid var(--line); border-radius: .9rem; background: #FFFFFF; box-shadow: none; }
+html:not([data-look]) :is(.icon-back, .icon-btn, .lives, .stat) { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
+html:not([data-look]) .pbar { height: .45rem; background: var(--field-2); }
+html:not([data-look]) .pbar i { background: var(--grad); }
+html:not([data-look]) .game-art { border-radius: .6rem; box-shadow: inset 0 0 0 1px var(--line); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 14px 14px; }
+html:not([data-look]) .seg { background: var(--field); box-shadow: inset 0 0 0 1px var(--line); border-radius: .6rem; }
+html:not([data-look]) .seg button[aria-pressed="true"] { background: #FFFFFF; color: var(--accent-ink); box-shadow: 0 1px 2px rgba(11, 18, 32, .08), inset 0 0 0 1px var(--line); }
+html:not([data-look]) #wStage { border-radius: .8rem; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+html:not([data-look]) #wStage #wHear { background: var(--grad); box-shadow: 0 .7rem 1.6rem -.8rem rgba(37, 99, 235, .65); }
+html:not([data-look]) #wStage #wHear.speaking { box-shadow: 0 0 0 .45rem #DBEAFE; }
+html:not([data-look]) .wgame .reply { background: #EFF6FF; box-shadow: inset 0 0 0 1px #BFDBFE; }
+html:not([data-look]) :is(.answer, .mrow input) { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line-2); font-family: var(--display); }
+html:not([data-look]) .answer { border-radius: .65rem; letter-spacing: .03em; }
+html:not([data-look]) .answer::placeholder, html:not([data-look]) .mrow input::placeholder { font-family: var(--font); }
+html:not([data-look]) :is(.answer, .mrow input):focus { box-shadow: inset 0 0 0 2px var(--accent); }
+html:not([data-look]) .msel select { background-color: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line-2); border-radius: .6rem; }
+html:not([data-look]) .tile { font-family: var(--display); }
+html:not([data-look]) .hintbox .ask { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line-2); }
+html:not([data-look]) .flash { border-radius: .85rem; box-shadow: inset 0 0 0 1px var(--line); background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
+html:not([data-look]) .flash .n:is(.num, .res) { font-family: var(--display); letter-spacing: -0.04em; }
+html:not([data-look]) .finish .score b { font-family: var(--display); }
+html:not([data-look]) .verdict .steps .st { font-family: var(--display); font-weight: 600; font-size: .88rem; }
+html:not([data-look]) .dlg { border-radius: .9rem; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 4rem -1rem rgba(11, 18, 32, .35); }
+html:not([data-look]) .cfg-pop { border-radius: .75rem; box-shadow: 0 0 0 1px var(--line), 0 1rem 2.5rem -.75rem rgba(11, 18, 32, .25); }
+html:not([data-look]) .wplay { background: #EFF6FF; }
 </style>
 
 <header class="top">
@@ -977,58 +1080,67 @@ html[data-look="pro"] #wStage, html[data-look="pro"] #mStage .flash { background
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
   <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
-  <symbol id="sprite-bee" viewBox="0 0 160 112">
-    <g transform="rotate(-12 80 60)" stroke="#173b78" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M80 53C39 44 45 12 61 15c13 2 22 22 19 38Zm3-2c-3-21 11-43 24-37 16 9 0 30-24 37Z" fill="var(--wing,#daefff)"/>
-      <path d="m38 71-12-5 14-5" fill="#173b78"/>
-      <ellipse cx="70" cy="65" rx="33" ry="21" fill="var(--honey,#ffc857)"/>
-      <path d="M53 47q-8 16-2 34m15-37q-8 19-1 41" fill="none" stroke-width="7"/>
-      <path d="m70 85-7 8m17-10-1 9" fill="none"/>
-      <circle cx="105" cy="59" r="16" fill="var(--honey,#ffc857)"/><circle cx="111" cy="56" r="2" fill="#173b78"/>
-      <path d="M103 43q1-10 8-11m-1 13q7-9 13-6" fill="none"/>
-    </g>
-  </symbol>
-  <symbol id="sprite-tabysh" viewBox="0 0 160 112">
-    <g stroke="#1e427e" stroke-width="2.8" stroke-linejoin="round">
-      <path d="M32 81Q37 52 58 25l19-13q3-3 6 0l19 13q20 27 26 56Z" fill="var(--felt,#fff)"/>
-      <path d="M80 14q-13 26-12 60m14-60q12 28 11 61" fill="none" stroke="#6599d1"/>
-      <path d="M76 50q-9-17-15-8-5 8 5 9m18-1q9-17 15-8 5 8-5 9m-16-3v17m4-17v17" fill="none"/>
-      <path d="M28 70q22-3 42 7l10 9 10-9q20-10 42-7l-5 23q-46 15-94-1Z" fill="#234e90"/>
-      <path d="M35 77q20 0 34 9m56-9q-20 0-34 9" stroke="#e1efff" fill="none"/>
-      <path d="M80 13q7-9 14-4l6 5" fill="none" stroke-width="4"/>
-    </g>
-  </symbol>
-  <symbol id="sprite-memory" viewBox="0 0 160 112">
-    <g stroke="#183d83" stroke-width="2.5" stroke-linejoin="round">
-      <g transform="rotate(-14 55 53)"><rect x="18" y="20" width="61" height="67" rx="12" fill="var(--back,#c6ddff)"/><path d="M36 40h25L45 69" stroke="#1c4c9d" stroke-width="7" fill="none"/></g>
-      <g transform="rotate(9 100 63)"><rect x="72" y="29" width="67" height="68" rx="12" fill="var(--tile,#2563eb)"/><path d="M86 62h13m-6.5-6.5v13m12-19q17-7 17 4 0 6-9 8 11 1 10 8-1 10-18 7" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
-    </g>
-  </symbol>
+  <symbol id="sprite-bee" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="20 22 210 172">
+<ellipse fill="#0B1220" fill-opacity=".08" cx="122" cy="184" rx="62" ry="7"/>
+<ellipse fill="#DBEAFE" fill-opacity=".95" cx="100" cy="64" rx="21" ry="33" transform="rotate(-26 100 64)"/>
+<g transform="rotate(-10 112 118)"><path fill="#1D1B2E" d="M48 112 L28 119 L48 127Z"/><ellipse fill="#F0B23A" cx="112" cy="118" rx="60" ry="43"/><path fill="#1D1B2E" d="M86.0 79.2 L87.6 78.7 L89.2 78.2 L90.8 77.8 L92.4 77.4 L94.0 77.0 L95.6 76.6 L97.2 76.3 L98.8 76.1 L100.4 75.8 L102.0 75.6 L102.0 160.4 L100.4 160.2 L98.8 159.9 L97.2 159.7 L95.6 159.4 L94.0 159.0 L92.4 158.6 L90.8 158.2 L89.2 157.8 L87.6 157.3 L86.0 156.8Z"/><path fill="#1D1B2E" d="M118.0 75.2 L119.6 75.3 L121.2 75.5 L122.8 75.7 L124.4 75.9 L126.0 76.2 L127.6 76.5 L129.2 76.8 L130.8 77.2 L132.4 77.6 L134.0 78.0 L134.0 158.0 L132.4 158.4 L130.8 158.8 L129.2 159.2 L127.6 159.5 L126.0 159.8 L124.4 160.1 L122.8 160.3 L121.2 160.5 L119.6 160.7 L118.0 160.8Z"/><path fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="6" stroke-linecap="round" d="M78 96 Q100 80 132 84"/></g>
+<circle fill="#1D1B2E" cx="176" cy="102" r="31"/>
+<circle fill="#FFFFFF" cx="187" cy="96" r="10.5"/><circle fill="#1D1B2E" cx="190" cy="97" r="5.2"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" d="M172 120 Q182 127 194 120"/>
+<path fill="none" stroke="#1D1B2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M163 74 C158 56 163 42 174 36 M186 73 C193 58 203 51 214 52"/><circle fill="#1D1B2E" cx="174" cy="35" r="6"/><circle fill="#1D1B2E" cx="214" cy="52" r="6"/>
+<ellipse fill="#FFFFFF" fill-opacity=".9" cx="132" cy="56" rx="20" ry="32" transform="rotate(16 132 56)"/>
+</svg></symbol>
+  <symbol id="sprite-tabysh" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="36 8 168 186">
+<ellipse fill="#0B1220" fill-opacity=".08" cx="120" cy="186" rx="74" ry="7"/>
+<path fill="#FFFFFF" d="M66 150 C62 110 80 62 110 30 Q120 20 130 30 C160 62 178 110 174 150Z"/>
+<path fill="#E1E7F0" d="M120 23 Q125 25 130 30 C160 62 178 110 174 150 L132 150 C136 108 132 66 120 23Z"/>
+<path fill="none" stroke="#C3CAD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M120 30 C118 72 118 112 120 148"/>
+<path fill="none" stroke="#C3CAD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M116 34 C100 66 92 106 92 148 M124 34 C140 66 148 106 148 148"/>
+<path fill="none" stroke="#1D1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M120 132 c0-9-7-12-12-10s-7 8-3 10 7 0 6-3 M120 132 c0-9 7-12 12-10s7 8 3 10-7 0-6-3 M120 132 v-14"/>
+<path fill="#1D1B2E" d="M52 152 Q54 140 68 139 L116 144 L118 180 Q88 184 58 177 Q48 173 52 152Z"/>
+<path fill="#1D1B2E" d="M188 152 Q186 140 172 139 L124 144 L122 180 Q152 184 182 177 Q192 173 188 152Z"/>
+<path fill="none" stroke="#F0B23A" stroke-width="2.4" stroke-linecap="round" d="M86 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M86 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3 M154 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M154 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3"/>
+<path fill="none" stroke="#1D1B2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M120 24 C126 15 136 14 141 20"/>
+<path fill="#E1513A" d="M139 18 C148 21 151 32 145 41 C140 35 137 27 139 18Z"/>
+</svg></symbol>
+  <symbol id="sprite-memory" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="6 36 228 142" font-family="Unbounded, Onest, Golos Text, sans-serif" font-weight="700" text-anchor="middle">
+<ellipse fill="#0B1220" fill-opacity=".08" cx="120" cy="170" rx="96" ry="7"/>
+<rect fill="#1E8C78" x="12" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="42" y="133" font-size="30">5</text><rect fill="#F0B23A" x="90" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="120" y="133" font-size="30">8</text><rect fill="#2563EB" x="168" y="92" width="60" height="60" rx="12"/><text fill="#FFFFFF" x="198" y="133" font-size="27">16</text>
+<path fill="none" stroke="#1D1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M44 84 Q81 46 118 84"/><path fill="none" stroke="#1D1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M122 84 Q159 46 196 84"/>
+<path fill="#1D1B2E" d="M112 78 l9 7 -11 3z"/><path fill="#1D1B2E" d="M190 78 l9 7 -11 3z"/>
+<text fill="#1E8C78" x="81" y="52" font-size="17">+3</text><text fill="#E1513A" x="159" y="52" font-size="17">×2</text>
+</svg></symbol>
 
-  <symbol id="catalog-memory" viewBox="0 0 160 112">
-    <g transform="rotate(-7 80 56)" stroke="#0e3593" stroke-width="3">
-      <path d="M12 26h136v62H12V67q10-2 10-10T12 47Z" fill="#fff"/>
-      <path d="M94 27v60" stroke-dasharray="4 4"/><path d="M102 42v27m5-27v27m8-27v27m4-27v27m8-27v27m5-27v27"/>
-      <path d="M33 48q2-12 16-9 14 5 2 17L37 70h24m6-28h16L72 70" fill="none" stroke="#205bd7" stroke-width="7" stroke-linecap="round"/>
-    </g>
-  </symbol>
-  <symbol id="catalog-bee" viewBox="0 0 160 112">
-    <g transform="rotate(16 80 56)" stroke="#173e98" stroke-width="3" stroke-linejoin="round">
-      <path d="M69 43Q29 7 22 33q-5 26 44 27-37 6-32 24t37-11m18-30q41-36 48-10 5 26-44 27 37 6 32 24T89 73" fill="white"/>
-      <path d="M80 99q-25-22-16-49 6-13 16-14 23 4 18 34-4 18-18 29Z" fill="#ffcf62"/>
-      <path d="M62 54q16 8 36 0m-34 17q17 8 32-1" stroke-width="7"/>
-      <circle cx="80" cy="30" r="13" fill="#174395"/><path d="m74 20-8-10m19 9 9-10" fill="none"/>
-    </g>
-  </symbol>
-  <symbol id="catalog-tabysh" viewBox="0 0 160 112">
-    <g stroke="#184396" stroke-width="3" stroke-linejoin="round">
-      <path d="M28 84q15-43 36-61l21-12 18 16q16 20 26 53Z" fill="#fff"/>
-      <path d="M85 15q-23 32-25 65m29-63q0 36 17 62" fill="none"/>
-      <path d="m76 52 7-13 7 13-7 12Z" fill="#b5d6ff"/>
-      <path d="M23 69q23 13 51 11l10 9 5-12q20-3 43-15l-5 24q-48 24-101 5Z" fill="#2d63cf"/>
-      <path d="m33 82 7 4 7-2 7 4 7-2m36-2 6-5 6 1 6-5 6 1" stroke="#fff" fill="none"/>
-    </g>
-  </symbol>
+  <symbol id="catalog-memory" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="6 36 228 142" font-family="Unbounded, Onest, Golos Text, sans-serif" font-weight="700" text-anchor="middle">
+<ellipse fill="none" cx="120" cy="170" rx="96" ry="7"/>
+<rect fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="12" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="42" y="133" font-size="30">5</text><rect fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="90" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="120" y="133" font-size="30">8</text><rect fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" x="168" y="92" width="60" height="60" rx="12"/><text fill="#1D4ED8" x="198" y="133" font-size="27">16</text>
+<path fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M44 84 Q81 46 118 84"/><path fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" d="M122 84 Q159 46 196 84"/>
+<path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M112 78 l9 7 -11 3z"/><path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M190 78 l9 7 -11 3z"/>
+<text fill="#1D4ED8" x="81" y="52" font-size="17">+3</text><text fill="#1D4ED8" x="159" y="52" font-size="17">×2</text>
+</svg></symbol>
+  <symbol id="catalog-bee" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="20 22 210 172">
+<ellipse fill="none" cx="122" cy="184" rx="62" ry="7"/>
+<ellipse fill="#E6EEFD" fill-opacity=".95" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="100" cy="64" rx="21" ry="33" transform="rotate(-26 100 64)"/>
+<g transform="rotate(-10 112 118)"><path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M48 112 L28 119 L48 127Z"/><ellipse fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="112" cy="118" rx="60" ry="43"/><path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M86.0 79.2 L87.6 78.7 L89.2 78.2 L90.8 77.8 L92.4 77.4 L94.0 77.0 L95.6 76.6 L97.2 76.3 L98.8 76.1 L100.4 75.8 L102.0 75.6 L102.0 160.4 L100.4 160.2 L98.8 159.9 L97.2 159.7 L95.6 159.4 L94.0 159.0 L92.4 158.6 L90.8 158.2 L89.2 157.8 L87.6 157.3 L86.0 156.8Z"/><path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M118.0 75.2 L119.6 75.3 L121.2 75.5 L122.8 75.7 L124.4 75.9 L126.0 76.2 L127.6 76.5 L129.2 76.8 L130.8 77.2 L132.4 77.6 L134.0 78.0 L134.0 158.0 L132.4 158.4 L130.8 158.8 L129.2 159.2 L127.6 159.5 L126.0 159.8 L124.4 160.1 L122.8 160.3 L121.2 160.5 L119.6 160.7 L118.0 160.8Z"/><path fill="none" d="M78 96 Q100 80 132 84"/></g>
+<circle fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="176" cy="102" r="31"/>
+<circle fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="187" cy="96" r="10.5"/><circle fill="#1D4ED8" cx="190" cy="97" r="5.2"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" d="M172 120 Q182 127 194 120"/>
+<path fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M163 74 C158 56 163 42 174 36 M186 73 C193 58 203 51 214 52"/><circle fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="174" cy="35" r="6"/><circle fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="214" cy="52" r="6"/>
+<ellipse fill="#FFFFFF" fill-opacity=".9" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" cx="132" cy="56" rx="20" ry="32" transform="rotate(16 132 56)"/>
+</svg></symbol>
+  <symbol id="catalog-tabysh" viewBox="0 0 160 112"><svg x="0" y="0" width="160" height="112" viewBox="36 8 168 186">
+<ellipse fill="none" cx="120" cy="186" rx="74" ry="7"/>
+<path fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M66 150 C62 110 80 62 110 30 Q120 20 130 30 C160 62 178 110 174 150Z"/>
+<path fill="#E6EEFD" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M120 23 Q125 25 130 30 C160 62 178 110 174 150 L132 150 C136 108 132 66 120 23Z"/>
+<path fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M120 30 C118 72 118 112 120 148"/>
+<path fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M116 34 C100 66 92 106 92 148 M124 34 C140 66 148 106 148 148"/>
+<path fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M120 132 c0-9-7-12-12-10s-7 8-3 10 7 0 6-3 M120 132 c0-9 7-12 12-10s7 8 3 10-7 0-6-3 M120 132 v-14"/>
+<path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M52 152 Q54 140 68 139 L116 144 L118 180 Q88 184 58 177 Q48 173 52 152Z"/>
+<path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M188 152 Q186 140 172 139 L124 144 L122 180 Q152 184 182 177 Q192 173 188 152Z"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" d="M86 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M86 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3 M154 163 c0-6-5-8-9-7s-5 5-2 7 5 0 4-3 M154 163 c0-6 5-8 9-7s5 5 2 7-5 0-4-3"/>
+<path fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M120 24 C126 15 136 14 141 20"/>
+<path fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" d="M139 18 C148 21 151 32 145 41 C140 35 137 27 139 18Z"/>
+</svg></symbol>
   <radialGradient id="lens" cx="32%" cy="22%" r="88%"><stop stop-color="white"/><stop offset=".5" stop-color="#c1e7ff"/><stop offset=".82" stop-color="#80b9fc"/><stop offset="1" stop-color="#ecf9ff"/></radialGradient>
   <g id="glass-lens"><path d="M25 65C18 30 54 9 94 12s55 24 48 52-30 37-72 34Q30 96 25 65Z" fill="url(#lens)" stroke="white" stroke-width="2"/><path d="M36 43q7-16 33-21" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g>
   <symbol id="aqua-bee" viewBox="0 0 160 112"><use href="#glass-lens"/><use href="#sprite-bee" x="17" y="10" width="126" height="88"/></symbol>
@@ -1038,7 +1150,9 @@ html[data-look="pro"] #wStage, html[data-look="pro"] #mStage .flash { background
 <!-- ============ HOME ============ -->
 <main id="vMenu" class="view">
 <div class="wrap launcher">
-<h1>Во что сыграем?</h1>
+<p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
+<h1>Во что <span class="hl">сыграем?</span></h1>
+<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме.</p>
 <div class="launch-grid">
   <a class="launch-game" href="#bee">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
