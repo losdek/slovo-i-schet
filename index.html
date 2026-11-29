@@ -1827,13 +1827,64 @@ html[data-look="ru"] .lives { background: none; box-shadow: none; }
   html[data-look="ru"] .seg button { display: flex; align-items: center; width: 100%; text-align: left; }
   html[data-look="ru"] #wListBtn { align-self: flex-start; margin-top: .5rem; }
 }
+
+/* ================= «Тест»: drawings, air, motion, interaction ================= */
+html[data-look="ru"] .ru-sec { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.ru-cards { gap: 1.25rem; margin-top: 2rem; }
+.ru-card { position: relative; overflow: hidden; padding: 1.5rem 1.5rem 1.3rem; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, background-color .3s ease; }
+.ru-card-art { position: absolute; top: .9rem; right: .9rem; width: 6.5rem; height: 4.6rem; display: grid; place-items: center; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.ru-card-art svg { width: 100%; height: 100%; }
+.ru-card .ru-card-demo { padding-right: 7rem; }
+.ru-card-y { --art-bg: var(--yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .ru-card:hover { transform: translateY(-6px); box-shadow: 6px 6px 0 var(--ink); }
+  .ru-card:hover .ru-card-art { transform: rotate(-8deg) scale(1.12); }
+}
+.ru-card:active { transform: translateY(0) scale(.98); box-shadow: none; }
+/* counters */
+.ru-stats { border-bottom: 1px solid var(--ink); }
+.ru-stats-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ru-stats-in > div { display: grid; gap: .35rem; padding: clamp(1.5rem, 3vw, 2.25rem) 1rem; }
+.ru-stats-in > div + div { border-left: 1px solid var(--line); }
+.ru-stats b { font: 700 clamp(2.4rem, 4.6vw, 3.8rem)/1 var(--font); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.ru-stats span { color: var(--muted); }
+@media (max-width: 760px) { .ru-stats-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ru-stats-in > div:nth-child(3) { border-left: 0; } .ru-stats-in > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+/* entrances */
+@keyframes ru-up { from { opacity: 0; transform: translateY(1.6rem); } }
+html[data-look="ru"] .ru-h1, html[data-look="ru"] .ru-lead, html[data-look="ru"] .ru-actions, html[data-look="ru"] .ru-demo { animation: ru-up .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+html[data-look="ru"] .ru-lead { animation-delay: .12s; } html[data-look="ru"] .ru-actions { animation-delay: .22s; } html[data-look="ru"] .ru-demo { animation-delay: .3s; }
+.ru-anim .ru-rv { opacity: 0; transform: translateY(2rem); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.ru-anim .ru-rv.in { opacity: 1; transform: none; }
+.ru-anim .ru-stats-in > .ru-rv:nth-child(2) { transition-delay: .08s; } .ru-anim .ru-stats-in > .ru-rv:nth-child(3) { transition-delay: .16s; } .ru-anim .ru-stats-in > .ru-rv:nth-child(4) { transition-delay: .24s; }
+.ru-anim .ru-rv.in .ru-card { animation: ru-up .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.ru-anim .ru-rv.in .ru-card:nth-child(2) { animation-delay: .1s; } .ru-anim .ru-rv.in .ru-card:nth-child(3) { animation-delay: .2s; }
+.ru-btn { transition: background-color .3s ease, transform .15s ease; } .ru-btn:active { transform: scale(.97); }
+/* word of the day quiz */
+.ru-day-word { transition: filter .5s ease, color .3s ease; }
+.ru-day-word.hid { filter: blur(.55em); user-select: none; }
+.ru-day-word.bad { color: #B42318; }
+.ru-try { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 36rem; margin-top: 1.4rem; }
+.ru-try input { flex: 1 1 14rem; min-width: 0; min-height: 3.2rem; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 4px; background: #FFFFFF; font: 600 max(16px, 1.1rem) var(--font); color: var(--ink); }
+.ru-try input:focus { outline: 3px solid var(--yellow); outline-offset: 0; }
+.ru-try button { min-height: 3.2rem; padding: 0 1.4rem; border: 0; border-radius: 4px; background: var(--ink); color: var(--yellow); font: 600 1rem var(--font); cursor: pointer; }
+.ru-try-msg { min-height: 1.5em; margin-top: .7rem; font-weight: 600; }
+.ru-try-msg.ok { color: #15803D; } .ru-try-msg.no { color: #B42318; }
+@keyframes ru-pop { 40% { transform: scale(1.03); } } @keyframes ru-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+.ru-pop { animation: ru-pop .35s ease; } .ru-shake { animation: ru-shake .4s ease; }
+@media (prefers-reduced-motion: reduce) { html[data-look="ru"] :is(.ru-h1, .ru-lead, .ru-actions, .ru-demo, .ru-card) { animation: none !important; } .ru-card, .ru-card-art { transition: none; } }
+
+.ru-day-word.hid { filter: none; user-select: none; letter-spacing: .12em; color: #C9C3B4; }
+.ru-card .ru-chain { font-size: clamp(1.9rem, 2.4vw, 2.5rem); white-space: nowrap; }
+@media (max-width: 860px) { .ru-card-art { width: 4.8rem; height: 3.4rem; } .ru-card .ru-card-demo { padding-right: 5rem; } .ru-card .ru-chain { font-size: 1.9rem; } }
+
+.ru-day-word.hid { white-space: nowrap; overflow: hidden; letter-spacing: .18em; font-size: min(clamp(3.4rem, 11vw, 9rem), calc((min(100vw, 82rem) - 3rem) / (var(--n, 8) * 1.05))); }
 </style>
 
 <header class="top">
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#FFD43B"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#FFD43B"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF"/></svg></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
@@ -1935,24 +1986,33 @@ html[data-look="ru"] .lives { background: none; box-shadow: none; }
     </div>
   </section>
 
-  <section class="ru-sec" aria-labelledby="ruGamesT">
+  <section class="ru-stats" aria-label="Коротко в цифрах"><div class="ru-wrap ru-stats-in">
+    <div class="ru-rv"><b data-count="768">768</b><span>английских слов с&nbsp;озвучкой</span></div>
+    <div class="ru-rv"><b data-count="36">36</b><span>кыргызских слов с&nbsp;ң, ө, ү</span></div>
+    <div class="ru-rv"><b data-count="7">7</b><span>режимов счёта в&nbsp;уме</span></div>
+    <div class="ru-rv"><b data-count="10">10</b><span>минут в&nbsp;день достаточно</span></div>
+  </div></section>
+
+  <section class="ru-sec ru-rv" aria-labelledby="ruGamesT">
     <div class="ru-wrap">
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
       <div class="ru-cards">
-        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#tabysh"><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
+        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-memory"/></svg></span><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#bee"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-bee"/></svg></span><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#tabysh"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-tabysh"/></svg></span><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
       </div>
     </div>
   </section>
 
   <section class="ru-sec ru-lbslot" id="ruLbSlot" aria-label="Таблица лидеров"><div class="ru-wrap" id="ruLbIn"></div></section>
 
-  <section class="ru-sec ru-day" id="ruDay" aria-labelledby="ruDayT">
+  <section class="ru-sec ru-day ru-rv" id="ruDay" aria-labelledby="ruDayT">
     <div class="ru-wrap ru-day-in">
       <p class="ru-kicker" id="ruDayT">Слово дня · <span id="ruDayDate"></span></p>
-      <p class="ru-day-word" id="ruDayWord">apple</p>
+      <p class="ru-day-word hid" id="ruDayWord" aria-live="polite">apple</p>
       <p class="ru-day-acts"><button type="button" class="ru-dash" id="ruDayListen">Послушать</button><a id="ruDayGo" href="#bee" data-preset="bee:0">Тренировать этот уровень</a></p>
+      <form class="ru-try" id="ruTry" autocomplete="off"><input id="ruTryIn" spellcheck="false" autocapitalize="off" placeholder="Напишите слово" aria-label="Ваш ответ"><button type="submit">Проверить</button></form>
+      <p class="ru-try-msg" id="ruTryMsg" role="status"></p>
       <p class="ru-day-note">Каждый день&nbsp;— новое слово из&nbsp;Spelling Bee. Попробуйте записать его, не&nbsp;подглядывая.</p>
     </div>
   </section>
@@ -2740,6 +2800,34 @@ const placeBoard = (() => {
   };
 })();
 placeBoard();
+
+// «Тест»: sections and counters come in as you scroll; the word of the day is a small quiz
+(function ruMotion() {
+  const items = [...document.querySelectorAll(".ru-rv")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const count = el => { const end = +el.dataset.count; if (still) return; const t0 = performance.now(), d = 1100;
+    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const on = el => { if (el.classList.contains("in")) return; el.classList.add("in"); el.querySelectorAll("[data-count]").forEach(count); };
+  if (still || !("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("in")); return; }
+  document.documentElement.classList.add("ru-anim");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { on(e.target); io.unobserve(e.target); } }), { threshold: .15 });
+  items.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) on(el); else io.observe(el); });
+})();
+(function ruQuiz() {
+  const f = $("ruTry"); if (!f) return;
+  const el = $("ruDayWord"), real = el.textContent.trim();
+  el.dataset.word = real; el.textContent = real.replace(/[^\s]/g, "_");          // letter slots until you try
+  el.style.setProperty("--n", real.length);
+  const word = () => real.toLowerCase();
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const a = $("ruTryIn").value.trim().toLowerCase(), m = $("ruTryMsg"); if (!a) return;
+    const ok = a === word();
+    el.textContent = real; el.classList.remove("hid"); el.classList.toggle("bad", !ok); replay(el, "ru-pop");
+    m.textContent = ok ? "Верно! Отличная память." : `Почти. Правильно: ${word()}. Попробуйте завтра новое слово.`;
+    m.className = "ru-try-msg " + (ok ? "ok" : "no"); replay(f, ok ? "ru-pop" : "ru-shake"); buzz(ok ? 25 : [60, 40, 60]);
+  });
+})();
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
