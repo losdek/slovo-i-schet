@@ -1243,7 +1243,7 @@ html[data-look="cg"] .cg-navx { color: var(--muted) !important; }
 .cg-rec-row b { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .cg-rec-row b.empty { color: #B7C0CC; }
 .cg-rec-row span { font-weight: 600; } .cg-rec-row small { color: var(--muted); font-size: .85rem; }
-.cg-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0 calc(-1 * max(.75rem, env(safe-area-inset-left, 0px))); padding: 2.25rem 1.6rem 2.75rem; border-radius: 1.25rem 1.25rem 0 0; background: #0B1220; color: #A7B4C9; font-size: .93rem; }
+.cg-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 0 calc(-1 * max(.75rem, env(safe-area-inset-left, 0px))); padding: 2.25rem 1.6rem 2.75rem; border-radius: 1.25rem 1.25rem 0 0; background: #0B1220; color: #A7B4C9; font-size: .93rem; }
 .cg-foot b { display: block; margin-bottom: .6rem; color: #FFFFFF; }
 .cg-foot a { display: block; padding: .3rem 0; color: #E2E8F0; text-decoration: none; }
 .cg-foot a:hover { text-decoration: underline; }
@@ -1458,23 +1458,55 @@ html[data-look="ru"] .ru-mark { display: grid; place-items: center; width: 2.1re
 @media (max-width: 700px) { .cg-prods-3 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; } }
 
 html[data-look="ru"] .ru-mark { order: -1; }
+
+/* ===== main: more air, facts under the hero, two hero bands, finer borders ===== */
+html:not([data-look]) .launcher { padding-bottom: 6rem; }
+html:not([data-look]) .m-sub { max-width: 42rem; margin-bottom: 1.5rem; }
+.m-facts { display: none; }
+html:not([data-look]) .m-facts { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0 0 clamp(3.5rem, 8vw, 6rem); padding: 0; }
+.m-facts li { padding: .55rem 1rem; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .1); color: #6E6E73; font-size: .95rem; }
+.m-facts b { color: var(--ink); font-weight: 700; }
+html:not([data-look]) .launch-grid { gap: 1.5rem; }
+html:not([data-look]) .launch-game { box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06); }
+html:not([data-look]) .launch-records { margin-top: 2.5rem; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06); }
+.m-band2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 2rem 3rem; margin-top: clamp(4rem, 9vw, 7rem); padding: clamp(1.75rem, 4.5vw, 3.5rem); border-radius: 2rem; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06); }
+.m-band2-blue { background: #EEF4FF; } .m-band2-sun { background: #FFF6D9; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.m-band2-text { display: grid; justify-items: start; gap: .9rem; }
+.m-band2 small { color: #BF4800; font-size: .9rem; font-weight: 600; }
+.m-band2 h2 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.m-band2 p { max-width: 34rem; color: #4A4A50; font-size: 1.05rem; line-height: 1.6; }
+.m-band2-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.m-band2-art { width: 100%; max-width: 24rem; height: auto; justify-self: center; }
+@media (max-width: 760px) { .m-band2, .m-band2-sun { grid-template-columns: minmax(0, 1fr); border-radius: 1.5rem; } .m-band2-art { order: -1; max-width: 14rem; } }
+html:not([data-look]) .m-more { margin-top: clamp(4rem, 9vw, 7rem); }
+html:not([data-look]) .m-steps3 { gap: 1.25rem; }
+html:not([data-look]) :is(.m-steps3 li, .m-faq details) { box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06); }
+html:not([data-look]) .m-what { gap: 1.5rem 3rem; }
+
+/* ===== «Аква»: glass that squishes like jelly when pressed, then springs back ===== */
+html[data-look="pro"] :is(.launch-game, .btn, .seg button, .keys button, #wHear, .icon-back, .icon-btn) { transition: transform .5s cubic-bezier(.34, 1.8, .5, 1), box-shadow .3s ease; }
+html[data-look="pro"] :is(.launch-game, .btn, .seg button, .keys button, #wHear, .icon-back, .icon-btn):active:not(:disabled) { transform: scale(1.04, .9); transition-duration: .12s; transition-timing-function: ease-out; }
+html[data-look="pro"] .launch-game:active { transform: scale(1.02, .94); }
+html[data-look="pro"] .launch-game > svg { transition: transform .6s cubic-bezier(.34, 1.8, .5, 1); }
+html[data-look="pro"] .launch-game:active > svg { transform: scale(.92, 1.08); transition-duration: .12s; }
+@media (hover: hover) and (pointer: fine) { html[data-look="pro"] .launch-game:hover { transform: none !important; } html[data-look="pro"] .launch-game:active { transform: scale(1.02, .94) !important; } html[data-look="pro"] .launch-game:active > svg { transform: scale(.92, 1.08) !important; } }
+@media (prefers-reduced-motion: reduce) { html[data-look="pro"] :is(.launch-game, .launch-game > svg, .btn) { transition: none !important; } }
+
+/* ===== «Тест»: cube mark ===== */
+html[data-look="ru"] svg.ru-mark { display: block; width: 2rem; height: 2rem; background: none; order: -1; }
 </style>
 
 <header class="top">
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><span class="ru-mark lk-ru" aria-hidden="true">СС</span></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#FFD43B"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#2563EB"/></svg></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
         <a href="#bee" data-nav="bee">Spelling Bee</a>
         <a href="#tabysh" data-nav="tabysh">Так табыш</a>
         <a href="#memory" data-nav="memory">Memory mee</a>
-        <a class="lk-cg cg-navx" href="#bee" data-preset="bee:2">Трудные слова</a>
-        <a class="lk-cg cg-navx" href="#tabysh" data-preset="tabysh:1">Буквы ң, ө, ү</a>
-        <a class="lk-cg cg-navx" href="#memory" data-preset="memory:mulOnly">Таблица умножения</a>
-        <a class="lk-cg cg-navx" href="#memory" data-preset="memory:divOnly">Деление</a>
       </nav>
       <div class="acts">
         <div class="cfg">
@@ -1520,26 +1552,12 @@ html[data-look="ru"] .ru-mark { order: -1; }
 
   <linearGradient id="water" x2="85%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b1e7ff"/><stop offset=".64" stop-color="#5a9bff"/><stop offset="1" stop-color="#204fb8"/></linearGradient>
   <symbol id="sprite-bee" viewBox="0 0 160 112">
-    <ellipse cx="57" cy="62" rx="22" ry="9.5" transform="rotate(16 57 62)" fill="#E4EEFA" stroke="#BED3EE" stroke-width="1.2"/>
-    <ellipse cx="103" cy="62" rx="22" ry="9.5" transform="rotate(-16 103 62)" fill="#E4EEFA" stroke="#BED3EE" stroke-width="1.2"/>
-    <ellipse cx="50" cy="45" rx="30" ry="14" transform="rotate(-14 50 45)" fill="#D2E3F8" stroke="#B3CBEA" stroke-width="1.2"/>
-    <ellipse cx="110" cy="45" rx="30" ry="14" transform="rotate(14 110 45)" fill="#D2E3F8" stroke="#B3CBEA" stroke-width="1.2"/>
-    <path d="M24 50 Q48 58 74 47" fill="none" stroke="#C7D7EC" stroke-width="2" stroke-linecap="round"/>
-    <path d="M136 50 Q112 58 86 47" fill="none" stroke="#C7D7EC" stroke-width="2" stroke-linecap="round"/>
-    <path d="M77 103 L80 110 L83 103Z" fill="#26262E"/>
-    <path d="M80 46 C99 46 109 62 106 78 C103 91 91 99 80 105 C69 99 57 91 54 78 C51 62 61 46 80 46Z" fill="#FFC531"/>
-    <g clip-path="url(#bee-top-body)">
-      <rect x="40" y="62" width="80" height="9" fill="#26262E"/><rect x="40" y="79" width="80" height="9" fill="#26262E"/><rect x="40" y="95" width="80" height="12" fill="#26262E"/>
-      <path d="M92 40 C112 56 112 92 84 110 L130 110 L130 40Z" fill="#B87700" fill-opacity=".3"/>
-    </g>
-    <circle cx="80" cy="45" r="12.5" fill="#33333C"/>
-    <path d="M86 35 A12.5 12.5 0 0 1 86 55 A16 16 0 0 0 86 35Z" fill="#1E1E24"/>
-    <circle cx="80" cy="27" r="11" fill="#26262E"/>
-    <circle cx="75.5" cy="25.5" r="3" fill="#FFFFFF"/><circle cx="84.5" cy="25.5" r="3" fill="#FFFFFF"/>
-    <circle cx="76" cy="26.2" r="1.5" fill="#111114"/><circle cx="85" cy="26.2" r="1.5" fill="#111114"/>
-    <path d="M75 18 Q70 8 62 7 M85 18 Q90 8 98 7" fill="none" stroke="#26262E" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="62" cy="7" r="3.2" fill="#26262E"/><circle cx="98" cy="7" r="3.2" fill="#26262E"/>
-  </symbol>
+    <polygon points="80.0,10.0 119.8,33.0 119.8,79.0 80.0,102.0 40.2,79.0 40.2,33.0" fill="#FFC531" stroke="#FFC531" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="66" cy="50" rx="14" ry="7" transform="rotate(-22 66 50)" fill="#FFFFFF"/><ellipse cx="94" cy="50" rx="14" ry="7" transform="rotate(22 94 50)" fill="#FFFFFF"/>
+    <ellipse cx="80" cy="70" rx="11" ry="16" fill="#1F1F24"/><rect x="68" y="64" width="24" height="3.5" fill="#FFC531"/><rect x="68" y="72" width="24" height="3.5" fill="#FFC531"/>
+    <circle cx="80" cy="51" r="7.5" fill="#1F1F24"/><circle cx="80" cy="39" r="6.5" fill="#1F1F24"/>
+    <path d="M77 34 Q74 28 70 27 M83 34 Q86 28 90 27" fill="none" stroke="#1F1F24" stroke-width="2.2" stroke-linecap="round"/><path d="M78 85 L80 91 L82 85Z" fill="#1F1F24"/>
+</symbol>
   <symbol id="sprite-tabysh" viewBox="0 0 160 112">
     <path d="M44 82 C41 58 54 30 74 14 Q80 9 86 14 C106 30 119 58 116 82Z" fill="#FFFFFF"/>
     <path d="M80 11 Q83 12 86 14 C106 30 119 58 116 82 L88 82 C92 56 89 32 80 11Z" fill="#E6EAF0"/>
@@ -1590,9 +1608,9 @@ html[data-look="ru"] .ru-mark { order: -1; }
     <div class="ru-wrap">
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
       <div class="ru-cards">
-        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Числа появляются по&nbsp;одному. Держите результат в&nbsp;голове до&nbsp;конца цепочки.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Английское слово звучит один раз&nbsp;— запишите его по&nbsp;буквам.</span><span class="ru-card-foot"><span>90&nbsp;слов, 3&nbsp;уровня</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#tabysh"><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">То&nbsp;же на&nbsp;кыргызском: слова с&nbsp;буквами ң, ө и&nbsp;ү.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
+        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>90&nbsp;слов, 3&nbsp;уровня</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#tabysh"><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
       </div>
     </div>
   </section>
@@ -1610,12 +1628,12 @@ html[data-look="ru"] .ru-mark { order: -1; }
 </div>
 <div class="cg-home lk-cg">
   <section class="cg-banners" aria-label="Главное">
-    <a class="cg-ban cg-ban-main" href="#bee" data-preset="bee:0">
-      <span class="cg-ban-text"><small>Spelling Bee</small><b>90 английских слов на&nbsp;слух</b><span>Слово звучит — вы пишете его по буквам. Три уровня, от «apple» до «ancient».</span><span class="cg-ban-btn">Начать с уровня 1</span></span>
+    <a class="cg-ban cg-ban-main" href="#bee">
+      <span class="cg-ban-text"><small>Spelling Bee</small><b>90 английских слов на&nbsp;слух</b><span>Слово звучит — вы пишете его по буквам. Три уровня, от «apple» до «ancient».</span><span class="cg-ban-btn">Играть</span></span>
       <svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg>
     </a>
-    <a class="cg-ban cg-ban-a" href="#tabysh" data-preset="tabysh:1"><span class="cg-ban-text"><small>Так табыш</small><b>Буквы ң, ө, ү</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></a>
-    <a class="cg-ban cg-ban-b" href="#memory" data-preset="memory:divOnly"><span class="cg-ban-text"><small>Memory mee</small><b>Только деление</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg></a>
+    <a class="cg-ban cg-ban-a" href="#tabysh"><span class="cg-ban-text"><small>Так табыш</small><b>36 кыргызских слов</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg></a>
+    <a class="cg-ban cg-ban-b" href="#memory"><span class="cg-ban-text"><small>Memory mee</small><b>Счёт в уме</b></span><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg></a>
   </section>
 
   <section class="cg-shelf" aria-labelledby="cgShelfT">
@@ -1627,17 +1645,7 @@ html[data-look="ru"] .ru-mark { order: -1; }
     </div>
   </section>
 
-  <section class="cg-shelf" aria-labelledby="cgRoundsT">
-    <div class="cg-shelf-head"><h2 id="cgRoundsT">Подборки</h2></div>
-    <div class="cg-circles">
-      <a href="#bee" data-preset="bee:0"><span>Aa</span>Простые слова</a>
-      <a href="#bee" data-preset="bee:1"><span>sh</span>Сочетания букв</a>
-      <a href="#bee" data-preset="bee:2"><span>rh</span>Трудные слова</a>
-      <a href="#tabysh" data-preset="tabysh:1"><span>ӨҮ</span>Буквы ң, ө, ү</a>
-      <a href="#memory" data-preset="memory:mulOnly"><span>×</span>Умножение</a>
-      <a href="#memory" data-preset="memory:divOnly"><span>÷</span>Деление</a>
-    </div>
-  </section>
+  
 
   <section class="cg-shelf cg-recs" id="recordsCg" data-records aria-labelledby="cgRecT">
     <div class="cg-shelf-head"><h2 id="cgRecT">Мои рекорды</h2><span>самая длинная серия верных ответов</span></div>
@@ -1650,14 +1658,14 @@ html[data-look="ru"] .ru-mark { order: -1; }
 
   <footer class="cg-foot">
     <div><b>Игры</b><a href="#bee">Spelling Bee</a><a href="#tabysh">Так табыш</a><a href="#memory">Memory mee</a></div>
-    <div><b>Подборки</b><a href="#bee" data-preset="bee:2">Трудные слова</a><a href="#tabysh" data-preset="tabysh:1">Буквы ң, ө, ү</a><a href="#memory" data-preset="memory:divOnly">Деление</a></div>
     <div><b>Как заниматься</b><span>10 минут в день. Одно упражнение за раз. Цель — побить свой рекорд.</span></div>
   </footer>
 </div>
 <div class="wrap launcher">
 <p class="m-eyebrow lk-main">Тренировка памяти и внимания · 10 минут в день</p>
 <h1>Во что <span class="hl">сыграем?</span></h1>
-<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме.</p>
+<p class="m-sub lk-main">Три упражнения: слова на слух по-английски и по-кыргызски и счёт цепочкой в уме. Каждое занимает 5–10 минут и тренирует то, что нужно в школе каждый день: удерживать в голове услышанное и считать без бумаги.</p>
+<ul class="m-facts lk-main"><li><b>10 минут</b> в день</li><li><b>3</b> упражнения</li><li><b>126</b> слов с озвучкой</li><li><b>0</b> регистраций</li></ul>
 <div class="launch-grid">
   <a class="launch-game" href="#bee">
     <svg viewBox="0 0 160 112" aria-hidden="true"><use class="art-main" href="#sprite-bee"/><use class="art-cg" href="#catalog-bee"/><use class="art-pro" href="#aqua-bee"/></svg>
@@ -1690,6 +1698,15 @@ html[data-look="ru"] .ru-mark { order: -1; }
             <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
           </ul></section>
 
+
+<section class="m-band2 m-band2-blue lk-main" aria-labelledby="mB1">
+  <div class="m-band2-text"><small>Memory mee</small><h2 id="mB1">Числа мелькают. Сумма — в&nbsp;голове.</h2><p>Числа появляются по одному: 7, потом +5, потом −3. Ничего не записываете — держите результат в уме до конца цепочки. Семь режимов: от сложения до деления.</p><a class="btn" href="#memory">Открыть Memory mee</a></div>
+  <svg class="m-band2-art" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg>
+</section>
+<section class="m-band2 m-band2-sun lk-main" aria-labelledby="mB2">
+  <svg class="m-band2-art" viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg>
+  <div class="m-band2-text"><small>Spelling Bee и Так табыш</small><h2 id="mB2">Слово звучит один раз.</h2><p>Услышали — пишете по буквам. Ошибочные буквы подсвечиваются красным, поэтому видно, где именно ошибка. 90 английских слов и 36 кыргызских с буквами ң, ө и ү.</p><span class="m-band2-links"><a class="btn" href="#bee">Spelling Bee</a><a class="btn ghost" href="#tabysh">Так табыш</a></span></div>
+</section>
 <section class="m-more lk-main" aria-labelledby="mHowT">
   <h2 id="mHowT">Как заниматься</h2>
   <ol class="m-steps3">
