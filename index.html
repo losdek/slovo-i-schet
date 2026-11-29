@@ -1923,6 +1923,19 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
 .ru-card-desc { font-size: 1.05rem; }
 .ru-lb-low { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .ru-card { min-height: 15rem; } .ru-card-art { width: 5.5rem; height: 4rem; } .ru-card .ru-card-demo { padding-right: 6rem; min-height: 4.4rem; } }
+
+/* «Тест» Memory mee card: the number chain is its picture — no extra 8/5 tile */
+.ru-card-y .ru-card-art { display: none; }
+.ru-card-y .ru-card-demo { padding-right: 0 !important; }
+.ru-card-y .ru-chain { white-space: normal; font-size: clamp(2.6rem, 4.2vw, 3.8rem); line-height: 1.02; color: #FFFFFF; }
+.ru-card-y .ru-chain i { color: rgba(255, 255, 255, .55); }
+/* narrow cards: the drawing sits above the word instead of beside it */
+.ru-card { container-type: inline-size; }
+@container (max-width: 400px) {
+  .ru-card-art { position: static; justify-self: start; width: 6rem; height: 4.2rem; margin-bottom: .2rem; }
+  .ru-card .ru-card-demo { padding-right: 0; min-height: 0; }
+  .ru-word { font-size: clamp(1.9rem, 12cqi, 2.6rem); }
+}
 </style>
 
 <header class="top">
