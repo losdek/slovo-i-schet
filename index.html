@@ -1924,17 +1924,17 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
 .ru-lb-low { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .ru-card { min-height: 15rem; } .ru-card-art { width: 5.5rem; height: 4rem; } .ru-card .ru-card-demo { padding-right: 6rem; min-height: 4.4rem; } }
 
-/* «Тест» Memory mee card: the number chain is its picture — no extra 8/5 tile */
-.ru-card-y .ru-card-art { display: none; }
-.ru-card-y .ru-card-demo { padding-right: 0 !important; }
-.ru-card-y .ru-chain { white-space: normal; font-size: clamp(2.6rem, 4.2vw, 3.8rem); line-height: 1.02; color: #FFFFFF; }
-.ru-card-y .ru-chain i { color: rgba(255, 255, 255, .55); }
-/* narrow cards: the drawing sits above the word instead of beside it */
+/* «Тест» cards: Memory mee = chain + blue tile with white 8 and 5; the other two lead with their drawing */
+.ru-card-y .ru-card-art { padding: .4rem; border-radius: 4px; background: #1D4ED8; }
+.ru-card-y .ru-chain { white-space: normal; line-height: 1.05; color: #FFFFFF; }
+.ru-card-y .ru-chain i { color: rgba(255, 255, 255, .6); }
+.ru-card:not(.ru-card-y) .ru-card-art { position: static; justify-self: start; width: 9rem; height: 6.4rem; place-items: start; }
+.ru-card:not(.ru-card-y) .ru-card-art svg { width: auto; height: 100%; }
 .ru-card { container-type: inline-size; }
 @container (max-width: 400px) {
-  .ru-card-art { position: static; justify-self: start; width: 6rem; height: 4.2rem; margin-bottom: .2rem; }
-  .ru-card .ru-card-demo { padding-right: 0; min-height: 0; }
-  .ru-word { font-size: clamp(1.9rem, 12cqi, 2.6rem); }
+  .ru-card-y .ru-card-art { width: 5.5rem; height: 4rem; }
+  .ru-card-y .ru-card-demo { padding-right: 6rem !important; }
+  .ru-card-y .ru-chain { font-size: clamp(1.8rem, 11cqi, 2.4rem); }
 }
 </style>
 
@@ -2055,25 +2055,23 @@ html[data-look="pro"] body:not([data-game=""])::before, html[data-look="pro"] bo
     <div class="ru-wrap">
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
       <div class="ru-cards">
-        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-memory"/></svg></span><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#bee"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-bee"/></svg></span><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
-        <a class="ru-card" href="#tabysh"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-tabysh"/></svg></span><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
+        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><text x="66" y="98" font-size="108" fill="#FFFFFF" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text><text x="124" y="56" font-size="50" fill="#BFD3FF" transform="rotate(12 124 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text></svg></span><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Смотрите на&nbsp;числа и&nbsp;считайте в&nbsp;уме. В&nbsp;конце впишите, что получилось.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#bee"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-bee"/></svg></span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Слушайте английское слово и&nbsp;пишите его по&nbsp;буквам. Ошибку покажем красным.</span><span class="ru-card-foot"><span>768&nbsp;слов, 6&nbsp;уровней</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#tabysh"><span class="ru-card-art" aria-hidden="true"><svg viewBox="0 0 160 112"><use href="#sprite-tabysh"/></svg></span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">Кыргызские слова на&nbsp;слух. Буквы ң, ө и&nbsp;ү&nbsp;— на&nbsp;кнопках рядом с&nbsp;полем.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
       </div>
     </div>
   </section>
 
+  <section class="ru-sec ru-lbslot" id="ruLbSlot" aria-label="Таблица лидеров"><div class="ru-wrap" id="ruLbIn"></div></section>
+
   <section class="ru-sec ru-day ru-rv" id="ruDay" aria-labelledby="ruDayT">
     <div class="ru-wrap ru-day-in">
       <p class="ru-kicker" id="ruDayT">Слово дня · <span id="ruDayDate"></span></p>
-      <p class="ru-day-word hid" id="ruDayWord" aria-live="polite">apple</p>
+      <p class="ru-day-word" id="ruDayWord">apple</p>
       <p class="ru-day-acts"><button type="button" class="ru-dash" id="ruDayListen">Послушать</button><a id="ruDayGo" href="#bee" data-preset="bee:0">Тренировать этот уровень</a></p>
-      <form class="ru-try" id="ruTry" autocomplete="off"><input id="ruTryIn" spellcheck="false" autocapitalize="off" placeholder="Напишите слово" aria-label="Ваш ответ"><button type="submit">Проверить</button></form>
-      <p class="ru-try-msg" id="ruTryMsg" role="status"></p>
       <p class="ru-day-note">Каждый день&nbsp;— новое слово из&nbsp;Spelling Bee. Попробуйте записать его, не&nbsp;подглядывая.</p>
     </div>
   </section>
-
-  <section class="ru-sec ru-lbslot ru-lb-low" id="ruLbSlot" aria-label="Таблица лидеров"><div class="ru-wrap" id="ruLbIn"></div></section>
 
   <footer class="ru-foot"><div class="ru-wrap">Слово и&nbsp;счёт. Упражнения для памяти и&nbsp;внимания. Рекорды хранятся только в&nbsp;этом браузере.</div></footer>
 </div>
