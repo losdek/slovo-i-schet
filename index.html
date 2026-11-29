@@ -1776,6 +1776,11 @@ html[data-variant="cg"] .keys button { background: #FFFFFF; box-shadow: inset 0 
 /* Таблица лидеров: rises slowly from below into place when it scrolls into view */
 .lb.lb-wait { opacity: 0; transform: translateY(7rem); }
 .lb.lb-in { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 1.6s cubic-bezier(.16, 1, .3, 1); }
+
+/* the table rises by shrinking the space above it (smooth, slow), fading in as it comes */
+.lb.lb-wait { transform: none; }
+.lb { transition: margin-top 1.6s cubic-bezier(.16, 1, .3, 1), opacity 1.2s ease; }
+@media (prefers-reduced-motion: reduce) { .lb { transition: none; } }
 </style>
 
 <header class="top">
@@ -2619,7 +2624,13 @@ const Board = window.Board = (() => {
   }
   sec.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { game = b.dataset.lb; sec.querySelectorAll("[data-lb]").forEach(x => x.setAttribute("aria-pressed", x === b)); refresh(); });
   // load and reveal only when it comes into view
-  const show = () => { if (loaded) return; loaded = true; sec.classList.add("lb-in"); refresh(); };
+  const show = () => {
+    if (loaded) return; loaded = true; document.documentElement.classList.add("lb-up");
+    const gap = parseFloat(sec.style.marginTop) || 0;
+    if (gap) sec.style.marginTop = Math.max(28, Math.round(gap * 0.2)) + "px";   // slides up to ~20% of the gap
+    sec.classList.add("lb-in"); refresh();
+  };
+  addEventListener("scroll", function first() { if (scrollY > 12) { removeEventListener("scroll", first); show(); } }, { passive: true });
   if ("IntersectionObserver" in window) { sec.classList.add("lb-wait"); new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }).observe(sec); }
   else show();
   return { refresh };
@@ -2629,6 +2640,7 @@ const Board = window.Board = (() => {
   const grid = document.querySelector(".launch-grid"), sec = $("lb"); if (!grid || !sec) return;
   const fit = () => {
     const main = !document.documentElement.dataset.look && innerWidth > 700;
+    if (document.documentElement.classList.contains("lb-up")) return;
     sec.style.marginTop = main ? Math.max(64, innerHeight - grid.getBoundingClientRect().bottom - scrollY + 40) + "px" : "";
   };
   addEventListener("resize", fit); if ("ResizeObserver" in window) new ResizeObserver(fit).observe(grid); fit();
