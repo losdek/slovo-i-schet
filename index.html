@@ -1909,7 +1909,7 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
       </div>
 </details>
 <section class="launch-records lb" id="lb" data-records aria-labelledby="lbT">
-  <div class="lb-head"><h2 id="lbT">Таблица лидеров</h2><label class="lb-where"><span>Где</span><select id="lbWhere"><option value="world">Весь мир</option><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label></div>
+  <div class="lb-head"><h2 id="lbT">Таблица лидеров</h2></div>
   <div class="lb-games" role="group" aria-label="Игра"><button type="button" data-lb="bee" aria-pressed="true">Spelling Bee</button><button type="button" data-lb="tabysh" aria-pressed="false">Так табыш</button><button type="button" data-lb="memory" aria-pressed="false">Memory mee</button></div>
   <ol class="lb-list" id="lbList"><li class="lb-empty">Загружаем таблицу…</li></ol>
   <p class="lb-note" id="lbNote" hidden></p>
@@ -2030,7 +2030,6 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
       <form id="accForm" class="acc-form" autocomplete="on" novalidate>
         <div class="acc-mode" role="group" aria-label="Вход или регистрация"><button type="button" data-mode="in" aria-pressed="true">Вход</button><button type="button" data-mode="up" aria-pressed="false">Регистрация</button></div>
         <label class="acc-field" id="accNameRow" hidden><span>Имя в таблице рекордов</span><input id="accName" name="name" maxlength="24" autocomplete="nickname" placeholder="Например, Айбек"></label>
-        <label class="acc-field" id="accRegionRow" hidden><span>Откуда вы — для таблицы лидеров</span><select id="accRegion"><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label>
         <label class="acc-field"><span>Email</span><input id="accEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
         <label class="acc-field"><span>Пароль</span><input id="accPass" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Не меньше 6 символов" required></label>
         <p class="acc-msg" id="accMsg" role="status" hidden></p>
@@ -2041,7 +2040,6 @@ html:not([data-look]) .launcher { padding-top: clamp(2rem, 4vw, 3.25rem); }
         <p class="acc-hello">Вы вошли как <b id="accUserName"></b><span id="accUserMail"></span></p>
         <p class="acc-msg" id="accVerify" hidden>Подтвердите email: мы отправили письмо со ссылкой. <button class="linkbtn" type="button" id="accResend">Отправить ещё раз</button></p>
         <p class="acc-note">Ваши лучшие серии: Spelling Bee — <b data-rec="bee" data-empty="0">0</b>, Так табыш — <b data-rec="tabysh" data-empty="0">0</b>, Memory mee — <b data-rec="memory" data-empty="0">0</b>.</p>
-        <label class="acc-field"><span>Ваш регион в таблице</span><select id="accRegion2"><option value="bishkek">Бишкек</option><option value="osh">Ош</option><option value="chui">Чуйская область</option><option value="issykkul">Иссык-Кульская область</option><option value="naryn">Нарынская область</option><option value="talas">Таласская область</option><option value="jalalabad">Джалал-Абадская область</option><option value="oshobl">Ошская область</option><option value="batken">Баткенская область</option><option value="abroad">Другая страна</option></select></label>
         <button class="btn ghost" type="button" id="accOut">Выйти</button>
       </div>
     </section>
@@ -2426,13 +2424,13 @@ const Online = (() => {
   function render() {
     $("actAccLabel").textContent = user ? (user.displayName || "Аккаунт").split(" ")[0].slice(0, 12) : "Войти";
     $("accForm").hidden = !!user; $("accUser").hidden = !user;
-    if (user) { $("accRegion2").value = store.get("region", "bishkek"); $("accUserName").textContent = user.displayName || "без имени"; $("accUserMail").textContent = " · " + user.email; $("accVerify").hidden = user.emailVerified; }
+    if (user) { $("accUserName").textContent = user.displayName || "без имени"; $("accUserMail").textContent = " · " + user.email; $("accVerify").hidden = user.emailVerified; }
     renderRecords();
   }
   function setMode(m) {
     mode = m; msg("");
     document.querySelectorAll(".acc-mode [data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
-    $("accNameRow").hidden = m !== "up"; $("accRegionRow").hidden = m !== "up"; $("accSubmit").textContent = m === "up" ? "Зарегистрироваться" : "Войти";
+    $("accNameRow").hidden = m !== "up"; $("accSubmit").textContent = m === "up" ? "Зарегистрироваться" : "Войти";
     $("accPass").autocomplete = m === "up" ? "new-password" : "current-password"; $("accForgot").hidden = m === "up";
   }
   // the cloud row always keeps the best of what is here and what is there
@@ -2441,8 +2439,7 @@ const Online = (() => {
     const { F, db } = fb, ref = F.doc(db, "scores", user.uid);
     try {
       const snap = await F.getDoc(ref), cloud = snap.exists() ? snap.data() : {};
-      const row = { name: (user.displayName || "Игрок").slice(0, 24), region: (cloud.region || store.get("region", "bishkek")).slice(0, 20), updated: F.serverTimestamp() };
-      store._set ? store._set("region", row.region) : store.set("region", row.region);
+      const row = { name: (user.displayName || "Игрок").slice(0, 24), updated: F.serverTimestamp() };
       for (const [k, g] of Object.entries(KEYS)) {
         const best = Math.max(store.get(k, 0) | 0, cloud[g] | 0);
         if (best > 0) row[g] = Math.min(best, 1000);
@@ -2493,7 +2490,6 @@ const Online = (() => {
         if (mode === "up") {
           const cred = await A.createUserWithEmailAndPassword(auth, email, pass);
           await A.updateProfile(cred.user, { displayName: name.slice(0, 24) });
-          store.set("region", $("accRegion").value);
           await A.sendEmailVerification(cred.user);
           user = cred.user; render(); sync();
         } else await A.signInWithEmailAndPassword(auth, email, pass);
@@ -2509,27 +2505,21 @@ const Online = (() => {
     };
     $("accResend").onclick = async () => { try { await fb.A.sendEmailVerification(user); $("accVerify").textContent = "Письмо отправлено ещё раз."; } catch (err) { $("accVerify").textContent = say(err); } };
     $("accOut").onclick = async () => { try { await fb.A.signOut(fb.auth); } catch (e) {} };
-    $("accRegion2").onchange = async e => {
-      store.set("region", e.target.value);
-      if (user) { try { await fb.F.setDoc(fb.F.doc(fb.db, "scores", user.uid), { region: e.target.value, updated: fb.F.serverTimestamp() }, { merge: true }); } catch (err) {} }
-      if (window.Board) Board.refresh();
-    };
     // a new personal best goes to the cloud as soon as it happens
     const set0 = store._set = store.set;
     store.set = (k, v) => { set0(k, v); if (KEYS[k] && user) sync(); };
     if (store.get("acc-seen", false)) load().catch(() => {});  // returning players: restore the session quietly
     setMode("in");
   }
-  // the table: top 10 for a game, in the whole world or one region, plus your own place in it
-  async function board(g, where) {
+  // the table: top 10 for a game across all players, plus your own place in it
+  async function board(g) {
     const { F, db } = await load();
-    const col = F.collection(db, "scores"), base = where === "world" ? [] : [F.where("region", "==", where)];
+    const col = F.collection(db, "scores"), base = [];
     const top = (await F.getDocs(F.query(col, ...base, F.orderBy(g, "desc"), F.limit(10)))).docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r[g] > 0);
     let me = null;
     if (user) {
       const mine = await F.getDoc(F.doc(db, "scores", user.uid)), score = mine.exists() ? (mine.data()[g] | 0) : 0;
-      const inRegion = where === "world" || (mine.exists() && mine.data().region === where);
-      if (score > 0 && inRegion) {
+      if (score > 0) {
         const above = await F.getCountFromServer(F.query(col, ...base, F.where(g, ">", score)));
         me = { rank: above.data().count + 1, score, name: user.displayName || "Вы", id: user.uid };
       }
@@ -2540,7 +2530,7 @@ const Online = (() => {
 })();
 Online.init();
 
-// Таблица лидеров on the home page: shows up smoothly when you scroll to it; choose the game and where
+// Таблица лидеров on the home page: shows up smoothly when you scroll to it; choose the game
 const Board = window.Board = (() => {
   const sec = $("lb"); if (!sec) return { refresh() {} };
   let game = "bee", loaded = false;
@@ -2552,7 +2542,7 @@ const Board = window.Board = (() => {
     if (!Online.ready()) { list.innerHTML = '<li class="lb-empty">Онлайн-таблица работает на сайте losdek.github.io.</li>'; return; }
     list.classList.add("busy");
     try {
-      const { top, me, signedIn } = await Online.board(game, $("lbWhere").value);
+      const { top, me, signedIn } = await Online.board(game);
       const meIn = me && top.some(r => r.id === me.id);
       let html = top.map((r, i) => row(r, i, me && r.id === me.id)).join("");
       if (me && !meIn) html += `<li class="gap" aria-hidden="true">···</li>` + `<li class="me"><span class="pos">${me.rank}</span><span class="who">${esc(me.name)} <em>это вы</em></span><b>${me.score}</b></li>`;
@@ -2563,8 +2553,6 @@ const Board = window.Board = (() => {
     list.classList.remove("busy");
   }
   sec.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => { game = b.dataset.lb; sec.querySelectorAll("[data-lb]").forEach(x => x.setAttribute("aria-pressed", x === b)); refresh(); });
-  $("lbWhere").value = store.get("lb-where", "world");
-  $("lbWhere").onchange = e => { store.set("lb-where", e.target.value); refresh(); };
   // load and reveal only when it comes into view
   const show = () => { if (loaded) return; loaded = true; sec.classList.add("lb-in"); refresh(); };
   if ("IntersectionObserver" in window) { sec.classList.add("lb-wait"); new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.15 }).observe(sec); }
