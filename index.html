@@ -1406,13 +1406,65 @@ html[data-look="pro"] body::before { background: none; }
 .cg-ban-main { background: #2563EB; --art-bg: #2563EB; }
 .cg-ban-main .cg-ban-text > span:not(.cg-ban-btn) { color: #DCE8FF; }
 .cg-ban-main .cg-ban-btn { color: #1D4ED8; }
+
+/* ===== main: new font, more air between the hero and the cards, more text below ===== */
+html:not([data-look]) { --font: "Onest", "Golos Text", "Segoe UI", system-ui, sans-serif; --display: "Onest", "Golos Text", sans-serif; }
+html:not([data-look]) .launcher h1 { font-weight: 700; letter-spacing: -0.04em; }
+html:not([data-look]) .m-sub { margin-bottom: clamp(3rem, 7vw, 5rem); }
+.m-more { margin-top: clamp(3rem, 7vw, 5rem); }
+.m-more h2 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; }
+.m-steps3 { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.m-steps3 li { counter-increment: st; display: grid; align-content: start; gap: .4rem; padding: 1.4rem 1.5rem 1.5rem; border-radius: 1.4rem; background: #F5F5F7; }
+.m-steps3 li::before { content: counter(st); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .4rem; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-weight: 700; }
+.m-steps3 b { font-size: 1.1rem; } .m-steps3 span { color: #6E6E73; line-height: 1.5; }
+.m-what { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
+.m-what b { display: block; margin-bottom: .4rem; font-size: 1.1rem; } .m-what p { color: #6E6E73; line-height: 1.55; }
+.m-faq { display: grid; gap: .6rem; max-width: 48rem; }
+.m-faq details { padding: 1rem 1.25rem; border-radius: 1rem; background: #F5F5F7; }
+.m-faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.m-faq summary::-webkit-details-marker { display: none; }
+.m-faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+.m-faq details[open] summary::after { content: "−"; }
+.m-faq p { margin-top: .6rem; color: #6E6E73; line-height: 1.55; }
+@media (max-width: 760px) { .m-steps3, .m-what { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== «Аква»: Manrope ===== */
+html[data-look="pro"] { --font: "Manrope", "Golos Text", system-ui, sans-serif; }
+html[data-look="pro"] .flash .n:is(.num, .res) { font-weight: 800; }
+
+/* ===== «Тест»: three cards, each showing the exercise itself; own logo ===== */
+.ru-mark { display: none; }
+html[data-look="ru"] .logo-mark { display: none; }
+html[data-look="ru"] .ru-mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 4px; background: var(--ink); color: var(--yellow); font: 700 .95rem/1 var(--font); letter-spacing: -0.06em; }
+.ru-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.ru-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: .6rem; min-width: 0; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--ink); border-radius: 4px; background: #FFFFFF; color: var(--ink); text-decoration: none; transition: background-color .3s ease; }
+.ru-card:hover { background: #FFFBEA; }
+.ru-card-y { background: var(--yellow); } .ru-card-y:hover { background: #FFCD1F; }
+.ru-card-demo { display: block; min-height: 4.6rem; margin-bottom: .4rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; overflow-wrap: anywhere; }
+.ru-chain { font-size: clamp(2.4rem, 4vw, 3.6rem); font-variant-numeric: tabular-nums; } .ru-chain i { font-style: normal; color: rgba(17, 17, 17, .45); }
+.ru-word { font-size: clamp(2.2rem, 3.6vw, 3.3rem); }
+.ru-card-name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: var(--yellow); }
+.ru-card-y .ru-card-name { text-decoration-color: var(--ink); }
+.ru-card-desc { line-height: 1.5; }
+.ru-card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: .8rem; border-top: 1px solid currentColor; font-size: .88rem; color: var(--muted); }
+.ru-card-y .ru-card-foot { color: rgba(17, 17, 17, .75); }
+.ru-card-foot b { color: var(--ink); font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .ru-cards { grid-template-columns: minmax(0, 1fr); } .ru-card-demo { min-height: 0; } }
+
+/* ===== «Читай-город»: three shelf cards ===== */
+.cg-prods-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+.cg-prods-3 .cg-cover { aspect-ratio: 16 / 10; }
+.cg-prods-3 .cg-cover svg { width: 64%; }
+@media (max-width: 700px) { .cg-prods-3 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; } }
+
+html[data-look="ru"] .ru-mark { order: -1; }
 </style>
 
 <header class="top">
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><span class="ru-mark lk-ru" aria-hidden="true">СС</span></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
@@ -1537,11 +1589,11 @@ html[data-look="pro"] body::before { background: none; }
   <section class="ru-sec" aria-labelledby="ruGamesT">
     <div class="ru-wrap">
       <h2 class="ru-h2" id="ruGamesT">Упражнения</h2>
-      <ol class="ru-list">
-        <li><a href="#memory"><span class="ru-num">01</span><span class="ru-name">Memory mee</span><span class="ru-desc">Числа появляются по&nbsp;одному. Держите результат в&nbsp;голове до&nbsp;конца цепочки.</span><span class="ru-meta">7&nbsp;режимов<br>одно- и&nbsp;двузначные</span><span class="ru-rec">Рекорд <b data-rec="memory" data-empty="—">—</b></span></a></li>
-        <li><a href="#bee"><span class="ru-num">02</span><span class="ru-name">Spelling Bee</span><span class="ru-desc">Английское слово звучит один раз&nbsp;— запишите его по&nbsp;буквам.</span><span class="ru-meta">90&nbsp;слов<br>3&nbsp;уровня</span><span class="ru-rec">Рекорд <b data-rec="bee" data-empty="—">—</b></span></a></li>
-        <li><a href="#tabysh"><span class="ru-num">03</span><span class="ru-name">Так табыш</span><span class="ru-desc">То&nbsp;же&nbsp;на&nbsp;кыргызском: слова с&nbsp;буквами ң, ө и&nbsp;ү.</span><span class="ru-meta">36&nbsp;сөз<br>3&nbsp;уровня</span><span class="ru-rec">Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></a></li>
-      </ol>
+      <div class="ru-cards">
+        <a class="ru-card ru-card-y" href="#memory"><span class="ru-card-demo ru-chain">7 <i>+5</i> <i>−3</i> <i>×2</i></span><span class="ru-card-name">Memory mee</span><span class="ru-card-desc">Числа появляются по&nbsp;одному. Держите результат в&nbsp;голове до&nbsp;конца цепочки.</span><span class="ru-card-foot"><span>7&nbsp;режимов</span><span>Рекорд <b data-rec="memory" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#bee"><span class="ru-card-demo ru-word">ancient</span><span class="ru-card-name">Spelling Bee</span><span class="ru-card-desc">Английское слово звучит один раз&nbsp;— запишите его по&nbsp;буквам.</span><span class="ru-card-foot"><span>90&nbsp;слов, 3&nbsp;уровня</span><span>Рекорд <b data-rec="bee" data-empty="—">—</b></span></span></a>
+        <a class="ru-card" href="#tabysh"><span class="ru-card-demo ru-word">көпөлөк</span><span class="ru-card-name">Так табыш</span><span class="ru-card-desc">То&nbsp;же на&nbsp;кыргызском: слова с&nbsp;буквами ң, ө и&nbsp;ү.</span><span class="ru-card-foot"><span>36&nbsp;сөз, 3&nbsp;уровня</span><span>Рекорд <b data-rec="tabysh" data-empty="—">—</b></span></span></a>
+      </div>
     </div>
   </section>
 
@@ -1567,14 +1619,11 @@ html[data-look="pro"] body::before { background: none; }
   </section>
 
   <section class="cg-shelf" aria-labelledby="cgShelfT">
-    <div class="cg-shelf-head"><h2 id="cgShelfT">Упражнения</h2><span>6 подборок · 3 игры</span></div>
-    <div class="cg-prods">
-      <a class="cg-prod" href="#bee" data-preset="bee:0"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 1</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · простые слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
-      <a class="cg-prod" href="#bee" data-preset="bee:1"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 2</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · сочетания букв</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
-      <a class="cg-prod" href="#bee" data-preset="bee:2"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">Уровень 3</span></span><b class="cg-big">30 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский · трудные слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
-      <a class="cg-prod" href="#tabysh" data-preset="tabysh:0"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg><span class="cg-badge">Деңгээл 1</span></span><b class="cg-big">12 сөз</b><span class="cg-title">Так табыш</span><span class="cg-sub">Кыргызский · простые слова</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="tabysh" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
-      <a class="cg-prod" href="#memory" data-preset="memory:pm"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">Однозначные</span></span><b class="cg-big">5 чисел</b><span class="cg-title">Memory mee</span><span class="cg-sub">Плюс и минус в уме</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
-      <a class="cg-prod" href="#memory" data-preset="memory:divOnly"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">Сложно</span></span><b class="cg-big">÷ нацело</b><span class="cg-title">Memory mee</span><span class="cg-sub">Только деление</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+    <div class="cg-shelf-head"><h2 id="cgShelfT">Упражнения</h2><span>3 игры</span></div>
+    <div class="cg-prods cg-prods-3">
+      <a class="cg-prod" href="#bee"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-bee"/></svg><span class="cg-badge">3 уровня</span></span><b class="cg-big">90 слов</b><span class="cg-title">Spelling Bee</span><span class="cg-sub">Английский на слух</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="bee" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#tabysh"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-tabysh"/></svg><span class="cg-badge">3 уровня</span></span><b class="cg-big">36 сөз</b><span class="cg-title">Так табыш</span><span class="cg-sub">Кыргызский, буквы ң, ө, ү</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="tabysh" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
+      <a class="cg-prod" href="#memory"><span class="cg-cover"><svg viewBox="0 0 160 112" aria-hidden="true"><use href="#sprite-memory"/></svg><span class="cg-badge">7 режимов</span></span><b class="cg-big">Счёт в уме</b><span class="cg-title">Memory mee</span><span class="cg-sub">От сложения до деления</span><span class="cg-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>Рекорд: <span data-rec="memory" data-empty="0">0</span></span><span class="cg-buy">Играть</span></a>
     </div>
   </section>
 
@@ -1640,6 +1689,31 @@ html[data-look="pro"] body::before { background: none; }
             <li><span>Так табыш</span><span><span class="v" data-rec="tabysh"></span> <span class="u" data-rec-u="tabysh">ещё не играли</span></span></li>
             <li><span>Memory mee</span><span><span class="v" data-rec="memory"></span> <span class="u" data-rec-u="memory">ещё не играли</span></span></li>
           </ul></section>
+
+<section class="m-more lk-main" aria-labelledby="mHowT">
+  <h2 id="mHowT">Как заниматься</h2>
+  <ol class="m-steps3">
+    <li><b>Выберите одно упражнение</b><span>Слова на слух или числа в уме. Лучше одно упражнение за раз, чем три понемногу.</span></li>
+    <li><b>Занимайтесь 10 минут</b><span>Короткие занятия каждый день дают больше, чем час раз в неделю. Поставьте напоминание на одно и то же время.</span></li>
+    <li><b>Побейте свой рекорд</b><span>Рекорд — самая длинная серия верных ответов подряд. Ошиблись — серия начинается заново.</span></li>
+  </ol>
+</section>
+<section class="m-more lk-main" aria-labelledby="mWhatT">
+  <h2 id="mWhatT">Что тренирует каждое упражнение</h2>
+  <div class="m-what">
+    <div><b>Spelling Bee</b><p>Слово звучит один раз. Нужно удержать его целиком и записать по буквам — так работает слуховая память и внимание к деталям.</p></div>
+    <div><b>Так табыш</b><p>То же на кыргызском. Буквы ң, ө и ү легко перепутать на слух — упражнение учит их различать.</p></div>
+    <div><b>Memory mee</b><p>Числа появляются по одному. Результат нужно держать в голове до конца цепочки — это рабочая память и счёт в уме.</p></div>
+  </div>
+</section>
+<section class="m-more lk-main" aria-labelledby="mFaqT">
+  <h2 id="mFaqT">Частые вопросы</h2>
+  <div class="m-faq">
+    <details><summary>Нужна регистрация?</summary><p>Нет. Откройте сайт и играйте. Рекорды сохраняются в этом браузере.</p></details>
+    <details><summary>Можно заниматься с телефона?</summary><p>Да. Кнопки крупные, а поле с числами можно развернуть на весь экран.</p></details>
+    <details><summary>Почему слово звучит только один раз?</summary><p>Так тренируется память. Если не расслышали, нажмите «Послушать» ещё раз — это не считается ошибкой.</p></details>
+  </div>
+</section>
 </div>
 </main>
 
