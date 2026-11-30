@@ -2085,8 +2085,8 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px); }
 @media (prefers-reduced-motion: reduce) { .logo-spin .logo-c2 { animation: none; } }
 
 /* «Тест» logo: the cube comes apart, its faces swap colours, then it snaps back together */
-.ru-mark .cf { transition: transform .38s cubic-bezier(.34, 1.4, .64, 1), fill .2s ease, stroke .2s ease; }
-.ru-mark.apart .cf { transition: transform .32s cubic-bezier(.4, 0, .2, 1), fill .2s ease, stroke .2s ease; }
+.ru-mark .cf { transition: transform .4s cubic-bezier(.34, 1.4, .64, 1), d .55s cubic-bezier(.65, 0, .35, 1); }
+.ru-mark.apart .cf { transition: transform .32s cubic-bezier(.4, 0, .2, 1), d .55s cubic-bezier(.65, 0, .35, 1); }
 .ru-mark.apart .cf-top { transform: translate(0, -4px); }
 .ru-mark.apart .cf-left { transform: translate(-4px, 3px); }
 .ru-mark.apart .cf-right { transform: translate(4px, 3px); }
@@ -2098,7 +2098,7 @@ html[data-look="ru"] svg.ru-mark { width: 2.2rem; height: 2.2rem; overflow: visi
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text class="logo-c2" x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="-4 -4 40 40" aria-hidden="true" overflow="visible"><path class="cf cf-top" d="M16 2l13 7-13 7L3 9z" fill="#2563EB"/><path class="cf cf-left" d="M3 9l13 7v14L3 23z" fill="#111111"/><path class="cf cf-right" d="M29 9l-13 7v14l13-7z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/></svg></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text class="logo-c2" x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="-4 -4 40 40" aria-hidden="true" overflow="visible"><path class="cf cf-top" d="M16 2 L29 9 L16 16 L3 9 Z" fill="#2563EB"/><path class="cf cf-left" d="M3 9 L16 16 L16 30 L3 23 Z" fill="#111111"/><path class="cf cf-right" d="M29 9 L16 16 L16 30 L29 23 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/></svg></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
@@ -3080,17 +3080,23 @@ placeBoard();
   addEventListener("load", () => document.querySelectorAll(".top .logo").forEach(spin));
 })();
 
-// «Тест» logo: on load and on every press the cube splits, rotates its colours one face, and reassembles
+// «Тест» logo: on load and on every press the cube comes apart, its faces travel to each other's places (keeping their colours) and it reassembles
 (function cubeShuffle() {
-  const COLORS = [["#2563EB", "none"], ["#111111", "none"], ["#FFFFFF", "#CBD5E1"]];
-  let shift = 0, busy = false;
-  const paint = svg => ["cf-top", "cf-left", "cf-right"].forEach((c, k) => { const [f, st] = COLORS[(k + shift) % 3]; const el = svg.querySelector("." + c); el.setAttribute("fill", f); el.setAttribute("stroke", st); });
+  const SLOT = { top: "M16 2 L29 9 L16 16 L3 9 Z", left: "M3 9 L16 16 L16 30 L3 23 Z", right: "M29 9 L16 16 L16 30 L29 23 Z" };
+  const NEXT = { top: "right", right: "left", left: "top" };
+  const morph = CSS.supports && CSS.supports("d", 'path("M0 0")');
+  let busy = false;
   const run = svg => {
     if (busy || matchMedia("(prefers-reduced-motion: reduce)").matches) return; busy = true;
+    const faces = [...svg.querySelectorAll(".cf")];
     svg.classList.add("apart");
-    setTimeout(() => { shift = (shift + 1) % 3; paint(svg); }, 330);
-    setTimeout(() => { svg.classList.remove("apart"); }, 520);
-    setTimeout(() => { busy = false; }, 950);
+    setTimeout(() => faces.forEach(f => {
+      const from = ["top", "left", "right"].find(k => f.classList.contains("cf-" + k)), to = NEXT[from];
+      f.classList.replace("cf-" + from, "cf-" + to);
+      if (morph) f.style.d = `path("${SLOT[to]}")`; else f.setAttribute("d", SLOT[to]);
+    }), 320);
+    setTimeout(() => svg.classList.remove("apart"), 900);
+    setTimeout(() => { busy = false; }, 1350);
   };
   document.querySelectorAll(".logo").forEach(l => l.addEventListener("pointerdown", () => { const m = l.querySelector("svg.ru-mark"); if (m && document.documentElement.dataset.look === "ru") run(m); }));
   addEventListener("load", () => { const m = document.querySelector(".top svg.ru-mark"); if (m && document.documentElement.dataset.look === "ru") setTimeout(() => run(m), 250); });
@@ -3107,7 +3113,7 @@ function route() {
   }
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === game ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = game ? TITLES[game] + " · Слово и счёт" : "Слово и счёт";
-  if (game === "bee" || game === "tabysh") Word.open(game, playOnEntry === game);
+  if (game === "bee" || game === "tabysh") Word.open(game, false);   // the word plays only when the player presses «Послушать»
   playOnEntry = "";
   if (!game) renderRecords();
   Stage.exit();
