@@ -3086,6 +3086,13 @@ placeBoard();
   const NEXT = { top: "right", right: "left", left: "top" };
   const morph = CSS.supports && CSS.supports("d", 'path("M0 0")');
   let busy = false;
+  // remember how far the faces have travelled, so a reload starts where the cube was left
+  const place = (svg, steps) => svg.querySelectorAll(".cf").forEach(f => {
+    let k = ["top", "left", "right"].find(x => f.classList.contains("cf-" + x)), to = k;
+    for (let i = 0; i < steps; i++) to = NEXT[to];
+    f.classList.replace("cf-" + k, "cf-" + to); f.setAttribute("d", SLOT[to]); f.style.d = "";
+  });
+  document.querySelectorAll("svg.ru-mark").forEach(m => place(m, store.get("cube", 0) % 3));
   const run = svg => {
     if (busy || matchMedia("(prefers-reduced-motion: reduce)").matches) return; busy = true;
     const faces = [...svg.querySelectorAll(".cf")];
@@ -3096,6 +3103,7 @@ placeBoard();
       if (morph) f.style.d = `path("${SLOT[to]}")`; else f.setAttribute("d", SLOT[to]);
     }), 320);
     setTimeout(() => svg.classList.remove("apart"), 900);
+    store.set("cube", (store.get("cube", 0) + 1) % 3);
     setTimeout(() => { busy = false; }, 1350);
   };
   document.querySelectorAll(".logo").forEach(l => l.addEventListener("pointerdown", () => { const m = l.querySelector("svg.ru-mark"); if (m && document.documentElement.dataset.look === "ru") run(m); }));
