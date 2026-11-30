@@ -2115,6 +2115,64 @@ html[data-mix][data-variant="cg"] .top nav a { font-family: "Rubik", "Golos Text
 html[data-mix][data-variant="cg"] .top nav a[aria-current="page"] { text-decoration: none; font-weight: 600; }
 html[data-mix][data-variant="cg"] .top.top-hidden { transform: none; }
 @media (max-width: 700px) { html[data-mix][data-variant="cg"] .top-sheet { flex-wrap: nowrap; gap: .5rem; } html[data-mix][data-variant="cg"] .acts { margin-left: auto; } }
+
+/* ================= «Тест + Читай-город», designed as its own look =================
+   Тест's discipline (Rubik, 1px black rules, 4px corners, blue accent) + Читай-город's warmth (each game has its colour). */
+html[data-mix] { --mx-honey: #FFF1C2; --mx-honey-2: #F5D77A; --mx-rose: #FDE3E1; --mx-rose-2: #F2B4AE; --mx-sky: #E3ECFF; --mx-sky-2: #A9C3F7; --mx-ink: #111111; }
+/* home: the game cards already wear their game's colour */
+html[data-mix][data-look="ru"] .ru-card[href="#bee"] { background: var(--mx-honey); --art-bg: var(--mx-honey); }
+html[data-mix][data-look="ru"] .ru-card[href="#tabysh"] { background: var(--mx-rose); --art-bg: var(--mx-rose); }
+html[data-mix][data-look="ru"] .ru-card[href="#bee"]:hover { background: #FFEAA6; } html[data-mix][data-look="ru"] .ru-card[href="#tabysh"]:hover { background: #FBD5D1; }
+/* games */
+html[data-mix][data-variant="cg"] body[data-game="bee"] { --g-tint: var(--mx-honey); --g-line: var(--mx-honey-2); }
+html[data-mix][data-variant="cg"] body[data-game="tabysh"] { --g-tint: var(--mx-rose); --g-line: var(--mx-rose-2); }
+html[data-mix][data-variant="cg"] body[data-game="memory"] { --g-tint: var(--mx-sky); --g-line: var(--mx-sky-2); }
+html[data-mix][data-variant="cg"] body:not([data-game=""]) { background: #FFFFFF; font-family: "Rubik", "Golos Text", system-ui, sans-serif; }
+html[data-mix][data-variant="cg"] .gwrap { max-width: 56rem; }
+html[data-mix][data-variant="cg"] .gtop .icon-back { border: 0; border-radius: 4px; background: none; box-shadow: none; font-family: "Rubik", sans-serif; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(17, 17, 17, .35); }
+html[data-mix][data-variant="cg"] .pbar { height: .35rem; border-radius: 0; background: #ECECEC; }
+html[data-mix][data-variant="cg"] .pbar i { border-radius: 0; background: var(--mx-ink); }
+html[data-mix][data-variant="cg"] :is(.lives, .icon-btn, .fs-btn) { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); }
+/* the panel is a white "book" with a coloured spine at the top */
+html[data-mix][data-variant="cg"] .panel { position: relative; overflow: hidden; border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); padding-top: clamp(1.75rem, 3vw, 2.4rem); }
+html[data-mix][data-variant="cg"] .panel::before { content: ""; position: absolute; inset: 0 0 auto; height: .55rem; background: var(--g-line); border-bottom: 1px solid var(--mx-ink); }
+html[data-mix][data-variant="cg"] .panel-head h1 { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.05 "Rubik", sans-serif; letter-spacing: -0.035em; }
+html[data-mix][data-variant="cg"] .panel-head .count { font-family: "Rubik", sans-serif; color: #5E5A50; }
+html[data-mix][data-variant="cg"] .game-art { border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); --art-bg: var(--g-tint); }
+/* levels: a numbered table of contents on the game colour */
+html[data-mix][data-variant="cg"] .seg { gap: 0; padding: 0; border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); overflow: hidden; }
+html[data-mix][data-variant="cg"] .seg button { border-radius: 0; background: none; color: var(--mx-ink); font: 500 .92rem "Rubik", sans-serif; box-shadow: inset -1px 0 0 rgba(17, 17, 17, .15); }
+html[data-mix][data-variant="cg"] .seg button[aria-pressed="true"] { background: var(--mx-ink); color: #FFFFFF; font-weight: 600; }
+html[data-mix][data-variant="cg"] .lvn { display: inline-block; margin-right: .4rem; font-style: normal; opacity: .55; font-variant-numeric: tabular-nums; }
+html[data-mix][data-variant="cg"] #wListBtn { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .msel select { border: 1px solid var(--mx-ink); border-radius: 4px; background-color: #FFFFFF; font-family: "Rubik", sans-serif; }
+/* stage: the game colour framed in black */
+html[data-mix][data-variant="cg"] :is(#wStage, #mStage .flash) { border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); }
+html[data-mix][data-variant="cg"] #wStage #wHear { border-radius: 4px; background: var(--mx-ink); color: #FFFFFF; box-shadow: none; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] #wStage #wHear:hover { background: #000000; }
+html[data-mix][data-variant="cg"] .answer { border: 1px solid var(--mx-ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .answer:focus { outline: 3px solid #2563EB; outline-offset: 0; box-shadow: none; }
+html[data-mix][data-variant="cg"] .keys button { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); color: var(--mx-ink); }
+html[data-mix][data-variant="cg"] .btn { border: 1px solid #2563EB; border-radius: 4px; background: #2563EB; color: #FFFFFF; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .btn:hover { background: #1D4ED8; }
+html[data-mix][data-variant="cg"] .btn:disabled, html[data-mix][data-variant="cg"] #wSubmit:disabled { border-color: rgba(17, 17, 17, .2); background: rgba(255, 255, 255, .6); color: #8A857A; }
+html[data-mix][data-variant="cg"] .linkbtn { color: var(--mx-ink); text-decoration-color: rgba(17, 17, 17, .4); font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .verdict { border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; }
+html[data-mix][data-variant="cg"] .tile { border-radius: 4px; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .flash .n:is(.num, .res) { font-family: "Rubik", sans-serif; font-weight: 700; letter-spacing: -0.05em; color: var(--mx-ink); }
+html[data-mix][data-variant="cg"] #mStart { border-color: var(--mx-ink); background: var(--mx-ink); color: #FFFFFF; }
+html[data-mix][data-variant="cg"] #mStart:hover { background: #000000; }
+html[data-mix][data-variant="cg"] .mrow input { border: 1px solid var(--mx-ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; }
+/* counters: ruled cells instead of pills */
+html[data-mix][data-variant="cg"] .stats { gap: 0; }
+html[data-mix][data-variant="cg"] .stat { border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--mx-ink); padding: .5rem 1rem; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .stat + .stat { border-left: 1px solid rgba(17, 17, 17, .15); }
+html[data-mix][data-variant="cg"] .stat b { font-size: 1.15rem; }
+html[data-mix][data-variant="cg"] .cfg-pop, html[data-mix][data-variant="cg"] .dlg { border-radius: 4px; box-shadow: 0 0 0 1px var(--mx-ink), 6px 6px 0 var(--mx-ink); }
+@media (max-width: 700px) { html[data-mix][data-variant="cg"] .dlg { border-radius: 1rem 1rem 0 0 !important; box-shadow: 0 0 0 1px var(--mx-ink); } }
+html[data-mix][data-variant="cg"] #wListBtn, html[data-mix][data-variant="cg"] .btn.ghost { border-color: var(--mx-ink); background: #FFFFFF; color: var(--mx-ink); }
+html[data-mix][data-variant="cg"] #wListBtn:hover, html[data-mix][data-variant="cg"] .btn.ghost:hover { background: var(--g-tint); }
+html[data-mix][data-variant="cg"] .gwrap { max-width: 62rem; }
 </style>
 
 <header class="top">
