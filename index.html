@@ -2101,6 +2101,7 @@ html[data-look="pro"] :is(.launch-game, .launch-records, .panel, .top-sheet, .cf
 html[data-look="pro"] header.top { background: none; }
 .launch-game::after { will-change: opacity; }
 html[data-variant="cg"] .cgv-art span { will-change: auto; }
+.ru-mark.cube-still .cf { transition: none !important; }
 </style>
 
 <header class="top">
@@ -3105,7 +3106,10 @@ placeBoard();
     for (let i = 0; i < steps; i++) to = NEXT[to];
     f.classList.replace("cf-" + k, "cf-" + to); f.setAttribute("d", SLOT[to]); f.style.d = "";
   });
-  document.querySelectorAll("svg.ru-mark").forEach(m => place(m, store.get("cube", 0) % 3));
+  document.querySelectorAll("svg.ru-mark").forEach(m => {           // restore instantly, without the morph transition
+    m.classList.add("cube-still"); place(m, store.get("cube", 0) % 3); void m.getBoundingClientRect();
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("cube-still")));
+  });
   const run = svg => {
     if (busy || matchMedia("(prefers-reduced-motion: reduce)").matches) return; busy = true;
     const faces = [...svg.querySelectorAll(".cf")];
