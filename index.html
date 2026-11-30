@@ -2035,6 +2035,48 @@ html[data-look="pro"] .mv-on .mv { transform: translateY(2rem) scale(.96); }
   html[data-variant="cg"] .cgv-art span, .tiles .tile, .flash .n.pop, .verdict, .ru-listen { animation: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
+
+/* ===================== PHONES: bigger play areas, thumb-sized controls, sheets from the bottom ===================== */
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (max-width: 700px) {
+  /* games: one clear column, big targets */
+  .gwrap { padding-top: .5rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+  .panel { padding: 1.1rem .9rem 1.25rem; }
+  .panel-head h1 { font-size: 1.45rem; }
+  #wStage { padding: 1.1rem .75rem 1rem; }
+  #wStage #wHear { width: 100%; justify-content: center; min-height: 3.6rem; font-size: 1.12rem; }
+  #wStage #wHear svg { width: 1.6rem; height: 1.6rem; }
+  .answer { height: 4rem; font-size: 1.8rem; }
+  #wStage .actions { gap: .6rem; }
+  #wStage .actions .btn { min-height: 3.5rem; font-size: 1.08rem; }
+  #wStage .linkbtn { min-height: 3.5rem; padding-inline: .9rem; }
+  .answer-row .keys button { min-height: 3.4rem; font-size: 1.45rem; }
+  .tile { min-width: 2.5rem; height: 3.1rem; font-size: 1.5rem; }
+  /* Memory mee: the numbers get most of the screen; Start is a wide thumb button */
+  #mStage .flash { min-height: max(15rem, 40svh); }
+  .flash .n.num { font-size: clamp(6rem, 34vw, 9rem); }
+  #mForm.mrow { gap: .6rem; }
+  #mForm #mStart, #mForm #mCheck { min-height: 3.6rem; font-size: 1.12rem; }
+  #mForm #mInput { min-height: 3.6rem; font-size: 1.6rem; }
+  .stats { gap: .35rem; }
+  /* word list and account: bottom sheets */
+  .dlg { width: 100vw; max-width: 100vw; max-height: 88svh; margin: auto 0 0; border-radius: 1.5rem 1.5rem 0 0 !important; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .dlg[open] { animation: sheet-up .38s var(--ease-out, ease); }
+  .dlg-head::before { content: ""; position: absolute; top: .5rem; left: 50%; width: 2.6rem; height: .3rem; margin-left: -1.3rem; border-radius: 1rem; background: var(--line-2); }
+  .dlg-head { position: relative; padding-top: 1.5rem; }
+  .wlist li { min-height: 3.4rem; }
+  .wplay { width: 2.9rem; height: 2.9rem; }
+  /* Аква: header on one row, word list button beside the levels */
+  html[data-look="pro"] .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-look="pro"] .top .top-sheet { flex-wrap: nowrap; min-height: 3.4rem; }
+  html[data-look="pro"] .head-actions { flex-wrap: nowrap; align-items: center; }
+  html[data-look="pro"] .head-actions > #wRounds { flex: 1 1 auto; min-width: 0; }
+  html[data-look="pro"] #wListBtn { flex: none; }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
+@media (max-width: 700px) { #wStage .listen { width: 100%; justify-items: stretch; } #wStage .wform, #wStage .answer-row { width: 100%; } }
+@media (max-width: 700px) { #wStage { padding-top: 3.6rem !important; } #wStage > .fs-btn { top: .6rem !important; right: .6rem !important; } }
 </style>
 
 <header class="top">
@@ -2174,7 +2216,7 @@ html[data-look="pro"] .mv-on .mv { transform: translateY(2rem) scale(.96); }
       <p class="ru-day-word hid" id="ruDayWord" aria-live="polite">apple</p>
       <p class="ru-day-count" id="ruDayCount"></p>
       <button type="button" class="ru-listen" id="ruDayListen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>Послушать слово</button>
-      <form class="ru-try" id="ruTry" autocomplete="off"><input id="ruTryIn" spellcheck="false" autocapitalize="off" placeholder="Напишите слово" aria-label="Ваш ответ"><button type="submit">Проверить</button></form>
+      <form class="ru-try" id="ruTry" autocomplete="off"><input id="ruTryIn" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Напишите слово" aria-label="Ваш ответ"><button type="submit">Проверить</button></form>
       <p class="ru-try-msg" id="ruTryMsg" role="status"></p>
       <p class="ru-day-acts"><a id="ruDayGo" href="#bee" data-preset="bee:0">Тренировать этот уровень</a><span class="ru-day-note">Завтра будет новое слово.</span></p>
     </div>
@@ -2371,7 +2413,7 @@ html[data-look="pro"] .mv-on .mv { transform: translateY(2rem) scale(.96); }
       <form id="accForm" class="acc-form" autocomplete="on" novalidate>
         <div class="acc-mode" role="group" aria-label="Вход или регистрация"><button type="button" data-mode="in" aria-pressed="true">Вход</button><button type="button" data-mode="up" aria-pressed="false">Регистрация</button></div>
         <label class="acc-field" id="accNameRow" hidden><span>Имя в таблице рекордов</span><input id="accName" name="name" maxlength="24" autocomplete="nickname" placeholder="Например, Айбек"></label>
-        <label class="acc-field"><span>Email</span><input id="accEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+        <label class="acc-field"><span>Email</span><input id="accEmail" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="you@example.com" required></label>
         <label class="acc-field"><span>Пароль</span><input id="accPass" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Не меньше 6 символов" required></label>
         <p class="acc-msg" id="accMsg" role="status" hidden></p>
         <button class="btn wide" type="submit" id="accSubmit">Войти</button>
@@ -2460,7 +2502,7 @@ html[data-look="pro"] .mv-on .mv { transform: translateY(2rem) scale(.96); }
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-mark" d="M7 4.5v15l12.5-7.5z"/><rect class="stop-mark" x="5" y="5" width="14" height="14" rx="2"/></svg>
             <span id="mStartLabel">Старт</span>
           </button>
-          <input id="mInput" required inputmode="numeric" pattern="[0-9]*" placeholder="Ответ" disabled maxlength="6" aria-label="Ваш ответ">
+          <input id="mInput" required enterkeyhint="done" inputmode="numeric" pattern="[0-9]*" placeholder="Ответ" disabled maxlength="6" aria-label="Ваш ответ">
           <button class="btn ghost" type="submit" id="mCheck" disabled>Проверить</button>
         </form>
         <div id="mVerdict" class="verdict" aria-live="polite" hidden></div>
