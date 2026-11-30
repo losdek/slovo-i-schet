@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; r.dataset.gv = "lb"; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (!/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; r.dataset.gv = "lb"; var gt = JSON.parse(localStorage.getItem("sc-gt")); r.dataset.gt = /^t[123]$/.test(gt) ? gt : "t1"; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (!/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -2440,11 +2440,86 @@ html[data-mix]:not([data-look]) .stats > * { border: 0; background: #F5F5F7; box
 }
 
 /* Тест + Читай-город typefaces: one variable for headings, one for text, on the home page and in the games */
-html[data-mix], html[data-mix][data-look] { --mix-head: "Geologica", "Onest", system-ui, sans-serif; --mix-ui: "Onest", "Golos Text", system-ui, sans-serif; --font: var(--mix-ui); }
+html[data-mix], html[data-mix][data-look] { --mix-head: "Rubik", "Golos Text", system-ui, sans-serif; --mix-ui: "Rubik", "Golos Text", system-ui, sans-serif; --font: var(--mix-ui); }
 html[data-mix] :is(h1, h2, h3, .launch-info strong, .logo-text, .flash .n) { font-family: var(--mix-head); }
 html[data-mix]:not([data-look])[data-gv^="l"] :is(.btn, #wHear, #mStart):focus-visible { box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
 @media (min-width: 900px) { html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 11rem !important; height: 8.5rem !important; margin-block: -1.5rem -1.25rem; margin-left: -1rem; } }
 @media (max-width: 899px) { html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear { width: 100%; justify-content: center; } html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 4.5rem !important; height: 3.5rem !important; } }
+
+/* ================= Тест + Читай-город: games speak the home page's language =================
+   Same flat header (white, 1px rule), one family (Rubik), one radius (4px), hairline rules, the game colours of
+   the home cards (bee #FFF1C2, kalpak #FDE3E1, memory #2563EB). No black fills; dark lines only where the home has them. */
+.gt-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .3rem .75rem .5rem 2.6rem; font-size: .86rem; color: var(--muted); }
+.gt-pick label { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; color: var(--ink); }
+.gt-pick input { accent-color: var(--accent); margin: 0; }
+html[data-mix]:not([data-look]) body[data-game="bee"] { --t-card: #FFF1C2; --t-ink: #111111; }
+html[data-mix]:not([data-look]) body[data-game="tabysh"] { --t-card: #FDE3E1; --t-ink: #111111; }
+html[data-mix]:not([data-look]) body[data-game="memory"] { --t-card: #2563EB; --t-ink: #FFFFFF; }
+/* header exactly like the home page */
+html[data-mix]:not([data-look]) .top { padding-top: 0; background: #FFFFFF; border-bottom: 1px solid #111111; }
+html[data-mix]:not([data-look]) .top-sheet { min-height: 3.5rem; border-radius: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
+html[data-mix]:not([data-look]) .top nav a { padding: .4rem 0; margin: 0 .7rem; border-radius: 0; background: none; color: #111111; font-size: .9rem; text-decoration: underline; text-decoration-color: rgba(17, 17, 17, .35); text-underline-offset: .25em; box-shadow: none; }
+html[data-mix]:not([data-look]) .top nav a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+html[data-mix]:not([data-look]) .top nav a[aria-current="page"]::after { display: none; }
+/* the row under the header: flat, like the home's links and rules */
+html[data-mix]:not([data-look])[data-gv="lb"] .gtop { padding: 1rem 0 .75rem; }
+html[data-mix]:not([data-look])[data-gv="lb"] .gtop .icon-back { min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(17, 17, 17, .35); text-underline-offset: .25em; }
+html[data-mix]:not([data-look])[data-gv="lb"] .pbar { height: 4px; border-radius: 0; background: #ECE8DC; }
+html[data-mix]:not([data-look])[data-gv="lb"] .pbar i { border-radius: 0; background: #2563EB; }
+html[data-mix]:not([data-look])[data-gv="lb"] :is(.gtop .lives, .gtop .stat, .gtop .icon-btn, .stats > *) { border: 0; border-radius: 4px; background: #F6F4EE; box-shadow: none; }
+/* one radius, Тест controls in the site blue */
+html[data-mix]:not([data-look])[data-gv="lb"] :is(.panel, #wStage, #mStage, #mStage .flash, .btn, #wStage #wHear, #mStart, #mCheck, .answer, .mrow input, .msel select, .keys button, .answer-row .keys button, .verdict, #wListBtn, #wRounds.seg, #wRounds.seg button) { border-radius: 4px; }
+html[data-mix]:not([data-look])[data-gv="lb"] .wform .result .tile { border-radius: 4px; }
+html[data-mix]:not([data-look])[data-gv="lb"] #wStage .answer, html[data-mix]:not([data-look])[data-gv="lb"] .mrow input { background: #F6F4EE; }
+html[data-mix]:not([data-look])[data-gv="lb"] .answer-row .keys button, html[data-mix]:not([data-look])[data-gv="lb"] #mCheck { background: #F6F4EE; }
+html[data-mix]:not([data-look])[data-gv="lb"] .answer-row .keys button:hover { background: #ECE8DC; }
+html[data-mix]:not([data-look])[data-gv="lb"] #wSubmit:disabled { background: #ECE8DC; color: #8A8578; }
+html[data-mix]:not([data-look])[data-gv="lb"] .panel-head h1 { font-weight: 700; letter-spacing: -0.035em; }
+html[data-mix]:not([data-look])[data-gv="lb"] .panel-head .count, html[data-mix]:not([data-look])[data-gv="lb"] .panel-head .count + *, html[data-mix]:not([data-look])[data-gv="lb"] #mDesc { color: #5E5A50; }
+
+/* 1 · Открытая карточка — the game sits inside its own home card */
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] .panel { background: var(--t-card); border: 1px solid #111111; color: var(--t-ink); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] .panel-head h1 { color: var(--t-ink); text-decoration: underline; text-decoration-color: #2563EB; text-decoration-thickness: 3px; text-underline-offset: .18em; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] body[data-game="memory"] .panel-head h1 { text-decoration-color: rgba(255, 255, 255, .6); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] body[data-game="memory"] :is(.panel-head .count, #mDesc, .msel span) { color: rgba(255, 255, 255, .82); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #wRounds.seg { background: rgba(255, 255, 255, .5); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #wRounds.seg button { color: #3F3B33; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #wRounds.seg button .lvn { color: rgba(17, 17, 17, .45); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #wRounds.seg button[aria-pressed="true"] { background: #FFFFFF; box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #wRounds.seg button[aria-pressed="true"] .lvn { color: #2563EB; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] :is(#wStage, #mStage) { background: #FFFFFF; box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t1"] #mStage .flash { background: none; }
+
+/* 2 · Синяя полоса — the game's head is a blue block like the home hero; the game sits on white under it */
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] .panel { padding: 0; background: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] .panel-head, html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #vMemory .panel { background: #2563EB; color: #FFFFFF; border-radius: 4px; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] .panel-head { padding: 1.5rem 1.75rem; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #vMemory .panel { padding: 1.5rem 1.75rem 0; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #vMemory .panel-head { padding: 0 0 1.5rem; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] .panel-head h1 { color: #FFFFFF; font-size: clamp(2.4rem, 3.6vw, 3.4rem); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] :is(.panel-head .count, #mDesc, .msel span) { color: rgba(255, 255, 255, .8); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg { background: rgba(255, 255, 255, .14); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg button { color: rgba(255, 255, 255, .85); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg button .lvn { color: rgba(255, 255, 255, .55); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg button:hover { background: rgba(255, 255, 255, .12); }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg button[aria-pressed="true"] { background: #FFFFFF; color: #111111; box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wRounds.seg button[aria-pressed="true"] .lvn { color: #2563EB; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #wListBtn { background: #FFFFFF; color: #111111; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] :is(#wStage, #mStage) { margin-top: 0; background: #FFFFFF; box-shadow: none; border-bottom: 1px solid #E2DDD0; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #vMemory #mStage { margin-inline: -1.75rem; border-radius: 0; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t2"] #mStage .flash { background: #F6F4EE; }
+
+/* 3 · Лист в стиле Теста — the picked sheet layout, warm Тест paper instead of grey, hairlines instead of shadows */
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] .panel { background: #F6F4EE; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] #wRounds.seg { background: #ECE8DC; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] #wRounds.seg button { color: #3F3B33; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] #wRounds.seg button[aria-pressed="true"] { box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] :is(#wStage, #mStage) { background: #FFFFFF; box-shadow: none; border: 1px solid #E2DDD0; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] #mStage .flash { background: none; }
+html[data-mix]:not([data-look])[data-gv="lb"][data-gt="t3"] #wListBtn { box-shadow: none; }
+/* align the game with the home page grid; Memory art turns white on blue, like its home card */
+html[data-mix] .gwrap { max-width: 82rem; padding-left: max(1rem, env(safe-area-inset-left, 0px)); padding-right: max(1rem, env(safe-area-inset-right, 0px)); }
+html[data-mix]:not([data-look])[data-gv="lb"]:is([data-gt="t1"], [data-gt="t2"]) #vMemory .game-art { --m8: #FFFFFF; --m5: #FFFFFF; }
 </style>
 
 <header class="top">
@@ -2472,6 +2547,7 @@ html[data-mix]:not([data-look])[data-gv^="l"] :is(.btn, #wHear, #mStart):focus-v
               <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но теплее: цветные карточки и рисунки в шапке</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
               <label class="look-opt"><input type="radio" name="look" value="mix"><b>Тест + Читай-город</b><span>Главная как в «Тесте», игры как в «Читай-городе»</span></label>
+              <div class="gt-pick" role="radiogroup" aria-label="Экран игры"><span>Игра:</span><label><input type="radio" name="gt" value="t1">1 · карточка</label><label><input type="radio" name="gt" value="t2">2 · синяя полоса</label><label><input type="radio" name="gt" value="t3">3 · лист</label></div>
               
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
@@ -2522,8 +2598,8 @@ html[data-mix]:not([data-look])[data-gv^="l"] :is(.btn, #wHear, #mStart):focus-v
     </g>
 </symbol>
   <symbol id="sprite-memory" viewBox="0 0 160 112">
-    <text x="66" y="98" font-size="108" fill="#0B1220" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
-    <text x="124" y="56" font-size="50" fill="#2563EB" transform="rotate(12 124 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
+    <text x="66" y="98" font-size="108" fill="#0B1220" style="fill: var(--m8, #0B1220)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">8</text>
+    <text x="124" y="56" font-size="50" fill="#2563EB" style="fill: var(--m5, #2563EB)" transform="rotate(12 124 40)" font-family="Nunito, Golos Text, sans-serif" font-weight="900" text-anchor="middle">5</text>
 </symbol>
 
   <symbol id="catalog-memory" viewBox="0 0 160 112"><use href="#sprite-memory"/></symbol>
@@ -3083,6 +3159,10 @@ function applyLook(v) {
   else if (v !== "main") r.dataset.look = v;
 }
 document.documentElement.dataset.gv = "lb";
+(function gameTreatment() {
+  let cur = store.get("gt", "t1"); if (!["t1", "t2", "t3"].includes(cur)) cur = "t1"; document.documentElement.dataset.gt = cur;
+  document.querySelectorAll('input[name="gt"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { document.documentElement.dataset.gt = r.value; store.set("gt", r.value); }); });
+})();
 (function looks() {
   const cur = store.get("look", "pro");
   const set = v => { applyLook(v); store.set("look", v); if (typeof placeBoard === "function") placeBoard(); };

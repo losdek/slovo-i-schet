@@ -1,7 +1,7 @@
 <title>Экран игры</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* layout: a short brief, then Лист Б — the same three screens side by side for each */
+/* layout: a short brief, then Игра как главная — the same three screens side by side for each */
 :root { --bg: #FFFFFF; --fg: #111827; --muted: #6B7280; --line: #E5E7EB; --tile: #F5F5F7; --accent: #2563EB; --sans: "Rubik", "Golos Text", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111214; --fg: #F2F2F2; --muted: #A1A1AA; --line: #27272A; --tile: #1C1C1F; --accent: #6EA8FF; color-scheme: dark; } }
 :root[data-theme="dark"] { --bg: #111214; --fg: #F2F2F2; --muted: #A1A1AA; --line: #27272A; --tile: #1C1C1F; --accent: #6EA8FF; color-scheme: dark; }
@@ -31,16 +31,16 @@ img { display: block; width: 100%; height: auto; max-width: 100%; border-radius:
 figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 </style>
 <main class="wrap">
-  <h1>«Лист Б»: доводка</h1>
+  <h1>Игра в одном стиле с главной</h1>
   <ul class="done">
-    <li><b>Игра белая, как была.</b> Серый лист вокруг скруглён на 20% сильнее: 12 → 14 px.</li>
-    <li><b>Пчела, калпак и «8 5» крупнее:</b> плитка 11 × 8,5 rem вместо 5,5 × 4,25.</li>
-    <li><b>Шрифты:</b> заголовки и «85» — Geologica, текст и кнопки — Onest (вместо Rubik и Golos). Обе с кыргызскими ң ө ү; Wix Madefor и Manrope отбросил, у них этих букв нет.</li>
-    <li><b>Игра внутри карточки:</b> по порядку «послушать → ответ → ң ө ү → проверить / пропустить»; кнопка «Послушать» и поле ответа крупнее, поле серое на белом без рамки, «Проверить» сплошная синяя, «Пропустить» тихим текстом, буквы ответа больше.</li>
-    <li><b>Больше места:</b> игровая зона шире (до 92 rem вместо 78), карточка выше.</li>
+    <li><b>Почему было некрасиво.</b> Главная — «Тест»: плоская шапка на всю ширину, Rubik, углы 4 px, тонкие линии, цветные карточки игр. Игра была из другого сайта: плавающая скруглённая шапка, серый лист с тенями, Geologica.</li>
+    <li><b>Теперь во всех трёх:</b> та же шапка, что на главной; один шрифт Rubik, как на главной; углы 4 px; игра выровнена по той же сетке, что главная; цвета игр — из карточек главной. Раскладка «Лист Б» (рисунок, название, уровни 01–06 в одну строку, игра по центру) сохранена.</li>
+    <li><b>Чего нет:</b> чёрных кнопок и толстых чёрных рамок, «пузырей», теней.</li>
   </ul>
-<section class="v"><header><h2>Стало</h2></header><div class="shots"><figure><img src="gv/b_bee.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/b_tab.jpg" alt="Так табыш — набрано «көңүл»" loading="lazy"><figcaption>Так табыш — набрано «көңүл»</figcaption></figure><figure><img src="gv/b_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>Было</h2></header><div class="shots"><figure><img src="gv/lb_miss.jpg" alt="Spelling Bee" loading="lazy"><figcaption>Spelling Bee</figcaption></figure><figure><img src="gv/lb_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/lb_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>Шрифты, которые сравнивал</h2><p>Те же элементы игры в каждой паре. Выбрана последняя: Geologica + Onest.</p></header><figure><img src="gv/fonts.jpg" alt="Rubik + Golos (было), Onest, Geologica + Golos, Geologica + Onest" loading="lazy"><figcaption>Rubik + Golos (было), Onest, Geologica + Golos, Geologica + Onest</figcaption></figure></section>
-<section class="v"><header><h2>На телефоне</h2></header><div class="phones"><figure><img src="gv/bph_bee.jpg" alt="Spelling Bee" loading="lazy"><figcaption>Spelling Bee</figcaption></figure><figure><img src="gv/bph_tab.jpg" alt="Так табыш — после ответа" loading="lazy"><figcaption>Так табыш — после ответа</figcaption></figure><figure><img src="gv/bph_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>Главная (для сравнения)</h2></header><figure><img src="gv/home.jpg" alt="Главная вида «Тест + Читай-город»" loading="lazy"><figcaption>Главная вида «Тест + Читай-город»</figcaption></figure></section>
+<section class="v"><header><h2>1 · Открытая карточка</h2><p>Игра лежит внутри своей карточки с главной: пчела в жёлтой, калпак в розовой, Memory в синей, с той же тонкой линией и подчёркнутым названием. Внутри — белое поле игры.</p></header><div class="shots"><figure><img src="gv/t1_bee.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/t1_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/t1_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>2 · Синяя полоса</h2><p>Голова игры — синий блок, как большой синий блок на главной: белое крупное название, рисунок, уровни. Сама игра — на белой странице под ним.</p></header><div class="shots"><figure><img src="gv/t2_bee.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/t2_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/t2_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>3 · Лист в стиле «Теста»</h2><p>Раскладка «Лист Б» как была, но лист тёплый бежевый, как раздел «Слово дня» на главной, без теней — тонкие тёплые линии.</p></header><div class="shots"><figure><img src="gv/t3_bee.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/t3_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/t3_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>На телефоне</h2></header><div class="phones"><figure><img src="gv/t1_ph.jpg" alt="1 · карточка" loading="lazy"><figcaption>1 · карточка</figcaption></figure><figure><img src="gv/t2_ph.jpg" alt="2 · синяя полоса" loading="lazy"><figcaption>2 · синяя полоса</figcaption></figure><figure><img src="gv/t3_ph.jpg" alt="3 · лист" loading="lazy"><figcaption>3 · лист</figcaption></figure></div></section>
+  <p style="color:var(--muted)">На сайте: «Вид» → «Тест + Читай-город» → «Игра: 1 / 2 / 3». Назовите номер — оставлю один.</p>
 </main>
