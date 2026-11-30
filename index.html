@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; var gv = JSON.parse(localStorage.getItem("sc-gv")); r.dataset.gv = /^l[abc]$/.test(gv) ? gv : "la"; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (!/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; r.dataset.gv = "lb"; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (!/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -21,6 +21,9 @@
 @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/golos-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/geologica-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/geologica-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/geologica-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* Layout: a light-grey page with content on large white rounded sheets (header is one too), flat soft-aqua
    buttons with dark text, lavender chips, small coloured labels. Sized in rem with a fluid root, so it
@@ -2129,43 +2132,43 @@ html[data-mix][data-variant="cg"] body[data-game="tabysh"] { --g-tint: var(--mx-
 html[data-mix][data-variant="cg"] body[data-game="memory"] { --g-tint: var(--mx-sky); --g-line: var(--mx-sky-2); }
 html[data-mix][data-variant="cg"] body:not([data-game=""]) { background: #FFFFFF; font-family: "Rubik", "Golos Text", system-ui, sans-serif; }
 html[data-mix][data-variant="cg"] .gwrap { max-width: 56rem; }
-html[data-mix][data-variant="cg"] .gtop .icon-back { border: 0; border-radius: 4px; background: none; box-shadow: none; font-family: "Rubik", sans-serif; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(17, 17, 17, .35); }
+html[data-mix][data-variant="cg"] .gtop .icon-back { border: 0; border-radius: 4px; background: none; box-shadow: none; font-family: var(--mix-head); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(17, 17, 17, .35); }
 html[data-mix][data-variant="cg"] .pbar { height: .35rem; border-radius: 0; background: #ECECEC; }
 html[data-mix][data-variant="cg"] .pbar i { border-radius: 0; background: var(--mx-ink); }
 html[data-mix][data-variant="cg"] :is(.lives, .icon-btn, .fs-btn) { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); }
 /* the panel is a white "book" with a coloured spine at the top */
 html[data-mix][data-variant="cg"] .panel { position: relative; overflow: hidden; border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); padding-top: clamp(1.75rem, 3vw, 2.4rem); }
 html[data-mix][data-variant="cg"] .panel::before { content: ""; position: absolute; inset: 0 0 auto; height: .55rem; background: var(--g-line); border-bottom: 1px solid var(--mx-ink); }
-html[data-mix][data-variant="cg"] .panel-head h1 { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.05 "Rubik", sans-serif; letter-spacing: -0.035em; }
-html[data-mix][data-variant="cg"] .panel-head .count { font-family: "Rubik", sans-serif; color: #5E5A50; }
+html[data-mix][data-variant="cg"] .panel-head h1 { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.05 var(--mix-head); letter-spacing: -0.035em; }
+html[data-mix][data-variant="cg"] .panel-head .count { font-family: var(--mix-head); color: #5E5A50; }
 html[data-mix][data-variant="cg"] .game-art { border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); --art-bg: var(--g-tint); }
 /* levels: a numbered table of contents on the game colour */
 html[data-mix][data-variant="cg"] .seg { gap: 0; padding: 0; border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); overflow: hidden; }
-html[data-mix][data-variant="cg"] .seg button { border-radius: 0; background: none; color: var(--mx-ink); font: 500 .92rem "Rubik", sans-serif; box-shadow: inset -1px 0 0 rgba(17, 17, 17, .15); }
+html[data-mix][data-variant="cg"] .seg button { border-radius: 0; background: none; color: var(--mx-ink); font: 500 .92rem var(--mix-head); box-shadow: inset -1px 0 0 rgba(17, 17, 17, .15); }
 html[data-mix][data-variant="cg"] .seg button[aria-pressed="true"] { background: var(--mx-ink); color: #FFFFFF; font-weight: 600; }
 html[data-mix][data-variant="cg"] .lvn { display: inline-block; margin-right: .4rem; font-style: normal; opacity: .55; font-variant-numeric: tabular-nums; }
-html[data-mix][data-variant="cg"] #wListBtn { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); font-family: "Rubik", sans-serif; }
-html[data-mix][data-variant="cg"] .msel select { border: 1px solid var(--mx-ink); border-radius: 4px; background-color: #FFFFFF; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] #wListBtn { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); font-family: var(--mix-head); }
+html[data-mix][data-variant="cg"] .msel select { border: 1px solid var(--mx-ink); border-radius: 4px; background-color: #FFFFFF; font-family: var(--mix-head); }
 /* stage: the game colour framed in black */
 html[data-mix][data-variant="cg"] :is(#wStage, #mStage .flash) { border-radius: 4px; background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); }
-html[data-mix][data-variant="cg"] #wStage #wHear { border-radius: 4px; background: var(--mx-ink); color: #FFFFFF; box-shadow: none; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] #wStage #wHear { border-radius: 4px; background: var(--mx-ink); color: #FFFFFF; box-shadow: none; font-family: var(--mix-head); }
 html[data-mix][data-variant="cg"] #wStage #wHear:hover { background: #000000; }
-html[data-mix][data-variant="cg"] .answer { border: 1px solid var(--mx-ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .answer { border: 1px solid var(--mx-ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; font-family: var(--mix-head); }
 html[data-mix][data-variant="cg"] .answer:focus { outline: 3px solid #2563EB; outline-offset: 0; box-shadow: none; }
 html[data-mix][data-variant="cg"] .keys button { border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); color: var(--mx-ink); }
-html[data-mix][data-variant="cg"] .btn { border: 1px solid #2563EB; border-radius: 4px; background: #2563EB; color: #FFFFFF; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .btn { border: 1px solid #2563EB; border-radius: 4px; background: #2563EB; color: #FFFFFF; font-family: var(--mix-head); }
 html[data-mix][data-variant="cg"] .btn:hover { background: #1D4ED8; }
 html[data-mix][data-variant="cg"] .btn:disabled, html[data-mix][data-variant="cg"] #wSubmit:disabled { border-color: rgba(17, 17, 17, .2); background: rgba(255, 255, 255, .6); color: #8A857A; }
-html[data-mix][data-variant="cg"] .linkbtn { color: var(--mx-ink); text-decoration-color: rgba(17, 17, 17, .4); font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .linkbtn { color: var(--mx-ink); text-decoration-color: rgba(17, 17, 17, .4); font-family: var(--mix-head); }
 html[data-mix][data-variant="cg"] .verdict { border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; }
-html[data-mix][data-variant="cg"] .tile { border-radius: 4px; font-family: "Rubik", sans-serif; }
-html[data-mix][data-variant="cg"] .flash .n:is(.num, .res) { font-family: "Rubik", sans-serif; font-weight: 700; letter-spacing: -0.05em; color: var(--mx-ink); }
+html[data-mix][data-variant="cg"] .tile { border-radius: 4px; font-family: var(--mix-head); }
+html[data-mix][data-variant="cg"] .flash .n:is(.num, .res) { font-family: var(--mix-head); font-weight: 700; letter-spacing: -0.05em; color: var(--mx-ink); }
 html[data-mix][data-variant="cg"] #mStart { border-color: var(--mx-ink); background: var(--mx-ink); color: #FFFFFF; }
 html[data-mix][data-variant="cg"] #mStart:hover { background: #000000; }
 html[data-mix][data-variant="cg"] .mrow input { border: 1px solid var(--mx-ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; }
 /* counters: ruled cells instead of pills */
 html[data-mix][data-variant="cg"] .stats { gap: 0; }
-html[data-mix][data-variant="cg"] .stat { border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--mx-ink); padding: .5rem 1rem; font-family: "Rubik", sans-serif; }
+html[data-mix][data-variant="cg"] .stat { border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--mx-ink); padding: .5rem 1rem; font-family: var(--mix-head); }
 html[data-mix][data-variant="cg"] .stat + .stat { border-left: 1px solid rgba(17, 17, 17, .15); }
 html[data-mix][data-variant="cg"] .stat b { font-size: 1.15rem; }
 html[data-mix][data-variant="cg"] .cfg-pop, html[data-mix][data-variant="cg"] .dlg { border-radius: 4px; box-shadow: 0 0 0 1px var(--mx-ink), 6px 6px 0 var(--mx-ink); }
@@ -2179,9 +2182,6 @@ html[data-mix][data-variant="cg"] .gwrap { max-width: 62rem; }
 html:not([data-look]) .gwrap, html[data-variant="cg"] .gwrap, html[data-mix][data-variant="cg"] .gwrap { max-width: min(78rem, 100%); }
 .wgame { max-width: 48rem; }
 #mStage .flash { min-height: clamp(16rem, 46vh, 30rem); }
-.gv-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .3rem .75rem .5rem 2.6rem; font-size: .86rem; color: var(--muted); }
-.gv-pick label { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; color: var(--ink); }
-.gv-pick input { accent-color: var(--accent); margin: 0; }
 
 /* ===================== Тест + Читай-город: three game screens ===================== */
 @media (min-width: 900px) {
@@ -2332,15 +2332,15 @@ html[data-mix]:not([data-look]) body[data-game="memory"] { --g-tint: #E7EFFF; --
 /* shared: Тест header with the cube, quiet chrome */
 html[data-mix]:not([data-look]) .logo-mark { display: none; }
 html[data-mix]:not([data-look]) svg.ru-mark.lk-ru { display: block !important; width: 2.1rem; height: 2.1rem; overflow: visible; }
-html[data-mix]:not([data-look]) .logo-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 700 1.05rem "Rubik", sans-serif; letter-spacing: -0.02em; }
-html[data-mix]:not([data-look]) .panel-head h1 { font: 700 clamp(2rem, 3.4vw, 2.8rem)/1.02 "Rubik", sans-serif; letter-spacing: -0.04em; }
-html[data-mix]:not([data-look]) .panel-head .count { font-family: "Rubik", sans-serif; color: #6B7280; }
+html[data-mix]:not([data-look]) .logo-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 700 1.05rem var(--mix-head); letter-spacing: -0.02em; }
+html[data-mix]:not([data-look]) .panel-head h1 { font: 700 clamp(2rem, 3.4vw, 2.8rem)/1.02 var(--mix-head); letter-spacing: -0.04em; }
+html[data-mix]:not([data-look]) .panel-head .count { font-family: var(--mix-head); color: #6B7280; }
 html[data-mix]:not([data-look]) .lvn { display: inline-block; margin-right: .35rem; font-style: normal; color: #9CA3AF; font-variant-numeric: tabular-nums; }
 html[data-mix]:not([data-look]) #wStage #wHear, html[data-mix]:not([data-look]) #mStart, html[data-mix]:not([data-look]) .btn:not(.ghost) { border: 0; border-radius: 999px; background: #2563EB; color: #FFFFFF; box-shadow: none; }
 html[data-mix]:not([data-look]) #wStage #wHear:hover, html[data-mix]:not([data-look]) #mStart:hover { background: #1D4ED8; }
 html[data-mix]:not([data-look]) .answer, html[data-mix]:not([data-look]) .mrow input, html[data-mix]:not([data-look]) .msel select { border: 0; border-radius: 1rem; background-color: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 0 0 1px rgba(15, 23, 42, .05); }
 html[data-mix]:not([data-look]) .answer:focus, html[data-mix]:not([data-look]) .mrow input:focus { box-shadow: 0 0 0 3px rgba(37, 99, 235, .3), 0 0 0 1px #2563EB; outline: none; }
-html[data-mix]:not([data-look]) .flash .n:is(.num, .res) { font-family: "Rubik", sans-serif; }
+html[data-mix]:not([data-look]) .flash .n:is(.num, .res) { font-family: var(--mix-head); }
 
 /* ================= «Лист» — the chosen game screen, three layouts =================
    All: a light-grey sheet holds the game; the game itself is a white card; levels sit on top as a strip
@@ -2355,12 +2355,12 @@ html[data-mix]:not([data-look])[data-gv^="l"] #wListBtn { border: 0; background:
 html[data-mix]:not([data-look])[data-gv^="l"] #wListBtn:hover { background: #EAF1FF; color: #1D4ED8; }
 /* level strip: equal cells, number above the name */
 html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg { gap: .25rem; padding: .25rem; border-radius: 10px; background: #ECECEF; box-shadow: none; }
-html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .05rem; min-height: 3.4rem; padding: .4rem .8rem; border: 0; border-radius: 8px; background: none; color: #4B5563; font: 500 .82rem/1.2 "Rubik", sans-serif; text-align: left; box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .05rem; min-height: 3.4rem; padding: .4rem .8rem; border: 0; border-radius: 8px; background: none; color: #4B5563; font: 500 .82rem/1.2 var(--mix-head); text-align: left; box-shadow: none; }
 html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button .lvn { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.1; color: #9CA3AF; }
 html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button:hover { background: rgba(255, 255, 255, .6); }
 html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button[aria-pressed="true"] { background: #FFFFFF; color: #111827; box-shadow: 0 1px 2px rgba(15, 23, 42, .1); }
 html[data-mix]:not([data-look])[data-gv^="l"] #wRounds.seg button[aria-pressed="true"] .lvn { color: #2563EB; }
-html[data-mix]:not([data-look])[data-gv^="l"] .msel span { font-family: "Rubik", sans-serif; }
+html[data-mix]:not([data-look])[data-gv^="l"] .msel span { font-family: var(--mix-head); }
 
 @media (min-width: 900px) {
   html[data-mix]:not([data-look])[data-gv^="l"] .panel { padding: 1.5rem 1.75rem 1.75rem; }
@@ -2373,14 +2373,9 @@ html[data-mix]:not([data-look])[data-gv^="l"] .msel span { font-family: "Rubik",
   html[data-mix]:not([data-look])[data-gv^="l"] .mselects { display: flex; gap: 1rem; margin-top: 1.25rem; }
   html[data-mix]:not([data-look])[data-gv^="l"] .msel { flex: 0 1 17rem; }
 
-  /* A · Полоса — wide sheet; title row, then a full-width strip of six equal level cells, then a full-width card */
-  html[data-mix]:not([data-look])[data-gv="la"] .panel-head { grid-template-columns: auto minmax(0, 1fr) auto; }
-  html[data-mix]:not([data-look])[data-gv="la"] #wRounds.seg { grid-column: 1 / -1; grid-row: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  html[data-mix]:not([data-look])[data-gv="la"] #wListBtn { grid-column: 3; grid-row: 1; }
 
   /* B · Одна строка — everything that sets up the game in one compact row; the card gets the most height */
   html[data-mix]:not([data-look])[data-gv="lb"] .panel-head { grid-template-columns: auto auto minmax(0, 1fr) auto; }
-  html[data-mix]:not([data-look])[data-gv="lb"] .game-art { width: 4.25rem !important; height: 3.3rem !important; }
   html[data-mix]:not([data-look])[data-gv="lb"] .panel-head h1 { white-space: nowrap; }
   html[data-mix]:not([data-look])[data-gv="lb"] #wRounds.seg { grid-column: 3; grid-row: 1; justify-self: end; display: flex; }
   html[data-mix]:not([data-look])[data-gv="lb"] #wRounds.seg button { min-width: 5.5rem; }
@@ -2391,12 +2386,6 @@ html[data-mix]:not([data-look])[data-gv^="l"] .msel span { font-family: "Rubik",
   html[data-mix]:not([data-look])[data-gv="lb"] #vMemory .stage { grid-column: 1 / -1; }
   html[data-mix]:not([data-look])[data-gv="lb"] :is(#wStage, #mStage) { min-height: 32rem; }
 
-  /* C · Бумага на столе — header on the sheet; the levels and a narrower card sit together in the middle, grey margins around them */
-  html[data-mix]:not([data-look])[data-gv="lc"] .panel-head { grid-template-columns: auto minmax(0, 1fr) auto; }
-  html[data-mix]:not([data-look])[data-gv="lc"] #wRounds.seg { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(100%, 50rem); margin-top: 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  html[data-mix]:not([data-look])[data-gv="lc"] #wListBtn { grid-column: 3; grid-row: 1; }
-  html[data-mix]:not([data-look])[data-gv="lc"] .mselects { justify-content: center; margin-top: 2rem; }
-  html[data-mix]:not([data-look])[data-gv="lc"] :is(#wStage, #mStage) { width: min(100%, 50rem); margin: 1rem auto .75rem; }
 }
 
 /* Лист review fixes: bigger drawings, one surface in Memory, soft focus instead of a ring that reads as a frame */
@@ -2404,11 +2393,58 @@ html[data-mix]:not([data-look])[data-gv^="l"] :is(.btn, #wHear, #mStart):focus-v
 html[data-mix]:not([data-look])[data-gv^="l"] #mStage .flash { margin-top: 0; background: none; min-height: clamp(14rem, 34vh, 20rem); }
 @media (min-width: 900px) {
   html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 7.5rem !important; height: 5.75rem !important; }
-  html[data-mix]:not([data-look])[data-gv="lb"] .game-art { width: 5.5rem !important; height: 4.25rem !important; }
   html[data-mix]:not([data-look])[data-gv^="l"] #mStage { min-height: 0; padding: 1.5rem 2rem 2rem; }
 }
-@media (min-width: 900px) { html[data-mix]:not([data-look]):is([data-gv="la"], [data-gv="lc"]) .game-art { width: 9rem !important; height: 6.75rem !important; margin-block: -.75rem; } }
 html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear, html[data-mix]:not([data-look])[data-gv^="l"] #mStart { border-radius: 8px; }
+
+/* ================= Лист Б — final game screen =================
+   Brief: the white card is the game and gets the room; inside it one centred column with a clear order:
+   listen → answer → letter keys → check / skip. Bigger controls, calm grey fields on white, 8px corners,
+   sheet 14px (20% rounder than 12px). No frames, no pills. */
+html[data-mix] .gwrap { max-width: min(92rem, 100%); }
+html[data-mix]:not([data-look])[data-gv^="l"] .panel { border-radius: 14px; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage { padding: clamp(2rem, 5vh, 3.5rem) clamp(1rem, 4vw, 3rem); }
+html[data-mix]:not([data-look])[data-gv^="l"] #wPlay { max-width: 40rem; padding-top: 0; gap: 1.75rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform { gap: 1.25rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage .wgame .listen { display: flex; justify-content: center; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear { width: auto; height: auto; min-height: 4rem; padding: 0 2.25rem; display: inline-flex; align-items: center; gap: .7rem; font: 600 1.15rem/1 var(--mix-ui); box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear svg { width: 1.5rem; height: 1.5rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear.speaking { box-shadow: 0 0 0 6px rgba(37, 99, 235, .18); }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage .answer { width: 100%; height: 5rem; padding: 0 1.25rem; border: 0; border-radius: 8px; background: #F5F5F7; box-shadow: none; font: 600 clamp(1.6rem, 2.2vw, 2.1rem)/1 var(--mix-ui); letter-spacing: .03em; text-align: center; color: #111827; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage .answer::placeholder { font-weight: 500; letter-spacing: 0; color: #A1A1AA; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wStage .answer:focus { background: #FFFFFF; box-shadow: 0 0 0 2px #2563EB; }
+html[data-mix]:not([data-look])[data-gv^="l"] .answer-row { gap: .75rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] .answer-row .keys { gap: .5rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] .answer-row .keys button { width: 3.5rem; height: 3.5rem; border-radius: 8px; background: #F5F5F7; color: #2563EB; font: 600 1.45rem/1 var(--mix-ui); box-shadow: none; }
+html[data-mix]:not([data-look])[data-gv^="l"] .answer-row .keys button:hover { background: #EAF1FF; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform .actions { gap: 1.25rem 2rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wSubmit { width: auto; min-width: 15rem; min-height: 3.6rem; font: 600 1.1rem/1 var(--mix-ui); }
+html[data-mix]:not([data-look])[data-gv^="l"] #wSubmit:disabled { background: #EBEBEF; color: #9CA3AF; opacity: 1; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wSkip { color: #6B7280; font: 500 1.05rem/1 var(--mix-ui); text-decoration: none; }
+html[data-mix]:not([data-look])[data-gv^="l"] #wSkip:hover { color: #111827; text-decoration: underline; text-underline-offset: .25em; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform .result { gap: 1rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform .result .tiles { gap: .45rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform .result .tile { min-width: 3.4rem; height: 4.2rem; font: 700 1.9rem/1 var(--mix-ui); border-radius: 6px; }
+html[data-mix]:not([data-look])[data-gv^="l"] .wform .result .verdict, html[data-mix]:not([data-look])[data-gv^="l"] #wVerdict > * { border-radius: 8px; font-family: var(--mix-ui); }
+/* Memory: the number owns the card, controls in one calm row */
+html[data-mix]:not([data-look])[data-gv^="l"] #mStage .flash .n { font-family: var(--mix-head); }
+html[data-mix]:not([data-look])[data-gv^="l"] .mrow { gap: .75rem; margin-top: 1.5rem; }
+html[data-mix]:not([data-look])[data-gv^="l"] #mStart { min-width: 13rem; min-height: 3.6rem; font: 600 1.1rem/1 var(--mix-ui); }
+html[data-mix]:not([data-look])[data-gv^="l"] .mrow input { flex: 0 1 11rem; min-height: 3.6rem; border-radius: 8px; background: #F5F5F7; box-shadow: none; font-family: var(--mix-ui); }
+html[data-mix]:not([data-look])[data-gv^="l"] .mrow input:focus { background: #FFFFFF; box-shadow: 0 0 0 2px #2563EB; }
+html[data-mix]:not([data-look])[data-gv^="l"] #mCheck { min-height: 3.6rem; border: 0; background: #F5F5F7; color: #111827; box-shadow: none; }
+html[data-mix]:not([data-look]) .stats > * { border: 0; background: #F5F5F7; box-shadow: none; }
+@media (min-width: 900px) {
+  html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 8.5rem !important; height: 6.5rem !important; margin-block: -.75rem; }
+  html[data-mix]:not([data-look])[data-gv^="l"] :is(#wStage, #mStage) { min-height: clamp(30rem, 58vh, 44rem); }
+}
+
+/* Тест + Читай-город typefaces: one variable for headings, one for text, on the home page and in the games */
+html[data-mix], html[data-mix][data-look] { --mix-head: "Geologica", "Onest", system-ui, sans-serif; --mix-ui: "Onest", "Golos Text", system-ui, sans-serif; --font: var(--mix-ui); }
+html[data-mix] :is(h1, h2, h3, .launch-info strong, .logo-text, .flash .n) { font-family: var(--mix-head); }
+html[data-mix]:not([data-look])[data-gv^="l"] :is(.btn, #wHear, #mStart):focus-visible { box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
+@media (min-width: 900px) { html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 11rem !important; height: 8.5rem !important; margin-block: -1.5rem -1.25rem; margin-left: -1rem; } }
+@media (max-width: 899px) { html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear { width: 100%; justify-content: center; } html[data-mix]:not([data-look])[data-gv^="l"] .game-art { width: 4.5rem !important; height: 3.5rem !important; } }
 </style>
 
 <header class="top">
@@ -2436,7 +2472,7 @@ html[data-mix]:not([data-look])[data-gv^="l"] #wStage #wHear, html[data-mix]:not
               <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но теплее: цветные карточки и рисунки в шапке</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
               <label class="look-opt"><input type="radio" name="look" value="mix"><b>Тест + Читай-город</b><span>Главная как в «Тесте», игры как в «Читай-городе»</span></label>
-              <div class="gv-pick" role="radiogroup" aria-label="Экран игры"><span>Лист:</span><label><input type="radio" name="gv" value="la">А · полоса</label><label><input type="radio" name="gv" value="lb">Б · одна строка</label><label><input type="radio" name="gv" value="lc">В · бумага</label></div>
+              
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
           </div>
@@ -3046,10 +3082,7 @@ function applyLook(v) {
   else if (v === "mix") { r.dataset.mix = "1"; if (!["bee", "tabysh", "memory"].includes(location.hash.slice(1))) r.dataset.look = "ru"; }
   else if (v !== "main") r.dataset.look = v;
 }
-(function gamePick() {
-  let cur = store.get("gv", "la"); if (!["la", "lb", "lc"].includes(cur)) cur = "la"; document.documentElement.dataset.gv = cur;
-  document.querySelectorAll('input[name="gv"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { document.documentElement.dataset.gv = r.value; store.set("gv", r.value); }); });
-})();
+document.documentElement.dataset.gv = "lb";
 (function looks() {
   const cur = store.get("look", "pro");
   const set = v => { applyLook(v); store.set("look", v); if (typeof placeBoard === "function") placeBoard(); };
