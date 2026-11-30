@@ -1291,7 +1291,8 @@ html[data-look="cg"] .hintbox .ask { background: var(--field); box-shadow: none;
 
 /* ===== «Аква»: new water — mint shallows to clear sky, soft light; rounded Nunito ===== */
 html[data-look="pro"] { --font: "Nunito", "Golos Text", system-ui, sans-serif; }
-html[data-look="pro"] body { background: linear-gradient(180deg, #EFFCF8 0%, #CDF3E8 28%, #A8E1EE 60%, #84C3EE 100%) fixed; }
+html[data-look="pro"] body { background: #CDEFEA; }
+html[data-look="pro"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; border-radius: 0; animation: none !important; background: linear-gradient(180deg, #EFFCF8 0%, #CDF3E8 28%, #A8E1EE 60%, #84C3EE 100%) !important; transform: translateZ(0); }
 html[data-look="pro"] body::before { background: radial-gradient(60% 45% at 18% 8%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%), radial-gradient(50% 40% at 88% 30%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 70%), radial-gradient(70% 50% at 50% 110%, rgba(56, 160, 214, .35), rgba(56, 160, 214, 0) 70%); }
 html[data-look="pro"] body::after { background: none; }
 html[data-look="pro"] :is(h1, h2, h3, .launch-info strong, .logo-text) { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em; }
@@ -2092,6 +2093,14 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .ru-mark.apart .cf-right { transform: translate(4px, 3px); }
 html[data-look="ru"] svg.ru-mark { width: 2.2rem; height: 2.2rem; overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .ru-mark .cf { transition: none; } }
+
+/* ===== performance (Firefox at 4K especially): no live background blur anywhere — slightly more opaque surfaces instead ===== */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:not([data-look]) .top-sheet { background: rgba(255, 255, 255, .97); }
+html[data-look="pro"] :is(.launch-game, .launch-records, .panel, .top-sheet, .cfg-pop, .dlg, .pro-hero, .pro-list a, .pro-recbox, .top) { background: linear-gradient(145deg, rgba(255, 255, 255, .86), rgba(240, 249, 255, .72) 60%, rgba(255, 255, 255, .82)); }
+html[data-look="pro"] header.top { background: none; }
+.launch-game::after { will-change: opacity; }
+html[data-variant="cg"] .cgv-art span { will-change: auto; }
 </style>
 
 <header class="top">
@@ -3067,9 +3076,13 @@ placeBoard();
 // motion: a soft spotlight follows the pointer over game cards (desktop)
 (function cardLight() {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let ev = null, queued = false;
   document.addEventListener("pointermove", e => {
-    const c = (e.target instanceof Element ? e.target : document.body).closest(".launch-game, .ru-card"); if (!c) return;
-    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    ev = e; if (queued) return; queued = true;
+    requestAnimationFrame(() => {
+      queued = false; const c = (ev.target instanceof Element ? ev.target : document.body).closest(".launch-game, .ru-card"); if (!c) return;
+      const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (ev.clientX - r.left) + "px"); c.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    });
   }, { passive: true });
 })();
 
