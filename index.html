@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro"; if (look === "cg") document.documentElement.dataset.variant = "cg"; else if (look === "pro" || look === "ru") document.documentElement.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.variant = "cg"; else r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -2102,6 +2102,19 @@ html[data-look="pro"] header.top { background: none; }
 .launch-game::after { will-change: opacity; }
 html[data-variant="cg"] .cgv-art span { will-change: auto; }
 .ru-mark.cube-still .cf { transition: none !important; }
+
+/* ===== «Тест + Читай-город»: Тест home, Читай-город games — the Тест header (cube, white bar) stays on both ===== */
+html[data-mix][data-variant="cg"] .top { top: 0; padding: 0; background: #FFFFFF; border-bottom: 1px solid #111111; }
+html[data-mix][data-variant="cg"] .top .wrap { max-width: var(--wide); }
+html[data-mix][data-variant="cg"] .top-sheet { min-height: 3.5rem; padding-left: 0; padding-right: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-mix][data-variant="cg"] .logo-mark { display: none; }
+html[data-mix]:not([data-look="ru"]) svg.ru-mark.lk-ru { display: block !important; width: 2.2rem; height: 2.2rem; order: -1; overflow: visible; }
+html[data-mix][data-variant="cg"] .logo-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 600 1.05rem "Rubik", "Golos Text", sans-serif; letter-spacing: -0.02em; color: #111111; }
+html[data-mix][data-variant="cg"] .logo { gap: .55rem; }
+html[data-mix][data-variant="cg"] .top nav a { font-family: "Rubik", "Golos Text", sans-serif; color: #111111; text-decoration: underline; text-decoration-color: rgba(17, 17, 17, .3); text-underline-offset: .25em; box-shadow: none; }
+html[data-mix][data-variant="cg"] .top nav a[aria-current="page"] { text-decoration: none; font-weight: 600; }
+html[data-mix][data-variant="cg"] .top.top-hidden { transform: none; }
+@media (max-width: 700px) { html[data-mix][data-variant="cg"] .top-sheet { flex-wrap: nowrap; gap: .5rem; } html[data-mix][data-variant="cg"] .acts { margin-left: auto; } }
 </style>
 
 <header class="top">
@@ -2128,6 +2141,7 @@ html[data-variant="cg"] .cgv-art span { will-change: auto; }
               <label class="look-opt"><input type="radio" name="look" value="main"><b>Основной</b><span>Плитки и крупные иллюстрации</span></label>
               <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но теплее: цветные карточки и рисунки в шапке</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
+              <label class="look-opt"><input type="radio" name="look" value="mix"><b>Тест + Читай-город</b><span>Главная как в «Тесте», игры как в «Читай-городе»</span></label>
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
           </div>
@@ -2731,9 +2745,15 @@ document.addEventListener("keydown", e => {
   window.addEventListener("hashchange", () => closeAll());
 })();
 // site look: main / «Читай-город» / «Аква» (remembered; applied early in <head> to avoid a flash)
+function applyLook(v) {
+  const r = document.documentElement; delete r.dataset.look; delete r.dataset.variant; delete r.dataset.mix;
+  if (v === "cg") r.dataset.variant = "cg";
+  else if (v === "mix") { r.dataset.mix = "1"; if (["bee", "tabysh", "memory"].includes(location.hash.slice(1))) r.dataset.variant = "cg"; else r.dataset.look = "ru"; }
+  else if (v !== "main") r.dataset.look = v;
+}
 (function looks() {
   const cur = store.get("look", "pro");
-  const set = v => { const r = document.documentElement; delete r.dataset.look; delete r.dataset.variant; if (v === "cg") r.dataset.variant = "cg"; else if (v !== "main") r.dataset.look = v; store.set("look", v); if (typeof placeBoard === "function") placeBoard(); };
+  const set = v => { applyLook(v); store.set("look", v); if (typeof placeBoard === "function") placeBoard(); };
   document.querySelectorAll('input[name="look"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { set(r.value); const button = document.querySelector('[data-cfg="lookCfg"]'); button.click(); button.focus(); }); });
 })();
 let playOnEntry = "";
@@ -3123,12 +3143,13 @@ placeBoard();
     store.set("cube", (store.get("cube", 0) + 1) % 3);
     setTimeout(() => { busy = false; }, 1350);
   };
-  document.querySelectorAll(".logo").forEach(l => l.addEventListener("pointerdown", () => { const m = l.querySelector("svg.ru-mark"); if (m && document.documentElement.dataset.look === "ru") run(m); }));
-  addEventListener("load", () => { const m = document.querySelector(".top svg.ru-mark"); if (m && document.documentElement.dataset.look === "ru") setTimeout(() => run(m), 250); });
+  document.querySelectorAll(".logo").forEach(l => l.addEventListener("pointerdown", () => { const m = l.querySelector("svg.ru-mark"); if (m && (document.documentElement.dataset.look === "ru" || document.documentElement.dataset.mix)) run(m); }));
+  addEventListener("load", () => { const m = document.querySelector(".top svg.ru-mark"); if (m && (document.documentElement.dataset.look === "ru" || document.documentElement.dataset.mix)) setTimeout(() => run(m), 250); });
 })();
 let firstRoute = true;
 function route() {
   const h = location.hash.slice(1), game = h in VIEWS ? h : "";
+  if (store.get("look", "pro") === "mix") { applyLook("mix"); if (typeof placeBoard === "function") placeBoard(); }
   Sound.stop(); Memory.stop();
   document.body.dataset.game = game;
   for (const id of ["vMenu", "vWord", "vMemory"]) {
