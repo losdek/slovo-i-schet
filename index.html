@@ -2077,13 +2077,19 @@ body { padding-bottom: env(safe-area-inset-bottom, 0px); }
 @media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
 @media (max-width: 700px) { #wStage .listen { width: 100%; justify-items: stretch; } #wStage .wform, #wStage .answer-row { width: 100%; } }
 @media (max-width: 700px) { #wStage { padding-top: 3.6rem !important; } #wStage > .fs-btn { top: .6rem !important; right: .6rem !important; } }
+
+/* logo: the black С spins once on load and on every press */
+.logo-c2 { transform-box: fill-box; transform-origin: 50% 55%; }
+@keyframes c-spin { 0% { transform: rotate(0); } 70% { transform: rotate(380deg); } 100% { transform: rotate(360deg); } }
+.logo-spin .logo-c2 { animation: c-spin 1s cubic-bezier(.45, .05, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .logo-spin .logo-c2 { animation: none; } }
 </style>
 
 <header class="top">
   <div class="cg-strip lk-cg"><div class="wrap"><span>Тренировка памяти · 10 минут в день</span><span>Без регистрации — рекорды хранятся в этом браузере</span></div></div>
   <div class="wrap">
     <div class="top-sheet sheet">
-      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#2563EB"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/></svg></a>
+      <a class="logo" href="#" aria-label="Слово и счёт — на главную"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" font-family="Golos Text, sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="10.5" y="24.5" fill="#2563EB">С</text><text class="logo-c2" x="22" y="24.5" fill="#121212" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">С</text></svg><span class="logo-text">Слово и счёт</span><svg class="ru-mark lk-ru" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7-13 7L3 9z" fill="#2563EB"/><path d="M3 9l13 7v14L3 23z" fill="#111111"/><path d="M29 9l-13 7v14l13-7z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/></svg></a>
       <a class="cg-catalog lk-cg" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Игры</a>
       <form class="cg-search lk-cg" id="cgSearch" role="search" autocomplete="off"><input id="cgQ" type="search" placeholder="Найти слово или игру" aria-label="Найти слово или игру" enterkeyhint="search"><button type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><p class="cg-search-msg" id="cgMsg" role="status" hidden></p></form>
       <nav aria-label="Игры">
@@ -3056,6 +3062,13 @@ placeBoard();
     const c = (e.target instanceof Element ? e.target : document.body).closest(".launch-game, .ru-card"); if (!c) return;
     const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
+})();
+
+// logo: spin the black С on load and whenever the logo is pressed
+(function logoSpin() {
+  const spin = el => { el.classList.remove("logo-spin"); void el.offsetWidth; el.classList.add("logo-spin"); };
+  document.querySelectorAll(".logo").forEach(el => { el.addEventListener("pointerdown", () => spin(el)); el.addEventListener("animationend", () => el.classList.remove("logo-spin")); });
+  addEventListener("load", () => document.querySelectorAll(".top .logo").forEach(spin));
 })();
 let firstRoute = true;
 function route() {
