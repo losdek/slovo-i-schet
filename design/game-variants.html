@@ -1,7 +1,7 @@
 <title>Экран игры</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* layout: a short brief, then four Полка variants — the same three screens side by side for each */
+/* layout: a short brief, then Лист: three layouts — the same three screens side by side for each */
 :root { --bg: #FFFFFF; --fg: #111827; --muted: #6B7280; --line: #E5E7EB; --tile: #F5F5F7; --accent: #2563EB; --sans: "Rubik", "Golos Text", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111214; --fg: #F2F2F2; --muted: #A1A1AA; --line: #27272A; --tile: #1C1C1F; --accent: #6EA8FF; color-scheme: dark; } }
 :root[data-theme="dark"] { --bg: #111214; --fg: #F2F2F2; --muted: #A1A1AA; --line: #27272A; --tile: #1C1C1F; --accent: #6EA8FF; color-scheme: dark; }
@@ -21,18 +21,26 @@ h1 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 900px) { .shots { grid-template-columns: minmax(0, 1fr); } }
 figure { margin: 0; min-width: 0; }
+.done { margin: 1rem 0 2.5rem; padding: 0; list-style: none; display: grid; gap: .5rem; max-width: 60rem; }
+.done li { padding: .75rem 1rem; border-radius: 10px; background: var(--tile); color: var(--muted); }
+.done b { color: var(--fg); }
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: 1rem; }
 @media (max-width: 600px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
 figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 </style>
 <main class="wrap">
-  <h1>«Полка»: четыре варианта</h1>
-  <p style="color:var(--muted);max-width:52rem">Во всех: пчела, калпак и «8 5» без фона, углы на 10% менее скруглённые, без рамок и чёрного. Отличаются устройством левой колонки и того, как лежит игра.</p>
-<section class="v"><header><h2>1 · Полка</h2><p>Как была: слева рисунок, название и уровни строками, справа большое светлое поле. Рисунки теперь без плитки-фона, углы на 10% менее скруглённые.</p></header><div class="shots"><figure><img src="gv/p1_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/p1_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/p1_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>2 · Полка с листом</h2><p>Левая колонка — светло-серый лист, как боковая панель, а игра лежит на белой карточке с мягкой тенью. Колонка и игра читаются как два разных уровня.</p></header><div class="shots"><figure><img src="gv/p2_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/p2_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/p2_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>3 · Полка с плитками</h2><p>Уровни — плитки в две колонки с крупным номером: их легче нажимать и сразу видно, сколько уровней.</p></header><div class="shots"><figure><img src="gv/p3_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/p3_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/p3_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>4 · Полка с заголовком</h2><p>Крупное название идёт над обеими колонками, под ним слева рисунок и уровни, справа поле игры.</p></header><div class="shots"><figure><img src="gv/p4_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/p4_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/p4_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-<section class="v"><header><h2>На телефоне</h2><p>Одинаково для всех четырёх: рисунок рядом с названием, поле светло-серое, рамок нет.</p></header><div class="phones"><figure><img src="gv/ph_bee.jpg" alt="Spelling Bee" loading="lazy"><figcaption>Spelling Bee</figcaption></figure><figure><img src="gv/ph_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/ph_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
-  <p style="color:var(--muted)">Все четыре работают на сайте: «Вид» → «Тест + Читай-город» → «Полка: 1 / 2 / 3 / 4». Назовите номер — оставлю один.</p>
+  <h1>«Лист»: три раскладки</h1>
+  <ul class="done">
+    <li><b>Игра по центру.</b> Левой колонки больше нет, центр карточки совпадает с центром страницы.</li>
+    <li><b>01 02 03… сверху.</b> Уровни идут строкой над игрой, номер крупно над названием.</li>
+    <li><b>Углы.</b> Были 25 px, стали: лист 12 px, карточка 10 px, кнопки и поля 8 px, буквы 6 px. Кнопки «Listen» и «Next» тоже больше не «таблетки».</li>
+    <li><b>Проверка по навыку.</b> Увеличил пчелу и калпак; убрал третий вложенный блок в Memory mee; убрал тёмное кольцо у «Next», которое выглядело как рамка; поднял «Старт», он уходил за край.</li>
+  </ul>
+<section class="v"><header><h2>А · Полоса</h2><p>Широкий серый лист. Сверху рисунок и название, под ними полоса из шести одинаковых ячеек уровней, номер крупно над названием. Ниже белая карточка на всю ширину, игра точно по центру страницы.</p></header><div class="shots"><figure><img src="gv/la_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/la_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/la_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>Б · Одна строка</h2><p>Рисунок, название, уровни и «Words» в одной строке. Карточке с игрой остаётся больше высоты, игра по центру.</p></header><div class="shots"><figure><img src="gv/lb_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/lb_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/lb_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>В · Бумага на столе</h2><p>Шапка на сером листе, а уровни и более узкая карточка лежат вместе посередине, с серыми полями по бокам, как лист бумаги на столе.</p></header><div class="shots"><figure><img src="gv/lc_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/lc_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/lc_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>Было</h2><p>«Лист» до этой правки: уровни в левой колонке, игра смещена вправо, углы крупные.</p></header><div class="shots"><figure><img src="gv/p2_miss.jpg" alt="Spelling Bee" loading="lazy"><figcaption>Spelling Bee</figcaption></figure><figure><img src="gv/p2_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/p2_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+<section class="v"><header><h2>На телефоне</h2><p>Одинаково для всех трёх: уровни полосой сверху с номером над названием, игра на белой карточке.</p></header><div class="phones"><figure><img src="gv/lph_bee.jpg" alt="Spelling Bee" loading="lazy"><figcaption>Spelling Bee</figcaption></figure><figure><img src="gv/lph_tab.jpg" alt="Так табыш" loading="lazy"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/lph_mem.jpg" alt="Memory mee" loading="lazy"><figcaption>Memory mee</figcaption></figure></div></section>
+  <p style="color:var(--muted)">На сайте: «Вид» → «Тест + Читай-город» → «Лист: А / Б / В». Назовите букву — оставлю одну.</p>
 </main>
