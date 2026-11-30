@@ -1,6 +1,6 @@
 <title>Слово и&nbsp;счёт</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.variant = "cg"; else r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
+<script>try { var look = JSON.parse(localStorage.getItem("sc-look")) || "pro", r = document.documentElement; r.dataset.gv = JSON.parse(localStorage.getItem("sc-gv")) || "a"; if (look === "cg") r.dataset.variant = "cg"; else if (look === "mix") { r.dataset.mix = "1"; if (/^#(bee|tabysh|memory)$/.test(location.hash)) r.dataset.variant = "cg"; else r.dataset.look = "ru"; } else if (look === "pro" || look === "ru") r.dataset.look = look; } catch (e) {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27 font-family=%27sans-serif%27 font-weight=%27900%27 font-size=%2724%27 text-anchor=%27middle%27%3E%3Ctext x=%2710.5%27 y=%2724.5%27 fill=%27%232563EB%27%3E%D0%A1%3C/text%3E%3Ctext x=%2722%27 y=%2724.5%27 fill=%27%23121212%27 stroke=%27%23fff%27 stroke-width=%272.2%27 paint-order=%27stroke%27%3E%D0%A1%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(fonts/nunito-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
@@ -2173,6 +2173,101 @@ html[data-mix][data-variant="cg"] .cfg-pop, html[data-mix][data-variant="cg"] .d
 html[data-mix][data-variant="cg"] #wListBtn, html[data-mix][data-variant="cg"] .btn.ghost { border-color: var(--mx-ink); background: #FFFFFF; color: var(--mx-ink); }
 html[data-mix][data-variant="cg"] #wListBtn:hover, html[data-mix][data-variant="cg"] .btn.ghost:hover { background: var(--g-tint); }
 html[data-mix][data-variant="cg"] .gwrap { max-width: 62rem; }
+
+/* ===================== WIDER GAME ZONE — every look ===================== */
+.gwrap { max-width: min(78rem, 100%); }
+html:not([data-look]) .gwrap, html[data-variant="cg"] .gwrap, html[data-mix][data-variant="cg"] .gwrap { max-width: min(78rem, 100%); }
+.wgame { max-width: 48rem; }
+#mStage .flash { min-height: clamp(16rem, 46vh, 30rem); }
+.gv-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .3rem .75rem .5rem 2.6rem; font-size: .86rem; color: var(--muted); }
+.gv-pick label { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; color: var(--ink); }
+.gv-pick input { accent-color: var(--accent); margin: 0; }
+
+/* ===================== Тест + Читай-город: three game screens ===================== */
+@media (min-width: 900px) {
+  html[data-mix][data-variant="cg"] .panel-head .game-art svg { width: 100%; height: 100%; }
+
+  /* ---------- A · Тетрадь: an index column on the left, a big play page on the right ---------- */
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 0; padding: 0; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel::before { display: none; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel > :not(.stage) { grid-column: 1; padding-inline: 1.6rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel > .panel-head { padding-top: 1.6rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel > .mselects { padding-bottom: 1.6rem; flex-direction: column; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel > .stage { grid-column: 2; grid-row: 1 / -1; margin: 0; border-left: 1px solid var(--mx-ink); border-radius: 0; box-shadow: none; min-height: 34rem; display: grid; place-content: center; padding: 3rem clamp(2rem, 5vw, 5rem); background: var(--g-tint); background-image: linear-gradient(rgba(17, 17, 17, .06) 1px, transparent 1px); background-size: 100% 2.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] #mStage { padding: 2rem; display: block; }
+  html[data-mix][data-variant="cg"][data-gv="a"] #mStage .flash { min-height: 26rem; background: #FFFFFF; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .panel-head { flex-direction: column; align-items: stretch; gap: 1.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .game-art { width: 100%; height: 9rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .head-actions { flex-direction: column; align-items: stretch; gap: .8rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .seg { flex-direction: column; background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--mx-ink); }
+  html[data-mix][data-variant="cg"][data-gv="a"] .seg button { justify-content: flex-start; min-height: 2.8rem; padding: 0 .8rem; text-align: left; box-shadow: inset 0 -1px 0 rgba(17, 17, 17, .15); }
+  html[data-mix][data-variant="cg"][data-gv="a"] .seg button[aria-pressed="true"] { background: var(--g-tint); color: var(--mx-ink); box-shadow: inset 4px 0 0 var(--mx-ink), inset 0 -1px 0 rgba(17, 17, 17, .15); }
+  html[data-mix][data-variant="cg"][data-gv="a"] .wgame { width: min(40rem, 100%); }
+  html[data-mix][data-variant="cg"][data-gv="a"] #wStage .answer { height: 5rem; font-size: 2.5rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] #wStage #wHear { min-height: 3.8rem; padding: 0 2rem; font-size: 1.15rem; }
+
+  /* ---------- B · Сцена: the game colour floods the screen; huge, frameless controls ---------- */
+  html[data-mix][data-variant="cg"][data-gv="b"] .panel { padding: 0; background: none; box-shadow: none; overflow: visible; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .panel::before { display: none; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .panel-head { justify-content: space-between; padding: 0 0 1.4rem; border-bottom: 1px solid var(--mx-ink); }
+  html[data-mix][data-variant="cg"][data-gv="b"] .panel-head h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+  html[data-mix][data-variant="cg"][data-gv="b"] .game-art { width: 5.5rem; height: 4.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .stage { position: relative; margin-top: 2rem; margin-inline: calc(50% - 50vw); padding: clamp(3rem, 7vh, 5.5rem) max(1rem, calc(50vw - 30rem)); border-radius: 0; box-shadow: none; border-block: 1px solid var(--mx-ink); background: var(--g-tint); }
+  html[data-mix][data-variant="cg"][data-gv="b"] .stage > .fs-btn { top: 1rem; right: max(1rem, calc(50vw - 38rem)); }
+  html[data-mix][data-variant="cg"][data-gv="b"] #mStage .flash { min-height: clamp(20rem, 52vh, 34rem); background: none; box-shadow: none; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .flash .n.num { font-size: clamp(9rem, 22vw, 16rem); }
+  html[data-mix][data-variant="cg"][data-gv="b"] .wgame { max-width: 60rem; gap: 2rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #wStage #wHear { width: 8rem; height: 8rem; min-height: 0; padding: 0; flex-direction: column; justify-content: center; gap: .3rem; border-radius: 50%; font-size: .95rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #wStage #wHear svg { width: 2.6rem; height: 2.6rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .answer { height: 6.5rem; border: 0; border-bottom: 3px solid var(--mx-ink); border-radius: 0; background: transparent; font-size: clamp(3rem, 5vw, 4.4rem); letter-spacing: .06em; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .answer:focus { outline: none; border-bottom-color: #2563EB; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .tile { min-width: 4rem; height: 5rem; font-size: 2.6rem; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); }
+  html[data-mix][data-variant="cg"][data-gv="b"] #wStage .actions .btn { min-width: 16rem; min-height: 3.8rem; font-size: 1.15rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] .mselects { margin-top: 1.4rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #mForm { margin-top: 2rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #mForm #mStart { min-width: 14rem; min-height: 3.8rem; font-size: 1.15rem; }
+
+  /* ---------- C · Витрина: a split product page — colour half with the drawing, white half with the game ---------- */
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); grid-template-rows: auto auto 1fr; padding: 0; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel::before { display: none; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel > :not(.stage) { grid-column: 1; background: var(--g-tint); padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel > .panel-head { padding-top: 2rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel > :not(.stage):last-of-type, html[data-mix][data-variant="cg"][data-gv="c"] .panel > .mselects { padding-bottom: 2rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel > .stage { grid-column: 2; grid-row: 1 / -1; margin: 0; border-radius: 0; border-left: 1px solid var(--mx-ink); box-shadow: none; background: #FFFFFF; display: grid; align-content: center; padding: 3rem clamp(1.5rem, 4vw, 4rem); min-height: 34rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] #vWord .panel > .panel-head { grid-row: 1 / -1; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel-head { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .game-art { order: -1; width: 100%; height: clamp(12rem, 20vw, 16rem); background: #FFFFFF; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .panel-head h1 { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+  html[data-mix][data-variant="cg"][data-gv="c"] .head-actions { width: 100%; flex-direction: column; align-items: stretch; gap: .8rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .seg { flex-wrap: wrap; background: #FFFFFF; }
+  html[data-mix][data-variant="cg"][data-gv="c"] .seg button { flex: 1 1 33%; min-height: 2.8rem; box-shadow: inset -1px -1px 0 rgba(17, 17, 17, .15); }
+  html[data-mix][data-variant="cg"][data-gv="c"] .mselects { flex-direction: column; margin: 0; padding-top: 1.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] #mStage { display: block; padding: 2rem; }
+  html[data-mix][data-variant="cg"][data-gv="c"] #mStage .flash { min-height: 26rem; background: var(--g-tint); }
+  html[data-mix][data-variant="cg"][data-gv="c"] #wStage .answer { height: 4.8rem; font-size: 2.3rem; }
+}
+
+@media (min-width: 900px) {
+  html[data-mix][data-variant="cg"] :is([data-gv="a"], [data-gv="c"]) .msel, html[data-mix][data-variant="cg"][data-gv="a"] .msel, html[data-mix][data-variant="cg"][data-gv="c"] .msel { flex: none; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .head-actions, html[data-mix][data-variant="cg"][data-gv="c"] .head-actions { margin: 0; width: 100%; }
+  html[data-mix][data-variant="cg"][data-gv="a"] .seg { width: 100%; }
+  /* A: ruled notebook page */
+  html[data-mix][data-variant="cg"][data-gv="a"] #wStage { border-radius: 0; box-shadow: none; background-color: var(--g-tint); background-image: linear-gradient(rgba(17, 17, 17, .07) 1px, transparent 1px); background-size: 100% 2.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] #mStage { border-radius: 0; box-shadow: none; background-color: var(--g-tint); background-image: linear-gradient(rgba(17, 17, 17, .07) 1px, transparent 1px); background-size: 100% 2.2rem; }
+  html[data-mix][data-variant="cg"][data-gv="a"] #mStage .flash { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--mx-ink); }
+  /* C: the play half is white */
+  html[data-mix][data-variant="cg"][data-gv="c"] #wStage, html[data-mix][data-variant="cg"][data-gv="c"] #mStage { border-radius: 0; box-shadow: none; background: #FFFFFF; }
+  html[data-mix][data-variant="cg"][data-gv="c"] #mStage .flash { background: var(--g-tint); box-shadow: inset 0 0 0 1px var(--mx-ink); }
+  /* B: Memory title stays left, the stage leaves room for Start */
+  html[data-mix][data-variant="cg"][data-gv="b"] #vMemory .panel-head { justify-content: flex-start; gap: 1rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #vMemory .panel-head .count { display: block; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #mStage { padding-block: 2rem 2.5rem; }
+  html[data-mix][data-variant="cg"][data-gv="b"] #mStage .flash { min-height: clamp(16rem, 38vh, 26rem); }
+  html[data-mix][data-variant="cg"][data-gv="b"] #wStage { box-shadow: none; }
+}
+@media (min-width: 900px) { html[data-mix][data-variant="cg"]:is([data-gv="a"], [data-gv="c"]) .game-art { background: #FFFFFF !important; --art-bg: #FFFFFF; } }
+html[data-look="pro"] .gwrap, html[data-look="ru"] .gwrap { max-width: min(78rem, 100%); }
+html[data-look="pro"] .panel { max-width: none; width: 100%; }
 </style>
 
 <header class="top">
@@ -2200,6 +2295,7 @@ html[data-mix][data-variant="cg"] .gwrap { max-width: 62rem; }
               <label class="look-opt"><input type="radio" name="look" value="cg"><b>Читай-город</b><span>Как основной, но теплее: цветные карточки и рисунки в шапке</span></label>
               <label class="look-opt"><input type="radio" name="look" value="ru"><b>Тест</b><span>Жёлтый, крупный шрифт, живая демонстрация</span></label>
               <label class="look-opt"><input type="radio" name="look" value="mix"><b>Тест + Читай-город</b><span>Главная как в «Тесте», игры как в «Читай-городе»</span></label>
+              <div class="gv-pick" role="radiogroup" aria-label="Экран игры"><span>Экран игры:</span><label><input type="radio" name="gv" value="a">Тетрадь</label><label><input type="radio" name="gv" value="b">Сцена</label><label><input type="radio" name="gv" value="c">Витрина</label></div>
               <label class="look-opt"><input type="radio" name="look" value="pro"><b>Аква</b><span>Прозрачные панели и плавные волны</span></label>
             </div>
           </div>
@@ -2809,6 +2905,10 @@ function applyLook(v) {
   else if (v === "mix") { r.dataset.mix = "1"; if (["bee", "tabysh", "memory"].includes(location.hash.slice(1))) r.dataset.variant = "cg"; else r.dataset.look = "ru"; }
   else if (v !== "main") r.dataset.look = v;
 }
+(function gamePick() {
+  const cur = store.get("gv", "a"); document.documentElement.dataset.gv = cur;
+  document.querySelectorAll('input[name="gv"]').forEach(r => { r.checked = r.value === cur; r.addEventListener("change", () => { document.documentElement.dataset.gv = r.value; store.set("gv", r.value); }); });
+})();
 (function looks() {
   const cur = store.get("look", "pro");
   const set = v => { applyLook(v); store.set("look", v); if (typeof placeBoard === "function") placeBoard(); };

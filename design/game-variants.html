@@ -1,0 +1,39 @@
+<title>Экран игры</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: three variants stacked; each shows the same three screens side by side */
+:root { --bg: #FFFFFF; --fg: #111111; --muted: #5E5A50; --line: #E2DDD0; --accent: #2563EB; --sans: "Rubik", "Golos Text", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111214; --fg: #F2F2F2; --muted: #A7A39A; --line: #2A2B2F; --accent: #6EA8FF; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #111214; --fg: #F2F2F2; --muted: #A7A39A; --line: #2A2B2F; --accent: #6EA8FF; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--sans); }
+.wrap { max-width: 90rem; margin: 0 auto; padding-block: 2rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.03em; }
+.lead { max-width: 46rem; margin: 0 0 2.5rem; color: var(--muted); }
+.v { padding: 2rem 0 2.5rem; border-top: 1px solid var(--fg); }
+.v header { display: grid; gap: .4rem; max-width: 48rem; margin-bottom: 1.25rem; }
+.v h2 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.v p { margin: 0; color: var(--muted); }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 900px) { .shots { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; min-width: 0; }
+img { display: block; width: 100%; height: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
+.note { margin-top: 2rem; color: var(--muted); }
+</style>
+<main class="wrap">
+  <h1>Экран игры — три варианта</h1>
+  <p class="lead">Для вида «Тест + Читай-город». На каждом варианте одни и те же экраны: Spelling Bee после ошибки, Так табыш и Memory mee. Все три уже работают на сайте: «Вид» → «Тест + Читай-город» → «Экран игры». Назовите букву, и я оставлю этот вариант и доведу его.</p>
+<section class="v" id="v-a">
+  <header><h2>А · Тетрадь</h2><p>Слева колонка-оглавление: рисунок, название, уровни столбиком и список слов. Справа большое поле игры на линованной «странице» цвета игры. Всё нужное видно сразу, ничего не надо искать.</p></header>
+  <div class="shots"><figure><img src="gv/a_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy" width="1200" height="750"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/a_tab.jpg" alt="Так табыш" loading="lazy" width="1200" height="750"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/a_mem.jpg" alt="Memory mee" loading="lazy" width="1200" height="750"><figcaption>Memory mee</figcaption></figure></div>
+</section>
+<section class="v" id="v-b">
+  <header><h2>Б · Сцена</h2><p>Никаких рамок. Цвет игры заливает всю ширину экрана, в центре круглая кнопка «Послушать», огромное поле с одной чертой и крупные буквы. Максимальный фокус на слове.</p></header>
+  <div class="shots"><figure><img src="gv/b_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy" width="1200" height="750"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/b_tab.jpg" alt="Так табыш" loading="lazy" width="1200" height="750"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/b_mem.jpg" alt="Memory mee" loading="lazy" width="1200" height="750"><figcaption>Memory mee</figcaption></figure></div>
+</section>
+<section class="v" id="v-c">
+  <header><h2>В · Витрина</h2><p>Карточка пополам, как страница товара: слева цветная половина с крупным рисунком, названием и уровнями плиткой, справа белая половина с игрой.</p></header>
+  <div class="shots"><figure><img src="gv/c_miss.jpg" alt="Spelling Bee — после ошибки" loading="lazy" width="1200" height="750"><figcaption>Spelling Bee — после ошибки</figcaption></figure><figure><img src="gv/c_tab.jpg" alt="Так табыш" loading="lazy" width="1200" height="750"><figcaption>Так табыш</figcaption></figure><figure><img src="gv/c_mem.jpg" alt="Memory mee" loading="lazy" width="1200" height="750"><figcaption>Memory mee</figcaption></figure></div>
+</section>
+  <p class="note">На телефоне все три варианта складываются в одну колонку, разница видна на компьютере и планшете.</p>
+</main>
